@@ -443,14 +443,19 @@ function Player({
     return () => window.removeEventListener("keydown", onKey);
   }, [choose, next]);
 
+  useEffect(() => {
+    document.body.classList.add("quiz-playing");
+    return () => document.body.classList.remove("quiz-playing");
+  }, []);
+
   const answered = chosen !== null;
   const isRight = answered && chosen === q.answer;
   const stat = results[i]?.stat;
   const score = results.filter((r) => r.correct).length;
 
   return (
-    <div className="max-w-xl mx-auto">
-      <div className="flex items-center gap-3 mb-4">
+    <div className={`max-w-xl mx-auto ${answered ? "max-sm:pb-20" : ""}`}>
+      <div className="flex items-center gap-3 mb-3 sm:mb-4">
         <button onClick={() => onQuit(results)} className="text-muted hover:text-ink text-sm">
           ✕ จบ
         </button>
@@ -462,13 +467,17 @@ function Player({
         </span>
       </div>
 
-      <div key={i} className={`card p-6 pop ${answered && !isRight ? "shake" : ""}`}>
+      <div key={i} className={`card p-4 sm:p-6 pop ${answered && !isRight ? "shake" : ""}`}>
         <div className="flex justify-between items-center mb-2">
           <span className="text-xs px-2 py-0.5 rounded-full bg-ai/10 text-ai font-medium">{QTYPE_LABEL[q.type]}</span>
           <span className="text-sm text-muted">{PROMPT_TITLE[q.type]}</span>
         </div>
-        <div className="grid place-items-center py-6 min-h-40">
-          <Prompt q={q} />
+        <div
+          className={`grid place-items-center transition-all sm:py-6 sm:min-h-40 ${
+            answered ? "max-sm:py-1 max-sm:min-h-16" : "py-4 min-h-32"
+          }`}
+        >
+          <Prompt q={q} compact={answered} />
         </div>
 
         <div className={`grid gap-2 ${q.type === "meaning" || q.type === "vocab" ? "grid-cols-1" : "grid-cols-2"}`}>
@@ -478,7 +487,7 @@ function Player({
               <button
                 key={idx}
                 onClick={() => choose(idx)}
-                className={`relative rounded-xl border px-4 py-3 text-left transition ${
+                className={`relative rounded-xl border px-4 py-2.5 sm:py-3 text-left transition ${
                   state === "idle"
                     ? "border-line bg-card hover:border-ai hover:bg-ai/5"
                     : state === "right"
@@ -490,14 +499,14 @@ function Player({
               >
                 <span className="absolute top-1.5 right-2.5 text-[10px] text-muted">{idx + 1}</span>
                 <span className={q.type === "meaning" || q.type === "vocab" ? "font-medium" : "mincho text-xl"}>{o.label}</span>
-                {o.sub && <span className="block text-xs text-muted">{o.sub}</span>}
+                {o.sub && <span className={`block text-xs text-muted ${answered ? "max-sm:hidden" : ""}`}>{o.sub}</span>}
               </button>
             );
           })}
         </div>
 
         {answered && (
-          <div className="mt-5 pt-4 border-t border-line pop">
+          <div className="mt-3 pt-3 sm:mt-5 sm:pt-4 border-t border-line pop">
             <p className={`font-semibold mb-2 ${isRight ? "text-matcha" : "text-shu"}`}>
               {isRight ? "正解！ ถูกต้อง" : "ไม่ถูก — คำตอบคือ " + q.options[q.answer].label}
             </p>
@@ -540,9 +549,11 @@ function Player({
               </div>
             </div>
             )}
-            <button onClick={next} className="btn btn-primary w-full mt-4">
-              {i + 1 >= questions.length ? "ดูผล" : "ถัดไป"} <span className="opacity-50 text-xs">Enter</span>
-            </button>
+            <div className="max-sm:fixed max-sm:inset-x-0 max-sm:bottom-0 max-sm:z-30 max-sm:px-4 max-sm:pt-3 max-sm:pb-[calc(env(safe-area-inset-bottom)+0.75rem)] max-sm:bg-paper/90 max-sm:backdrop-blur max-sm:border-t max-sm:border-line sm:mt-4">
+              <button onClick={next} className="btn btn-primary w-full max-sm:py-3.5">
+                {i + 1 >= questions.length ? "ดูผล" : "ถัดไป"} <span className="opacity-50 text-xs max-sm:hidden">Enter</span>
+              </button>
+            </div>
           </div>
         )}
       </div>
@@ -550,28 +561,39 @@ function Player({
   );
 }
 
-function Prompt({ q }: { q: Question }) {
+function Prompt({ q, compact }: { q: Question; compact: boolean }) {
+  // on phones the prompt shrinks after answering so the explanation fits without scrolling
   if (q.type === "meaning") {
-    return <span className="mincho text-8xl leading-none">{q.prompt}</span>;
+    return (
+      <span className={`mincho leading-none sm:text-8xl ${compact ? "max-sm:text-5xl" : "text-7xl"}`}>{q.prompt}</span>
+    );
   }
   if (q.type === "vocab") {
     const len = [...q.prompt].length;
     return (
-      <span className={`mincho leading-tight text-center break-all ${len <= 4 ? "text-6xl" : len <= 7 ? "text-5xl" : "text-4xl"}`}>
+      <span
+        className={`mincho leading-tight text-center break-all ${
+          compact ? "max-sm:text-4xl" : len <= 4 ? "max-sm:text-6xl" : len <= 7 ? "max-sm:text-5xl" : "max-sm:text-4xl"
+        } ${len <= 4 ? "sm:text-6xl" : len <= 7 ? "sm:text-5xl" : "sm:text-4xl"}`}
+      >
         {q.prompt}
       </span>
     );
   }
   if (q.type === "writing") {
     return (
-      <span className="jp text-4xl tracking-wide underline decoration-2 underline-offset-8 decoration-ink/60">
+      <span
+        className={`jp tracking-wide underline decoration-2 underline-offset-8 decoration-ink/60 sm:text-4xl ${
+          compact ? "max-sm:text-2xl" : "text-4xl"
+        }`}
+      >
         {q.prompt}
       </span>
     );
   }
   const chars = [...q.prompt];
   return (
-    <span className="mincho text-6xl leading-none">
+    <span className={`mincho leading-none sm:text-6xl ${compact ? "max-sm:text-4xl" : "text-6xl"}`}>
       {chars.map((c, idx) => (
         <span
           key={idx}

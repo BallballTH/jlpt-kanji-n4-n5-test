@@ -33,7 +33,7 @@ export function Nav({ variant }: { variant: "top" | "bottom" }) {
     );
   }
   return (
-    <nav className="md:hidden fixed bottom-0 inset-x-0 z-20 bg-card/95 backdrop-blur border-t border-line pb-[env(safe-area-inset-bottom)]">
+    <nav className="bottom-nav md:hidden fixed bottom-0 inset-x-0 z-20 bg-card/95 backdrop-blur border-t border-line pb-[env(safe-area-inset-bottom)]">
       <div className="grid grid-cols-5">
         {ITEMS.map((it) => (
           <Link

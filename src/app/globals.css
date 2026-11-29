@@ -166,3 +166,8 @@ body {
 input[type="range"] {
   accent-color: var(--ai);
 }
+
+/* full-screen quiz on phones: hide the tab bar while answering */
+body.quiz-playing .bottom-nav {
+  display: none;
+}
