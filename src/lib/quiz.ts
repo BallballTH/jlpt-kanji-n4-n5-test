@@ -1,5 +1,16 @@
 /** Build concrete questions from pool items (server side). */
-import { KANJI, KANJI_MAP, VOCAB, VOCAB_BY_KEY, WORDS, WORDS_BY_KANJI, WORD_KEYS, type Kanji, type Word } from "./data";
+import {
+  ALL_WORDS_BY_KANJI,
+  KANJI,
+  KANJI_MAP,
+  VOCAB,
+  VOCAB_BY_KEY,
+  WORDS,
+  WORDS_BY_KANJI,
+  WORD_KEYS,
+  type Kanji,
+  type Word,
+} from "./data";
 import { readingDistractors, normReading, shuffle } from "./kana";
 import { QTYPE_TRACK, type PoolItem, type QType } from "./pool";
 import { posClass } from "./pos";
@@ -16,6 +27,10 @@ export type Question = {
   prompt: string;
   /** index of target kanji in prompt (for highlighting), -1 = none */
   highlight: number[];
+  /** reading shown above the prompt when furigana is on (vocab / kanji meaning) */
+  promptReading?: string;
+  /** prompt contains kanji beyond N4 (shown with furigana in "hard" mode) */
+  hard?: boolean;
   options: Option[];
   answer: number;
   /** shown after answering */
@@ -29,6 +44,8 @@ export type Question = {
     level?: number;
     pos?: string[];
     wordTh?: string;
+    /** example words containing the kanji (meaning questions) */
+    examples?: { w: string; r: string; th: string }[];
   };
 };
 
@@ -51,7 +68,17 @@ function highlightIdx(word: string, char: string): number[] {
   return chars.flatMap((c, i) => (c === char || (c === "々" && chars[i - 1] === char) ? [i] : []));
 }
 
-function meaningQuestion(k: Kanji, m: (c: string) => Meaning): Question {
+/** a few example words for a kanji: JLPT words first, ones made only of N5/N4 kanji first, short first */
+function examplesFor(char: string, thOf: (w: Word) => string, n = 3) {
+  const list = (ALL_WORDS_BY_KANJI.get(char) ?? []).filter((w) => w.w !== char);
+  const ranked = [...list].sort(
+    (a, b) =>
+      (b.lv ? 1 : 0) - (a.lv ? 1 : 0) || (b.q ? 1 : 0) - (a.q ? 1 : 0) || [...a.w].length - [...b.w].length,
+  );
+  return ranked.slice(0, n).map((w) => ({ w: w.w, r: [w.r, ...(w.ra ?? [])].join("・"), th: thOf(w) || w.g.split(/[,/]/)[0] }));
+}
+
+function meaningQuestion(k: Kanji, m: (c: string) => Meaning, thOf: (w: Word) => string): Question {
   const mine = m(k.char);
   const sameLevel = shuffle(KANJI.filter((x) => x.char !== k.char && x.level === k.level));
   const others = shuffle(KANJI.filter((x) => x.char !== k.char && x.level !== k.level));
@@ -74,7 +101,8 @@ function meaningQuestion(k: Kanji, m: (c: string) => Meaning): Question {
     highlight: [],
     options: opts.map((x) => ({ label: m(x.char).th, sub: m(x.char).en })),
     answer: opts.indexOf(k),
-    explain: { ...mine },
+    promptReading: [...k.on, ...k.kun.map((x) => x.replace(/\./g, ""))].slice(0, 4).join("・"),
+    explain: { ...mine, examples: examplesFor(k.char, thOf) },
   };
 }
 
@@ -154,7 +182,8 @@ function vocabQuestion(w: Word, key: string, thOf: (w: Word) => string): Questio
   const opts = shuffle([w, ...picked]);
   // words whose kanji are beyond N4 are usually written in kana on the test
   const hasKanji = w.k.length > 0;
-  const prompt = hasKanji && !w.q ? w.r : w.w;
+  // always show the written form; the client adds furigana according to the user's setting
+  const prompt = w.w;
   const readings = [w.r, ...(w.ra ?? [])].join("・");
   return {
     char: key,
@@ -162,6 +191,8 @@ function vocabQuestion(w: Word, key: string, thOf: (w: Word) => string): Questio
     track: "vocab",
     wordId: w.id,
     prompt,
+    promptReading: hasKanji ? w.r : undefined,
+    hard: hasKanji && !w.q,
     highlight: [],
     options: opts.map((x) => ({ label: thOf(x) })),
     answer: opts.indexOf(w),
@@ -194,7 +225,7 @@ export function buildQuestions(
     if (!k) continue;
     if (it.type !== "meaning" && !WORDS_BY_KANJI.get(k.char)?.length) continue;
     const q =
-      it.type === "meaning" ? meaningQuestion(k, m) : it.type === "reading" ? readingQuestion(k, m) : writingQuestion(k, m);
+      it.type === "meaning" ? meaningQuestion(k, m, thOf) : it.type === "reading" ? readingQuestion(k, m) : writingQuestion(k, m);
     q.track = QTYPE_TRACK[it.type];
     out.push(q);
   }

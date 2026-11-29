@@ -39,7 +39,7 @@ export function Nav({ variant }: { variant: "top" | "bottom" }) {
           <Link
             key={it.href}
             href={it.href}
-            className={`flex flex-col items-center py-2 text-xs ${active(it.href) ? "text-shu" : "text-muted"}`}
+            className={`h-14 flex flex-col items-center justify-center text-xs ${active(it.href) ? "text-shu" : "text-muted"}`}
           >
             <span className="mincho text-xl leading-tight">{it.icon}</span>
             {it.label}

@@ -6,6 +6,8 @@ export type QType = "meaning" | "reading" | "writing" | "vocab";
 export const QTYPE_TRACK: Record<QType, Track> = { meaning: "meaning", reading: "reading", writing: "reading", vocab: "vocab" };
 export const QTYPE_LABEL: Record<QType, string> = { meaning: "ความหมาย", reading: "คำอ่าน", writing: "表記", vocab: "คำศัพท์" };
 
+export type Furigana = "none" | "hard" | "all";
+
 export type QuizConfig = {
   count: number; // 0 = all
   levels: (4 | 5)[];
@@ -17,6 +19,8 @@ export type QuizConfig = {
   includeNew: boolean;
   includeSeen: boolean;
   weighted: boolean;
+  /** reading above the prompt: none / only words with kanji beyond N4 / always */
+  furigana?: Furigana;
   /** explicit items (retry wrong / single kanji); overrides filters when present */
   items?: { char: string; type: QType }[];
 };
@@ -32,6 +36,7 @@ export const DEFAULT_CONFIG: QuizConfig = {
   includeNew: true,
   includeSeen: true,
   weighted: true,
+  furigana: "hard",
 };
 
 export type PoolItem = { char: string; type: QType; weight: number };

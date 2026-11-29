@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { buildPool, DEFAULT_CONFIG, QTYPE_LABEL, type QType, type QuizConfig } from "@/lib/pool";
+import { buildPool, DEFAULT_CONFIG, QTYPE_LABEL, type Furigana, type QType, type QuizConfig } from "@/lib/pool";
 import type { Question } from "@/lib/quiz";
 import type { StatsMap, TrackStat } from "@/lib/memory";
 import type { Tag } from "@/lib/repo";
@@ -74,6 +74,22 @@ export function QuizApp(props: Props) {
   }, [props.preset, props.tag, props.types]);
 
   const [cfg, setCfg] = useState<QuizConfig>(initial);
+
+  // furigana preference is remembered on this device
+  /* eslint-disable react-hooks/set-state-in-effect -- read a browser-only preference after hydration */
+  useEffect(() => {
+    try {
+      const f = localStorage.getItem("km_furigana") as Furigana | null;
+      if (f === "none" || f === "hard" || f === "all") setCfg((c) => ({ ...c, furigana: f }));
+    } catch {}
+  }, []);
+  /* eslint-enable react-hooks/set-state-in-effect */
+  const setFurigana = (f: Furigana) => {
+    setCfg((c) => ({ ...c, furigana: f }));
+    try {
+      localStorage.setItem("km_furigana", f);
+    } catch {}
+  };
   const [activePreset, setActivePreset] = useState<string | null>(props.preset);
   const [phase, setPhase] = useState<"setup" | "loading" | "play" | "result">(
     props.char || props.word ? "loading" : "setup",
@@ -130,6 +146,7 @@ export function QuizApp(props: Props) {
     return (
       <Player
         session={session}
+        furigana={cfg.furigana ?? "hard"}
         onDone={(r) => {
           setResults(r);
           setPhase("result");
@@ -271,10 +288,10 @@ export function QuizApp(props: Props) {
         <Field label="กรองตามความแม่นยำ">
           <div className="flex gap-2 mb-3">
             <Chip on={cfg.metric === "strength"} onClick={() => set({ metric: "strength" })}>
-              ความจำตอนนี้ <span className="opacity-60 text-xs">(ลดตามเวลา)</span>
+              ความจำตอนนี้ <span className="opacity-60 text-xs max-sm:hidden">(ลดตามเวลา)</span>
             </Chip>
             <Chip on={cfg.metric === "accuracy"} onClick={() => set({ metric: "accuracy" })}>
-              Accuracy <span className="opacity-60 text-xs">(10 ครั้งล่าสุด)</span>
+              Accuracy <span className="opacity-60 text-xs max-sm:hidden">(10 ครั้งล่าสุด)</span>
             </Chip>
           </div>
           <RangePicker min={cfg.min} max={cfg.max} onChange={(min, max) => set({ min, max })} />
@@ -293,11 +310,30 @@ export function QuizApp(props: Props) {
             </label>
           </div>
         </Field>
+
+        <Field label="คำอ่าน (ฮิรางานะ) กำกับในโจทย์">
+          <div className="flex flex-wrap gap-2">
+            {(
+              [
+                ["none", "ไม่แสดง"],
+                ["hard", "เฉพาะคำที่มีคันจิเกิน N4"],
+                ["all", "แสดงทุกข้อ"],
+              ] as const
+            ).map(([f, label]) => (
+              <Chip key={f} on={(cfg.furigana ?? "hard") === f} onClick={() => setFurigana(f)}>
+                {label}
+              </Chip>
+            ))}
+          </div>
+          <p className="text-xs text-muted mt-1.5">
+            ใช้กับโจทย์คำศัพท์ และโจทย์ความหมายคันจิ (แสดงเสียง on/kun) · โจทย์คำอ่านไม่แสดงเพราะเป็นคำตอบ
+          </p>
+        </Field>
       </div>
 
       {error && <p className="text-shu">{error}</p>}
 
-      <div className="fixed bottom-16 md:bottom-0 inset-x-0 z-10 bg-paper/90 backdrop-blur border-t border-line">
+      <div className="fixed bottom-[calc(3.5rem+env(safe-area-inset-bottom))] md:bottom-0 inset-x-0 z-10 bg-paper/95 backdrop-blur border-t border-line">
         <div className="mx-auto max-w-5xl px-4 py-3 flex items-center gap-3">
           <div className="text-sm">
             <span className="text-muted">ตรงเงื่อนไข</span> <b>{pool.length}</b>
@@ -378,10 +414,12 @@ const PROMPT_TITLE: Record<QType, string> = {
 
 function Player({
   session,
+  furigana,
   onDone,
   onQuit,
 }: {
   session: { id: number; questions: Question[] };
+  furigana: Furigana;
   onDone: (r: Result[]) => void;
   onQuit: (r: Result[]) => void;
 }) {
@@ -478,7 +516,7 @@ function Player({
             answered ? "max-sm:py-1 max-sm:min-h-16" : "py-4 min-h-32"
           }`}
         >
-          <Prompt q={q} compact={answered} />
+          <Prompt q={q} compact={answered} furigana={furigana} />
         </div>
 
         <div className={`grid gap-2 ${q.type === "meaning" || q.type === "vocab" ? "grid-cols-1" : "grid-cols-2"}`}>
@@ -525,7 +563,7 @@ function Player({
                   <PosChips p={q.explain.pos} size="xs" />
                 </div>
                 {q.explain.note && <p className="text-xs bg-kin/10 text-ink rounded px-2 py-1 mt-1">📝 {q.explain.note}</p>}
-                {stat && <p className="text-xs text-muted">ความจำจะลดครึ่งใน {fmtDays(stat.halfLife)}</p>}
+                {stat && <p className="text-xs text-muted max-sm:hidden">ความจำจะลดครึ่งใน {fmtDays(stat.halfLife)}</p>}
               </div>
             ) : (
             <div className="flex gap-4 items-start">
@@ -536,6 +574,23 @@ function Player({
                 <p>
                   <b>{q.explain.th}</b> <span className="text-muted">· {q.explain.en}</span>
                 </p>
+                {q.explain.examples && q.explain.examples.length > 0 && (
+                  <ul className="pt-0.5 space-y-0.5">
+                    {q.explain.examples.map((ex, n) => (
+                      <li key={ex.w} className={`flex gap-1.5 items-baseline min-w-0 ${n >= 2 ? "max-sm:hidden" : ""}`}>
+                        <span className="mincho text-base shrink-0">
+                          {[...ex.w].map((c, ci) => (
+                            <span key={ci} className={c === q.char ? "text-shu" : ""}>
+                              {c}
+                            </span>
+                          ))}
+                        </span>
+                        <span className="jp text-xs text-muted shrink-0">{ex.r}</span>
+                        <span className="text-xs truncate">{ex.th}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
                 {q.explain.word && (
                   <p>
                     <span className="jp">
@@ -548,7 +603,7 @@ function Player({
                 {q.explain.gloss && !q.explain.wordTh && <p className="text-muted text-xs truncate">{q.explain.gloss}</p>}
                 {q.explain.note && <p className="text-xs bg-kin/10 text-ink rounded px-2 py-1 mt-1">📝 {q.explain.note}</p>}
                 {stat && (
-                  <p className="text-xs text-muted">
+                  <p className="text-xs text-muted max-sm:hidden">
                     {q.track === "meaning" ? "ความหมาย" : "คำอ่าน"}: ความจำจะลดครึ่งใน {fmtDays(stat.halfLife)}
                   </p>
                 )}
@@ -575,22 +630,34 @@ function Player({
   );
 }
 
-function Prompt({ q, compact }: { q: Question; compact: boolean }) {
+function Prompt({ q, compact, furigana }: { q: Question; compact: boolean; furigana: Furigana }) {
   // on phones the prompt shrinks after answering so the explanation fits without scrolling
   if (q.type === "meaning") {
+    const showReading = furigana === "all" && q.promptReading;
     return (
-      <span className={`mincho leading-none sm:text-8xl ${compact ? "max-sm:text-5xl" : "text-7xl"}`}>{q.prompt}</span>
+      <span className="flex flex-col items-center gap-1">
+        <span className={`mincho leading-none sm:text-8xl ${compact ? "max-sm:text-5xl" : "text-7xl"}`}>{q.prompt}</span>
+        {showReading && <span className="jp text-sm text-muted">{q.promptReading}</span>}
+      </span>
     );
   }
   if (q.type === "vocab") {
     const len = [...q.prompt].length;
+    const showReading = q.promptReading && (furigana === "all" || (furigana === "hard" && q.hard));
     return (
-      <span
-        className={`mincho leading-tight text-center break-all ${
-          compact ? "max-sm:text-4xl" : len <= 4 ? "max-sm:text-6xl" : len <= 7 ? "max-sm:text-5xl" : "max-sm:text-4xl"
-        } ${len <= 4 ? "sm:text-6xl" : len <= 7 ? "sm:text-5xl" : "sm:text-4xl"}`}
-      >
-        {q.prompt}
+      <span className="flex flex-col items-center">
+        {showReading && (
+          <span className={`jp text-muted leading-tight ${compact ? "max-sm:text-xs" : "text-sm"} sm:text-base`}>
+            {q.promptReading}
+          </span>
+        )}
+        <span
+          className={`mincho leading-tight text-center break-all ${
+            compact ? "max-sm:text-4xl" : len <= 4 ? "max-sm:text-6xl" : len <= 7 ? "max-sm:text-5xl" : "max-sm:text-4xl"
+          } ${len <= 4 ? "sm:text-6xl" : len <= 7 ? "sm:text-5xl" : "sm:text-4xl"}`}
+        >
+          {q.prompt}
+        </span>
       </span>
     );
   }
