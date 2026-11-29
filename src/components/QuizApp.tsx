@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { buildPool, DEFAULT_CONFIG, QTYPE_LABEL, type QType, type QuizConfig } from "@/lib/pool";
 import type { Question } from "@/lib/quiz";
 import type { StatsMap, TrackStat } from "@/lib/memory";
@@ -61,6 +62,7 @@ const KANJI_TYPES: QType[] = ["meaning", "reading", "writing"];
 type Result = { q: Question; chosen: number; correct: boolean; stat?: TrackStat };
 
 export function QuizApp(props: Props) {
+  const router = useRouter();
   const initial = useMemo<QuizConfig>(() => {
     const p = PRESETS.find((x) => x.id === props.preset);
     const base = { ...DEFAULT_CONFIG, ...(p?.cfg ?? {}) };
@@ -131,9 +133,11 @@ export function QuizApp(props: Props) {
           setResults(r);
           setPhase("result");
           fetch("/api/finish", { method: "POST", body: JSON.stringify({ sessionId: session.id }) });
+          router.refresh(); // scores changed -> drop cached pages
           window.scrollTo({ top: 0 });
         }}
         onQuit={(r) => {
+          router.refresh();
           setResults(r);
           setPhase(r.length ? "result" : "setup");
         }}

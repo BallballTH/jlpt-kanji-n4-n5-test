@@ -1,18 +1,5 @@
-import kanjiJson from "@/data/kanji.json";
+import { KANJI, KANJI_MAP, type Kanji } from "./kanji-data";
 import wordsJson from "@/data/words.json";
-
-export type Kanji = {
-  char: string;
-  level: 4 | 5;
-  order: number;
-  strokes: number;
-  grade: number | null;
-  on: string[];
-  kun: string[];
-  meaningsEn: string[];
-  en: string;
-  th: string;
-};
 
 export type Word = {
   id: number;
@@ -26,10 +13,8 @@ export type Word = {
   q: boolean; // usable for kanji reading/表記 questions (all kanji in the 247 list)
 };
 
-export const KANJI = kanjiJson as Kanji[];
 export const WORDS = wordsJson as Word[];
 
-export const KANJI_MAP = new Map(KANJI.map((k) => [k.char, k]));
 export const WORD_MAP = new Map(WORDS.map((w) => [w.id, w]));
 
 /** JLPT N5+N4 vocabulary (vocab mode) */
@@ -61,3 +46,5 @@ for (const list of [...WORDS_BY_KANJI.values(), ...ALL_WORDS_BY_KANJI.values()])
 
 /** written+reading pairs, used to reject 表記 distractors that are real words */
 export const WORD_KEYS = new Set(WORDS.flatMap((w) => [w.r, ...(w.ra ?? [])].map((r) => `${w.w}|${r}`)));
+
+export { KANJI, KANJI_MAP, type Kanji };

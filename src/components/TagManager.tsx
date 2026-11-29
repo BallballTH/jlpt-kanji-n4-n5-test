@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { KANJI } from "@/lib/data";
+import { KANJI } from "@/lib/kanji-data";
 import type { Tag } from "@/lib/repo";
 import { TAG_COLORS } from "@/lib/ui";
 import { addToTag, createTag, deleteTag, removeFromTag, updateTag } from "@/app/actions";

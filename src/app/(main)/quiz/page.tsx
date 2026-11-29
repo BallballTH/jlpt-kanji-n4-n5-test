@@ -1,10 +1,10 @@
 import { requestNow } from "@/lib/time";
-import { getKanjiTags, getStats, getTags } from "@/lib/repo";
+import { snapshot } from "@/lib/repo";
 import { QuizApp } from "@/components/QuizApp";
 
 export default async function QuizPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const sp = await searchParams;
-  const [stats, kanjiTags, tags] = await Promise.all([getStats(), getKanjiTags(), getTags()]);
+  const { stats, kanjiTags, tags } = await snapshot();
   return (
     <QuizApp
       stats={stats}

@@ -2,7 +2,7 @@ import { requestNow } from "@/lib/time";
 import Link from "next/link";
 import { KANJI, VOCAB, vocabKey } from "@/lib/data";
 import { status, strength, TRACKS, STATUS_LABEL, type Status, type Track } from "@/lib/memory";
-import { attemptsToday, getStats, recentSessions } from "@/lib/repo";
+import { snapshot } from "@/lib/repo";
 import { STATUS_COLOR, strengthColor, fmtDate } from "@/lib/ui";
 
 const TRACK_LABEL: Record<Track, string> = { meaning: "คันจิ · ความหมาย", reading: "คันจิ · คำอ่าน", vocab: "คำศัพท์" };
@@ -15,7 +15,7 @@ function startOfTodayBkk(now: number) {
 
 export default async function Dashboard() {
   const now = requestNow();
-  const [stats, sessions, today] = await Promise.all([getStats(), recentSessions(), attemptsToday(startOfTodayBkk(now))]);
+  const { stats, sessions, today } = await snapshot({ sessions: true, todaySince: startOfTodayBkk(now) });
 
   const ALL: Track[] = [...TRACKS, "vocab"];
   const counts = Object.fromEntries(

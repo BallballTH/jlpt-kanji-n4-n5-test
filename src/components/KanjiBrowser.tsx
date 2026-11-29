@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { KANJI } from "@/lib/data";
+import { KANJI } from "@/lib/kanji-data";
 import { normReading } from "@/lib/kana";
 import { status, strength, STATUS_LABEL, type Status, type StatsMap, type Track } from "@/lib/memory";
 import type { Tag } from "@/lib/repo";

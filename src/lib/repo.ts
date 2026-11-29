@@ -1,5 +1,5 @@
 import "server-only";
-import { query, run, batch } from "./db";
+import { query, run, batch, readMany } from "./db";
 import { updateStat, type StatsMap, type Track, type TrackStat } from "./memory";
 
 export type Tag = { id: number; name: string; color: string; count: number };
@@ -40,6 +40,78 @@ function rowToStat(r: StatRow): TrackStat {
     recent: JSON.parse(r.recent),
     halfLife: Number(r.half_life),
     lastAt: Number(r.last_at),
+  };
+}
+
+const SQL_STATS = "SELECT * FROM track_stats";
+const SQL_TAGS = `SELECT t.id, t.name, t.color, COUNT(kt.char) AS count
+     FROM tags t LEFT JOIN kanji_tags kt ON kt.tag_id = t.id
+     GROUP BY t.id ORDER BY t.name`;
+const SQL_KANJI_TAGS = "SELECT char, tag_id FROM kanji_tags";
+const SQL_NOTES = "SELECT char, meaning_th, note FROM kanji_notes";
+
+function parseStats(rows: StatRow[]): StatsMap {
+  const map: StatsMap = {};
+  for (const r of rows) (map[r.char] ??= {})[r.track] = rowToStat(r);
+  return map;
+}
+function parseTags(rows: Tag[]): Tag[] {
+  return rows.map((r) => ({ id: Number(r.id), name: r.name, color: r.color, count: Number(r.count) }));
+}
+function parseKanjiTags(rows: { char: string; tag_id: number }[]): Record<string, number[]> {
+  const map: Record<string, number[]> = {};
+  for (const r of rows) (map[r.char] ??= []).push(Number(r.tag_id));
+  return map;
+}
+function parseNotes(rows: ({ char: string } & Note)[]): Record<string, Note> {
+  return Object.fromEntries(rows.map((r) => [r.char, { meaning_th: r.meaning_th, note: r.note }]));
+}
+
+export type Snapshot = {
+  stats: StatsMap;
+  tags: Tag[];
+  kanjiTags: Record<string, number[]>;
+  notes: Record<string, Note>;
+  sessions: SessionRow[];
+  today: { n: number; c: number };
+  attempts: AttemptRow[];
+};
+
+/** Everything a page needs, fetched in a single database round trip. */
+export async function snapshot(opts: { sessions?: boolean; todaySince?: number; attemptsFor?: string } = {}): Promise<Snapshot> {
+  const stmts: { sql: string; args: (string | number)[] }[] = [
+    { sql: SQL_STATS, args: [] },
+    { sql: SQL_TAGS, args: [] },
+    { sql: SQL_KANJI_TAGS, args: [] },
+    { sql: SQL_NOTES, args: [] },
+  ];
+  if (opts.sessions) stmts.push({ sql: "SELECT * FROM sessions WHERE answered > 0 ORDER BY started_at DESC LIMIT 8", args: [] });
+  if (opts.todaySince !== undefined)
+    stmts.push({
+      sql: "SELECT COUNT(*) AS n, COALESCE(SUM(correct),0) AS c FROM attempts WHERE answered_at >= ?",
+      args: [opts.todaySince],
+    });
+  if (opts.attemptsFor)
+    stmts.push({ sql: "SELECT * FROM attempts WHERE char = ? ORDER BY answered_at DESC LIMIT 30", args: [opts.attemptsFor] });
+
+  const rs = await readMany(stmts);
+  const rows = <T,>(i: number) => rs[i].rows as unknown as T[];
+  let i = 4;
+  const sessions = opts.sessions ? rows<SessionRow>(i++) : [];
+  let today = { n: 0, c: 0 };
+  if (opts.todaySince !== undefined) {
+    const r = rows<{ n: number; c: number }>(i++)[0];
+    today = { n: Number(r?.n ?? 0), c: Number(r?.c ?? 0) };
+  }
+  const attempts = opts.attemptsFor ? rows<AttemptRow>(i++) : [];
+  return {
+    stats: parseStats(rows<StatRow>(0)),
+    tags: parseTags(rows<Tag>(1)),
+    kanjiTags: parseKanjiTags(rows(2)),
+    notes: parseNotes(rows(3)),
+    sessions,
+    today,
+    attempts,
   };
 }
 

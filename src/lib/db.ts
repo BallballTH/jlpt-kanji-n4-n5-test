@@ -1,8 +1,7 @@
 import "server-only";
-import { createClient, type Client, type InValue } from "@libsql/client";
+import { createClient, type Client, type InStatement, type InValue } from "@libsql/client";
 
 let client: Client | null = null;
-let ready: Promise<void> | null = null;
 
 const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS tags (
@@ -54,7 +53,7 @@ const SCHEMA = [
   `CREATE INDEX IF NOT EXISTS attempts_char ON attempts(char, answered_at)`,
 ];
 
-function getClient(): Client {
+function db(): Client {
   if (!client) {
     const url = process.env.TURSO_DATABASE_URL || "file:local.db";
     client = createClient({ url, authToken: process.env.TURSO_AUTH_TOKEN });
@@ -62,28 +61,35 @@ function getClient(): Client {
   return client;
 }
 
-async function db(): Promise<Client> {
-  const c = getClient();
-  if (!ready) {
-    ready = c.batch(SCHEMA, "write").then(() => undefined);
-    ready.catch(() => (ready = null));
+/**
+ * Run fn; if the tables don't exist yet (fresh database), create them once and retry.
+ * This avoids an extra round trip to the database on every cold start.
+ */
+async function withSchema<T>(fn: (c: Client) => Promise<T>): Promise<T> {
+  const c = db();
+  try {
+    return await fn(c);
+  } catch (e) {
+    if (!String(e).includes("no such table")) throw e;
+    await c.batch(SCHEMA, "write");
+    return fn(c);
   }
-  await ready;
-  return c;
 }
 
 export async function query<T = Record<string, unknown>>(sql: string, args: InValue[] = []): Promise<T[]> {
-  const c = await db();
-  const rs = await c.execute({ sql, args });
+  const rs = await withSchema((c) => c.execute({ sql, args }));
   return rs.rows as unknown as T[];
 }
 
+/** several reads in ONE round trip */
+export async function readMany(stmts: InStatement[]) {
+  return withSchema((c) => c.batch(stmts, "read"));
+}
+
 export async function run(sql: string, args: InValue[] = []) {
-  const c = await db();
-  return c.execute({ sql, args });
+  return withSchema((c) => c.execute({ sql, args }));
 }
 
 export async function batch(stmts: { sql: string; args: InValue[] }[]) {
-  const c = await db();
-  return c.batch(stmts, "write");
+  return withSchema((c) => c.batch(stmts, "write"));
 }

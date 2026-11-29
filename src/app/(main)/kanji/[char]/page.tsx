@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ALL_WORDS_BY_KANJI, KANJI, KANJI_MAP, WORD_MAP } from "@/lib/data";
 import { accuracy, dueAt, status, strength, STATUS_LABEL, TRACKS, type Track } from "@/lib/memory";
-import { attemptsFor, getKanjiTags, getNote, getStats, getTags } from "@/lib/repo";
+import { snapshot } from "@/lib/repo";
 import { QTYPE_LABEL, type QType } from "@/lib/pool";
 import { STATUS_COLOR, fmtDate, fmtDays, pct, strengthColor } from "@/lib/ui";
 import { NoteEditor, TagToggles } from "@/components/KanjiDetailClient";
@@ -17,13 +17,8 @@ export default async function KanjiDetail({ params }: { params: Promise<{ char: 
   if (!k) notFound();
 
   const now = requestNow();
-  const [stats, note, tags, kanjiTags, attempts] = await Promise.all([
-    getStats(),
-    getNote(char),
-    getTags(),
-    getKanjiTags(),
-    attemptsFor(char),
-  ]);
+  const { stats, notes, tags, kanjiTags, attempts } = await snapshot({ attemptsFor: char });
+  const note = notes[char] ?? null;
   const st = stats[char] ?? {};
   const words = ALL_WORDS_BY_KANJI.get(char) ?? [];
   const idx = KANJI.indexOf(k);
