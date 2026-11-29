@@ -21,6 +21,8 @@ export type QuizConfig = {
   weighted: boolean;
   /** reading above the prompt: none / only words with kanji beyond N4 / always */
   furigana?: Furigana;
+  /** restrict to these item keys (a study set): kanji chars and/or "v:<word>" */
+  keys?: string[];
   /** explicit items (retry wrong / single kanji); overrides filters when present */
   items?: { char: string; type: QType }[];
 };
@@ -53,6 +55,7 @@ export function buildPool(
   const out: PoolItem[] = [];
   const tagSet = new Set(cfg.tagIds);
   const tagged = (c: string) => (kanjiTags[c] ?? []).some((t) => tagSet.has(t));
+  const keySet = cfg.keys?.length ? new Set(cfg.keys) : null;
 
   const consider = (key: string, type: QType) => {
     const st = stats[key]?.[QTYPE_TRACK[type]];
@@ -70,6 +73,7 @@ export function buildPool(
   const kanjiTypes = cfg.types.filter((t) => t !== "vocab");
   if (kanjiTypes.length) {
     for (const k of KANJI) {
+      if (keySet && !keySet.has(k.char)) continue;
       if (!cfg.levels.includes(k.level)) continue;
       if (tagSet.size && !tagged(k.char)) continue;
       for (const type of kanjiTypes) {
@@ -81,6 +85,7 @@ export function buildPool(
 
   if (cfg.types.includes("vocab")) {
     for (const w of VOCAB) {
+      if (keySet && !keySet.has(vocabKey(w))) continue;
       if (!cfg.levels.includes(w.lv as 4 | 5)) continue;
       // tag filter: word must contain a kanji from the selected tags
       if (tagSet.size && !w.k.some(tagged)) continue;

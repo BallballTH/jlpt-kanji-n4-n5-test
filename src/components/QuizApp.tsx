@@ -18,6 +18,8 @@ type Props = {
   char: string | null;
   word: string | null;
   types: string | null;
+  setInfo: { ref: string; kind: "kanji" | "vocab"; label: string; keys: string[] } | null;
+  autoGo: boolean;
   tag: number | null;
   now: number;
 };
@@ -70,8 +72,22 @@ export function QuizApp(props: Props) {
     if (props.tag) base.tagIds = [props.tag];
     const t = (props.types ?? "").split(",").filter((x): x is QType => ALL_TYPES.includes(x as QType));
     if (t.length) base.types = t;
+    if (props.setInfo) {
+      // a study set: every item of the set, all of them, in random order
+      Object.assign(base, {
+        keys: props.setInfo.keys,
+        types: t.length ? t : props.setInfo.kind === "kanji" ? ["meaning", "reading"] : ["vocab"],
+        count: 0,
+        min: 0,
+        max: 100,
+        includeNew: true,
+        includeSeen: true,
+        weighted: false,
+        tagIds: [],
+      });
+    }
     return base;
-  }, [props.preset, props.tag, props.types]);
+  }, [props.preset, props.tag, props.types, props.setInfo]);
 
   const [cfg, setCfg] = useState<QuizConfig>(initial);
 
@@ -92,7 +108,7 @@ export function QuizApp(props: Props) {
   };
   const [activePreset, setActivePreset] = useState<string | null>(props.preset);
   const [phase, setPhase] = useState<"setup" | "loading" | "play" | "result">(
-    props.char || props.word ? "loading" : "setup",
+    props.char || props.word || (props.setInfo && props.autoGo) ? "loading" : "setup",
   );
   const [error, setError] = useState<string | null>(null);
   const [session, setSession] = useState<{ id: number; questions: Question[] } | null>(null);
@@ -133,8 +149,11 @@ export function QuizApp(props: Props) {
     } else if (props.word) {
       autoStarted.current = true;
       start({ ...DEFAULT_CONFIG, items: [{ char: `v:${props.word}`, type: "vocab" }] });
+    } else if (props.setInfo && props.autoGo) {
+      autoStarted.current = true;
+      start(initial);
     }
-  }, [props.char, props.word, start]);
+  }, [props.char, props.word, props.setInfo, props.autoGo, initial, start]);
   /* eslint-enable react-hooks/set-state-in-effect */
 
   const set = (patch: Partial<QuizConfig>) => {
@@ -185,6 +204,19 @@ export function QuizApp(props: Props) {
         <h1 className="text-2xl font-semibold">ตั้งค่าการทดสอบ</h1>
         <p className="text-muted text-sm">เลือก preset หรือปรับเองด้านล่าง</p>
       </div>
+
+      {cfg.keys?.length ? (
+        <div className="card p-3 flex items-center gap-3 border-shu/40 bg-shu/5">
+          <span className="mincho text-2xl text-shu">組</span>
+          <div className="text-sm">
+            <b>{props.setInfo?.label ?? "ชุดที่เลือก"}</b>
+            <span className="text-muted"> · {cfg.keys.length} รายการ · ใช้ตัวกรองด้านล่างร่วมกันได้</span>
+          </div>
+          <button className="ml-auto text-sm text-muted underline" onClick={() => set({ keys: undefined })}>
+            ไม่จำกัดชุด
+          </button>
+        </div>
+      ) : null}
 
       <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
         {PRESETS.map((p) => (

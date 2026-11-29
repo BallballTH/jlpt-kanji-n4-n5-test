@@ -51,6 +51,14 @@ const SCHEMA = [
      answered_at INTEGER NOT NULL
    )`,
   `CREATE INDEX IF NOT EXISTS attempts_char ON attempts(char, answered_at)`,
+  `CREATE TABLE IF NOT EXISTS study_sets (
+     kind TEXT PRIMARY KEY,
+     size INTEGER NOT NULL,
+     n5_first INTEGER NOT NULL,
+     seed INTEGER NOT NULL,
+     groups TEXT NOT NULL,
+     created_at INTEGER NOT NULL
+   )`,
 ];
 
 function db(): Client {

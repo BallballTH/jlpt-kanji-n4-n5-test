@@ -67,6 +67,33 @@ function parseNotes(rows: ({ char: string } & Note)[]): Record<string, Note> {
   return Object.fromEntries(rows.map((r) => [r.char, { meaning_th: r.meaning_th, note: r.note }]));
 }
 
+export type SetKind = "kanji" | "vocab";
+export type StudySets = { kind: SetKind; size: number; n5First: boolean; groups: string[][]; createdAt: number };
+type SetsRow = { kind: SetKind; size: number; n5_first: number; seed: number; groups: string; created_at: number };
+
+function parseSets(rows: SetsRow[]): Partial<Record<SetKind, StudySets>> {
+  const out: Partial<Record<SetKind, StudySets>> = {};
+  for (const r of rows) {
+    out[r.kind] = {
+      kind: r.kind,
+      size: Number(r.size),
+      n5First: !!Number(r.n5_first),
+      groups: JSON.parse(r.groups),
+      createdAt: Number(r.created_at),
+    };
+  }
+  return out;
+}
+
+export async function saveSets(kind: SetKind, size: number, n5First: boolean, seed: number, groups: string[][]) {
+  await run(
+    `INSERT INTO study_sets (kind, size, n5_first, seed, groups, created_at) VALUES (?, ?, ?, ?, ?, ?)
+     ON CONFLICT(kind) DO UPDATE SET size = excluded.size, n5_first = excluded.n5_first, seed = excluded.seed,
+       groups = excluded.groups, created_at = excluded.created_at`,
+    [kind, size, n5First ? 1 : 0, seed, JSON.stringify(groups), Date.now()],
+  );
+}
+
 export type Snapshot = {
   stats: StatsMap;
   tags: Tag[];
@@ -75,6 +102,7 @@ export type Snapshot = {
   sessions: SessionRow[];
   today: { n: number; c: number };
   attempts: AttemptRow[];
+  sets: Partial<Record<SetKind, StudySets>>;
 };
 
 /** Everything a page needs, fetched in a single database round trip. */
@@ -84,6 +112,7 @@ export async function snapshot(opts: { sessions?: boolean; todaySince?: number; 
     { sql: SQL_TAGS, args: [] },
     { sql: SQL_KANJI_TAGS, args: [] },
     { sql: SQL_NOTES, args: [] },
+    { sql: "SELECT * FROM study_sets", args: [] },
   ];
   if (opts.sessions) stmts.push({ sql: "SELECT * FROM sessions WHERE answered > 0 ORDER BY started_at DESC LIMIT 8", args: [] });
   if (opts.todaySince !== undefined)
@@ -96,7 +125,7 @@ export async function snapshot(opts: { sessions?: boolean; todaySince?: number; 
 
   const rs = await readMany(stmts);
   const rows = <T,>(i: number) => rs[i].rows as unknown as T[];
-  let i = 4;
+  let i = 5;
   const sessions = opts.sessions ? rows<SessionRow>(i++) : [];
   let today = { n: 0, c: 0 };
   if (opts.todaySince !== undefined) {
@@ -112,6 +141,7 @@ export async function snapshot(opts: { sessions?: boolean; todaySince?: number; 
     sessions,
     today,
     attempts,
+    sets: parseSets(rows<SetsRow>(4)),
   };
 }
 

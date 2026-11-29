@@ -4,7 +4,8 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { COOKIE, MAX_AGE, checkPassword, makeToken } from "@/lib/auth";
-import { KANJI_MAP, VOCAB_BY_KEY } from "@/lib/data";
+import { KANJI_MAP, VOCAB, VOCAB_BY_KEY, vocabKey } from "@/lib/data";
+import { kanjiItems, makeGroups } from "@/lib/sets";
 import * as repo from "@/lib/repo";
 
 export async function login(_prev: string | null, form: FormData): Promise<string | null> {
@@ -81,4 +82,14 @@ export async function toggleTag(char: string, tagId: number, on: boolean) {
   if (on) await repo.addKanjiToTag(tagId, [char]);
   else await repo.removeKanjiFromTag(tagId, [char]);
   revalidatePath(`/kanji/${char}`);
+}
+
+/** (Re)generate the fixed random sets for kanji or vocab. Scores are per item, so nothing is lost. */
+export async function generateSets(kind: "kanji" | "vocab", size: number, n5First: boolean) {
+  const n = Math.max(3, Math.min(100, Math.round(size)));
+  const items: [string, number][] = kind === "kanji" ? kanjiItems() : VOCAB.map((w) => [vocabKey(w), w.lv]);
+  const seed = Math.floor(Math.random() * 2 ** 31);
+  await repo.saveSets(kind, n, n5First, seed, makeGroups(items, n, n5First, seed));
+  revalidatePath("/sets");
+  revalidatePath("/");
 }

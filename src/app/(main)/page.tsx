@@ -3,6 +3,7 @@ import Link from "next/link";
 import { KANJI, VOCAB, vocabKey } from "@/lib/data";
 import { status, strength, TRACKS, STATUS_LABEL, type Status, type Track } from "@/lib/memory";
 import { snapshot } from "@/lib/repo";
+import { setProgress, SET_KIND_LABEL } from "@/lib/sets";
 import { STATUS_COLOR, strengthColor, fmtDate } from "@/lib/ui";
 
 const TRACK_LABEL: Record<Track, string> = { meaning: "คันจิ · ความหมาย", reading: "คันจิ · คำอ่าน", vocab: "คำศัพท์" };
@@ -15,7 +16,7 @@ function startOfTodayBkk(now: number) {
 
 export default async function Dashboard() {
   const now = requestNow();
-  const { stats, sessions, today } = await snapshot({ sessions: true, todaySince: startOfTodayBkk(now) });
+  const { stats, sessions, today, sets } = await snapshot({ sessions: true, todaySince: startOfTodayBkk(now) });
 
   const ALL: Track[] = [...TRACKS, "vocab"];
   const counts = Object.fromEntries(
@@ -116,6 +117,58 @@ export default async function Dashboard() {
             </div>
           ))}
         </div>
+      </section>
+
+      <section className="grid sm:grid-cols-2 gap-4">
+        {(["kanji", "vocab"] as const).map((kind) => {
+          const data = sets[kind];
+          if (!data) {
+            return (
+              <Link key={kind} href={`/sets?kind=${kind}`} className="card p-5 hover:-translate-y-0.5 transition">
+                <p className="label">ชุดท่องจำ · {SET_KIND_LABEL[kind]}</p>
+                <p className="font-semibold mt-1">ยังไม่ได้แบ่งชุด</p>
+                <p className="text-sm text-muted">สุ่มแบ่งเป็นชุดเล็กๆ ที่คงเดิมตลอด แล้วท่องทีละชุด →</p>
+              </Link>
+            );
+          }
+          const prog = data.groups.map((g) => setProgress(g, kind, stats, now));
+          const cur = prog.findIndex((p) => !p.done);
+          const doneCount = prog.filter((p) => p.done).length;
+          const p = cur >= 0 ? prog[cur] : null;
+          return (
+            <div key={kind} className="card p-5">
+              <p className="label">
+                ชุดท่องจำ · {SET_KIND_LABEL[kind]} · ครบแล้ว {doneCount}/{data.groups.length} ชุด
+              </p>
+              {p ? (
+                <>
+                  <p className="font-semibold mt-1">
+                    กำลังเรียนชุดที่ {cur + 1}{" "}
+                    <span className="text-sm text-muted font-normal">
+                      จำได้ดี {p.counts.mastered}/{p.total}
+                      {p.counts.due > 0 && ` · ต้องทวน ${p.counts.due}`}
+                    </span>
+                  </p>
+                  <div className="flex h-2 rounded-full overflow-hidden bg-line mt-2">
+                    {ORDER.map((s) => (
+                      <div key={s} style={{ width: `${(p.counts[s] / p.total) * 100}%`, background: STATUS_COLOR[s] }} />
+                    ))}
+                  </div>
+                  <div className="flex gap-2 mt-3">
+                    <Link href={`/sets?kind=${kind}&open=${cur + 1}`} className="btn btn-ghost !py-1.5 flex-1 text-sm">
+                      ดูรายการ
+                    </Link>
+                    <Link href={`/quiz?set=${kind}-${cur + 1}&go=1`} className="btn btn-shu !py-1.5 flex-1 text-sm">
+                      ทดสอบชุดนี้
+                    </Link>
+                  </div>
+                </>
+              ) : (
+                <p className="font-semibold mt-1 text-matcha">จำได้ครบทุกชุดแล้ว 🎉</p>
+              )}
+            </div>
+          );
+        })}
       </section>
 
       <section className="card p-5">
