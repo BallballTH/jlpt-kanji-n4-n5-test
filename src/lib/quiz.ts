@@ -1,5 +1,5 @@
 /** Build concrete questions from pool items (server side). */
-import { KANJI, KANJI_MAP, WORDS, WORDS_BY_KANJI, WORD_KEYS, type Kanji, type Word } from "./data";
+import { KANJI, KANJI_MAP, VOCAB, VOCAB_BY_KEY, WORDS, WORDS_BY_KANJI, WORD_KEYS, type Kanji, type Word } from "./data";
 import { readingDistractors, normReading, shuffle } from "./kana";
 import { QTYPE_TRACK, type PoolItem, type QType } from "./pool";
 import type { Track } from "./memory";
@@ -18,7 +18,7 @@ export type Question = {
   options: Option[];
   answer: number;
   /** shown after answering */
-  explain: { word?: string; reading?: string; gloss?: string; th: string; en: string; note?: string };
+  explain: { word?: string; reading?: string; gloss?: string; th: string; en: string; note?: string; level?: number };
 };
 
 type Meaning = { th: string; en: string; note?: string };
@@ -70,7 +70,7 @@ function meaningQuestion(k: Kanji, m: (c: string) => Meaning): Question {
 function readingQuestion(k: Kanji, m: (c: string) => Meaning): Question {
   const w = pickWord(k.char);
   // readings that are also valid for this written form -> never a distractor
-  const avoid = WORDS.filter((x) => x.w === w.w && x.r !== w.r).map((x) => x.r);
+  const avoid = [...(w.ra ?? []), ...WORDS.filter((x) => x.w === w.w && x.r !== w.r).map((x) => x.r)];
   const others = WORDS.filter((x) => x.id !== w.id).map((x) => x.r);
   const wrong = readingDistractors(w.r, others, avoid);
   const opts = shuffle([w.r, ...wrong]);
@@ -118,6 +118,49 @@ function writingQuestion(k: Kanji, m: (c: string) => Meaning): Question {
   };
 }
 
+/** rough word class from its shape, so distractors look alike */
+function wordClass(w: Word): string {
+  if (/^[\u30a0-\u30ffー]+$/.test(w.w)) return "katakana";
+  const last = w.w[w.w.length - 1];
+  if (w.w.endsWith("する")) return "suru";
+  if (/[\u4e00-\u9fff]/.test(w.w) && "うくぐすつぬぶむる".includes(last)) return "verb";
+  if (/[\u4e00-\u9fff]/.test(w.w) && last === "い") return "adj";
+  if (!/[\u4e00-\u9fff]/.test(w.w)) return "kana";
+  return "noun";
+}
+
+function vocabQuestion(w: Word, key: string, thOf: (w: Word) => string): Question {
+  const cls = wordClass(w);
+  const mine = thOf(w);
+  const same = shuffle(VOCAB.filter((x) => x !== w && wordClass(x) === cls));
+  const rest = shuffle(VOCAB.filter((x) => x !== w && wordClass(x) !== cls));
+  const picked: Word[] = [];
+  const seenTh = new Set([mine]);
+  for (const x of [...same, ...rest]) {
+    if (picked.length >= 3) break;
+    const t = thOf(x);
+    if (seenTh.has(t)) continue;
+    seenTh.add(t);
+    picked.push(x);
+  }
+  const opts = shuffle([w, ...picked]);
+  // words whose kanji are beyond N4 are usually written in kana on the test
+  const hasKanji = w.k.length > 0;
+  const prompt = hasKanji && !w.q ? w.r : w.w;
+  const readings = [w.r, ...(w.ra ?? [])].join("・");
+  return {
+    char: key,
+    type: "vocab",
+    track: "vocab",
+    wordId: w.id,
+    prompt,
+    highlight: [],
+    options: opts.map((x) => ({ label: thOf(x) })),
+    answer: opts.indexOf(w),
+    explain: { word: w.w, reading: readings === w.w ? undefined : readings, gloss: w.g, th: mine, en: "", level: w.lv },
+  };
+}
+
 export function buildQuestions(
   items: PoolItem[],
   thOverrides: Record<string, string | null>,
@@ -127,8 +170,18 @@ export function buildQuestions(
     const k = KANJI_MAP.get(c)!;
     return { th: thOverrides[c] || k.th, en: k.en, note: notes[c] || undefined };
   };
+  const thOf = (w: Word) => thOverrides[`v:${w.w}`] || w.th;
   const out: Question[] = [];
   for (const it of items) {
+    if (it.type === "vocab") {
+      const w = VOCAB_BY_KEY.get(it.char);
+      if (!w) continue;
+      const q = vocabQuestion(w, it.char, thOf);
+      const note = notes[it.char];
+      if (note) q.explain.note = note;
+      out.push(q);
+      continue;
+    }
     const k = KANJI_MAP.get(it.char);
     if (!k) continue;
     if (it.type !== "meaning" && !WORDS_BY_KANJI.get(k.char)?.length) continue;

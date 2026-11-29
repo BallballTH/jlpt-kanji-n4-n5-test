@@ -20,6 +20,12 @@ for lv in (5, 4):
         if c and c not in levels:
             levels[c] = lv
             order.append(c)
+# the tanos -> CSV conversion dropped two kanji (tanos has N5=80, N4=167)
+MISSING = [('分', 5, '半'), ('無', 4, '住')]  # (char, level, insert after)
+for c, lv, after in MISSING:
+    if c not in levels:
+        levels[c] = lv
+        order.insert(order.index(after) + 1, c)
 K = set(levels)
 
 meanings = {}
@@ -69,28 +75,72 @@ def prio_score(p):
 def to_hira(s):
     return ''.join(chr(ord(ch) - 0x60) if 'ァ' <= ch <= 'ヶ' else ch for ch in s)
 
-# --- JLPT words (tanos) ---
-words = []
-seen = set()
+# --- JLPT words (tanos): every N5/N4 word, incl. kana-only ---
+# typos / parse artefacts in the source lists
+FIX = {
+    ('明い', 'あかるい'): ('明るい', 'あかるい'),
+    ('勉強', 'べんきょうする'): ('勉強', 'べんきょう'),
+    ('お・金持ち', 'かねもち'): ('金持ち', 'かねもち'),
+    ('お・金持ち', 'おかねもち'): ('', ''),
+    ('真中', 'まんなか'): ('真ん中', 'まんなか'),
+    ('見る 観る', 'みる'): ('見る', 'みる'),
+    ('十', 'じゅう とお'): ('十', 'じゅう'),
+    ('伯父', 'おじいさん'): ('', ''),
+    ('叔父', 'おじいさん'): ('', ''),
+    ('叔父', 'おじさん'): ('', ''),
+    ('叔母さん', 'おばさん'): ('', ''),
+}
+TH = {}
+for line in open('vocab_th.tsv', encoding='utf8'):
+    line = line.rstrip('\n')
+    if line:
+        w_, t_ = line.split('\t')
+        TH[w_] = t_
+
+grouped = {}  # written -> {'lv', 'rs': [readings]}
 for lv in (5, 4):
     for r in list(csv.reader(open(BASE + f'vocab/parsedData/n{lv}_vocab_cleaned.csv')))[1:]:
-        w, rd = r[0].strip(), r[1].strip()
-        ks = [ch for ch in w if is_kanji(ch)]
-        if not ks or not all(ch in K for ch in ks):
+        w, rd = FIX.get((r[0].strip(), r[1].strip()), (r[0].strip(), r[1].strip()))
+        if not w:
             continue
-        rd = re.split(r'[ 、,/]', rd)[0]
-        rd = rd.replace('(', '').replace(')', '')
-        if not KANA.match(rd) or not re.match(r'^[぀-ヿ一-鿿ー々]+$', w):
+        # kana-only alternates got cross-multiplied by the parser (いい|よい) -> keep identity pairs only
+        if not any(is_kanji(c) for c in w) and w != rd:
             continue
-        if (w, rd) in seen:
-            continue
-        seen.add((w, rd))
-        words.append({'w': w, 'r': to_hira(rd), 'lv': lv, 'k': sorted(set(ks), key=ks.index),
-                      'g': gloss.get((w, rd), '')})
+        if rd.endswith('する') and not w.endswith('する'):
+            rd = rd[:-2]
+        g = grouped.setdefault(w, {'lv': lv, 'rs': []})
+        if rd not in g['rs']:
+            g['rs'].append(rd)
+
+# extend the gloss index to kanji outside the 247 (for words like 遊ぶ)
+extra_k = {ch for w in grouped for ch in w if is_kanji(ch)} - K
+for c in extra_k:
+    for entry in AW.get(c, []):
+        gg = fmt_gloss(entry)
+        for v in entry['variants']:
+            gloss.setdefault((v['written'], v['pronounced']), gg)
+
+words = []
+seen = set()
+for w, g in grouped.items():
+    assert w in TH, w
+    ks = [ch for ch in w if is_kanji(ch)]
+    rd = g['rs'][0]
+    entry = {'w': w, 'r': to_hira(rd) if ks else rd, 'lv': g['lv'], 'k': sorted(set(ks), key=ks.index),
+             'g': gloss.get((w, rd), ''), 'th': TH[w],
+             # usable for kanji reading/表記 questions: has kanji, all of them in the 247 list
+             'q': bool(ks) and all(ch in K for ch in ks)}
+    if len(g['rs']) > 1:
+        entry['ra'] = [to_hira(x) for x in g['rs'][1:]]
+    words.append(entry)
+    for x in g['rs']:
+        seen.add((w, x))
 
 # --- supplement with common JMdict words so every kanji has >= 3 words ---
 count = defaultdict(int)
 for x in words:
+    if not x['q']:
+        continue
     for ch in x['k']:
         count[ch] += 1
 TARGET = 3
@@ -131,7 +181,7 @@ for c in order:
         used_w.add(w)
         written_seen.add(w)
         seen.add((w, rd))
-        words.append({'w': w, 'r': to_hira(rd), 'lv': 0, 'k': sorted(set(ks), key=ks.index), 'g': g})
+        words.append({'w': w, 'r': to_hira(rd), 'lv': 0, 'k': sorted(set(ks), key=ks.index), 'g': g, 'th': '', 'q': True})
         for ch in set(ks):
             count[ch] += 1
         need -= 1
@@ -141,7 +191,7 @@ MANUAL = [('東京','とうきょう','Tokyo'),('牛肉','ぎゅうにく','beef
 for w, rd, g in MANUAL:
     if w not in written_seen:
         ks = [ch for ch in w if is_kanji(ch)]
-        words.append({'w': w, 'r': rd, 'lv': 0, 'k': ks, 'g': g})
+        words.append({'w': w, 'r': rd, 'lv': 0, 'k': ks, 'g': g, 'th': '', 'q': True})
         written_seen.add(w)
 
 for i, x in enumerate(words):
@@ -151,6 +201,6 @@ json.dump(kanji_out, open(f'{OUT}/kanji.json', 'w', encoding='utf8'), ensure_asc
 json.dump(words, open(f'{OUT}/words.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
 
 low = [c for c in order if count[c] < 2]
-print('kanji', len(kanji_out), 'words', len(words), 'jlpt', sum(1 for x in words if x['lv']), 'common', sum(1 for x in words if not x['lv']))
+print('kanji', len(kanji_out), 'words', len(words), 'jlpt', sum(1 for x in words if x['lv']), 'jlpt q', sum(1 for x in words if x['lv'] and x['q']), 'common', sum(1 for x in words if not x['lv']))
 print('kanji with <2 words:', ''.join(low))
 print('no gloss:', sum(1 for x in words if not x['g']))

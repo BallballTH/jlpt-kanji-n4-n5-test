@@ -1,11 +1,11 @@
 import { requestNow } from "@/lib/time";
 import Link from "next/link";
-import { KANJI } from "@/lib/data";
+import { KANJI, VOCAB, vocabKey } from "@/lib/data";
 import { status, strength, TRACKS, STATUS_LABEL, type Status, type Track } from "@/lib/memory";
 import { attemptsToday, getStats, recentSessions } from "@/lib/repo";
 import { STATUS_COLOR, strengthColor, fmtDate } from "@/lib/ui";
 
-const TRACK_LABEL: Record<Track, string> = { meaning: "ความหมาย", reading: "คำอ่าน" };
+const TRACK_LABEL: Record<Track, string> = { meaning: "คันจิ · ความหมาย", reading: "คันจิ · คำอ่าน", vocab: "คำศัพท์" };
 const ORDER: Status[] = ["mastered", "learning", "due", "new"];
 
 function startOfTodayBkk(now: number) {
@@ -17,10 +17,13 @@ export default async function Dashboard() {
   const now = requestNow();
   const [stats, sessions, today] = await Promise.all([getStats(), recentSessions(), attemptsToday(startOfTodayBkk(now))]);
 
+  const ALL: Track[] = [...TRACKS, "vocab"];
   const counts = Object.fromEntries(
-    TRACKS.map((t) => [t, { new: 0, due: 0, learning: 0, mastered: 0 } as Record<Status, number>]),
+    ALL.map((t) => [t, { new: 0, due: 0, learning: 0, mastered: 0 } as Record<Status, number>]),
   ) as Record<Track, Record<Status, number>>;
   for (const k of KANJI) for (const t of TRACKS) counts[t][status(stats[k.char]?.[t], now)]++;
+  for (const w of VOCAB) counts.vocab[status(stats[vocabKey(w)]?.vocab, now)]++;
+  const totalOf = (t: Track) => (t === "vocab" ? VOCAB.length : KANJI.length);
 
   const dueTotal = counts.meaning.due + counts.reading.due;
   const newTotal = counts.meaning.new + counts.reading.new;
@@ -56,33 +59,48 @@ export default async function Dashboard() {
             วันนี้ทำไป {today.n} ข้อ
             {today.n > 0 && <> · ถูก {Math.round((today.c / today.n) * 100)}%</>}
           </p>
-          <div className="flex flex-wrap gap-2 mt-5 relative">
-            <Link href="/quiz?preset=due" className="btn btn-shu">
-              ทวนตัวที่ถึงกำหนด <span className="opacity-80">({dueTotal})</span>
-            </Link>
-            <Link href="/quiz?preset=new" className="btn btn-primary">
-              เรียนตัวใหม่ <span className="opacity-70">({newTotal})</span>
-            </Link>
-            <Link href="/quiz?preset=weak" className="btn btn-ghost">
-              จุดอ่อน &lt;30% <span className="text-muted">({weak})</span>
-            </Link>
+          <div className="mt-5 relative space-y-2">
+            <div className="flex flex-wrap gap-2 items-center">
+              <span className="label w-16">คันจิ</span>
+              <Link href="/quiz?preset=due&types=meaning,reading" className="btn btn-shu !py-1.5">
+                ทวน <span className="opacity-80">({dueTotal})</span>
+              </Link>
+              <Link href="/quiz?preset=new&types=meaning,reading" className="btn btn-primary !py-1.5">
+                ตัวใหม่ <span className="opacity-70">({newTotal})</span>
+              </Link>
+              <Link href="/quiz?preset=weak&types=meaning,reading" className="btn btn-ghost !py-1.5">
+                จุดอ่อน <span className="text-muted">({weak})</span>
+              </Link>
+            </div>
+            <div className="flex flex-wrap gap-2 items-center">
+              <span className="label w-16">คำศัพท์</span>
+              <Link href="/quiz?preset=due&types=vocab" className="btn btn-shu !py-1.5">
+                ทวน <span className="opacity-80">({counts.vocab.due})</span>
+              </Link>
+              <Link href="/quiz?preset=new&types=vocab" className="btn btn-primary !py-1.5">
+                คำใหม่ <span className="opacity-70">({counts.vocab.new})</span>
+              </Link>
+              <Link href="/vocab" className="btn btn-ghost !py-1.5">
+                รายการคำศัพท์
+              </Link>
+            </div>
           </div>
         </div>
 
         <div className="card p-5 space-y-4">
-          {TRACKS.map((t) => (
+          {ALL.map((t) => (
             <div key={t}>
               <div className="flex justify-between text-sm mb-1.5">
                 <span className="font-medium">{TRACK_LABEL[t]}</span>
                 <span className="text-muted">
-                  จำได้ดี {counts[t].mastered}/{KANJI.length}
+                  จำได้ดี {counts[t].mastered}/{totalOf(t)}
                 </span>
               </div>
               <div className="flex h-3 rounded-full overflow-hidden bg-line">
                 {ORDER.map((s) => (
                   <div
                     key={s}
-                    style={{ width: `${(counts[t][s] / KANJI.length) * 100}%`, background: STATUS_COLOR[s] }}
+                    style={{ width: `${(counts[t][s] / totalOf(t)) * 100}%`, background: STATUS_COLOR[s] }}
                     title={`${STATUS_LABEL[s]} ${counts[t][s]}`}
                   />
                 ))}
@@ -103,7 +121,7 @@ export default async function Dashboard() {
       <section className="card p-5">
         <div className="flex items-baseline justify-between mb-3">
           <h2 className="font-semibold">แผนที่ความจำ</h2>
-          <span className="text-xs text-muted">ครึ่งบน = ความหมาย · ครึ่งล่าง = คำอ่าน</span>
+          <span className="text-xs text-muted">คันจิ: ครึ่งบน = ความหมาย · ครึ่งล่าง = คำอ่าน</span>
         </div>
         {[5, 4].map((lv) => (
           <div key={lv} className="mb-4 last:mb-0">

@@ -1,14 +1,14 @@
 import { requestNow } from "@/lib/time";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { KANJI, KANJI_MAP, WORDS_BY_KANJI, WORD_MAP } from "@/lib/data";
+import { ALL_WORDS_BY_KANJI, KANJI, KANJI_MAP, WORD_MAP } from "@/lib/data";
 import { accuracy, dueAt, status, strength, STATUS_LABEL, TRACKS, type Track } from "@/lib/memory";
 import { attemptsFor, getKanjiTags, getNote, getStats, getTags } from "@/lib/repo";
 import { QTYPE_LABEL, type QType } from "@/lib/pool";
 import { STATUS_COLOR, fmtDate, fmtDays, pct, strengthColor } from "@/lib/ui";
 import { NoteEditor, TagToggles } from "@/components/KanjiDetailClient";
 
-const TRACK_LABEL: Record<Track, string> = { meaning: "ความหมาย", reading: "คำอ่าน" };
+const TRACK_LABEL: Record<Track, string> = { meaning: "ความหมาย", reading: "คำอ่าน", vocab: "คำศัพท์" };
 
 export default async function KanjiDetail({ params }: { params: Promise<{ char: string }> }) {
   const { char: raw } = await params;
@@ -25,7 +25,7 @@ export default async function KanjiDetail({ params }: { params: Promise<{ char: 
     attemptsFor(char),
   ]);
   const st = stats[char] ?? {};
-  const words = WORDS_BY_KANJI.get(char) ?? [];
+  const words = ALL_WORDS_BY_KANJI.get(char) ?? [];
   const idx = KANJI.indexOf(k);
   const prev = KANJI[idx - 1];
   const next = KANJI[idx + 1];
@@ -134,7 +134,8 @@ export default async function KanjiDetail({ params }: { params: Promise<{ char: 
       </section>
 
       <section className="card p-5">
-        <h3 className="font-semibold mb-3">คำศัพท์ที่ใช้ทดสอบ ({words.length})</h3>
+        <h3 className="font-semibold mb-1">คำศัพท์ที่มีตัวนี้ ({words.length})</h3>
+        <p className="text-xs text-muted mb-2">คำที่มีเครื่องหมาย * มีคันจิเกิน N4 จึงไม่ใช้ถามคำอ่าน/表記</p>
         <ul className="divide-y divide-line">
           {words.map((w) => (
             <li key={w.id} className="py-2 flex items-baseline gap-3 flex-wrap">
@@ -145,9 +146,13 @@ export default async function KanjiDetail({ params }: { params: Promise<{ char: 
                   </span>
                 ))}
               </span>
-              <span className="jp text-muted">{w.r}</span>
+              {!w.q && <span className="text-muted">*</span>}
+              <span className="jp text-muted">{[w.r, ...(w.ra ?? [])].join("・")}</span>
               <span className="text-xs px-1.5 rounded bg-ink/5 text-muted">{w.lv ? `N${w.lv}` : "common"}</span>
-              <span className="text-sm text-muted truncate basis-full sm:basis-auto sm:flex-1">{w.g}</span>
+              <span className="text-sm truncate basis-full sm:basis-auto sm:flex-1">
+                {w.th && <b className="font-medium mr-2">{w.th}</b>}
+                <span className="text-muted">{w.g}</span>
+              </span>
             </li>
           ))}
         </ul>

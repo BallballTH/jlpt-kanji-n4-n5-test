@@ -12,6 +12,8 @@ export default async function QuizPage({ searchParams }: { searchParams: Promise
       tags={tags}
       preset={sp.preset ?? null}
       char={sp.char ?? null}
+      word={sp.word ?? null}
+      types={sp.types ?? null}
       tag={sp.tag ? Number(sp.tag) : null}
       now={requestNow()}
     />

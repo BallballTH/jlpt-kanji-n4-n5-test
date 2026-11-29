@@ -1,6 +1,7 @@
 /** Memory model shared by server and client. See SPEC.md §2. */
 
-export type Track = "meaning" | "reading";
+export type Track = "meaning" | "reading" | "vocab";
+/** kanji tracks (vocab words use the "vocab" track, keyed "v:<word>") */
 export const TRACKS: Track[] = ["meaning", "reading"];
 
 export type TrackStat = {

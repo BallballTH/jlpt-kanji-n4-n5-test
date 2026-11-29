@@ -14,6 +14,8 @@ type Props = {
   tags: Tag[];
   preset: string | null;
   char: string | null;
+  word: string | null;
+  types: string | null;
   tag: number | null;
   now: number;
 };
@@ -53,7 +55,8 @@ const PRESETS: Preset[] = [
   },
 ];
 
-const ALL_TYPES: QType[] = ["meaning", "reading", "writing"];
+const ALL_TYPES: QType[] = ["meaning", "reading", "writing", "vocab"];
+const KANJI_TYPES: QType[] = ["meaning", "reading", "writing"];
 
 type Result = { q: Question; chosen: number; correct: boolean; stat?: TrackStat };
 
@@ -62,12 +65,16 @@ export function QuizApp(props: Props) {
     const p = PRESETS.find((x) => x.id === props.preset);
     const base = { ...DEFAULT_CONFIG, ...(p?.cfg ?? {}) };
     if (props.tag) base.tagIds = [props.tag];
+    const t = (props.types ?? "").split(",").filter((x): x is QType => ALL_TYPES.includes(x as QType));
+    if (t.length) base.types = t;
     return base;
-  }, [props.preset, props.tag]);
+  }, [props.preset, props.tag, props.types]);
 
   const [cfg, setCfg] = useState<QuizConfig>(initial);
   const [activePreset, setActivePreset] = useState<string | null>(props.preset);
-  const [phase, setPhase] = useState<"setup" | "loading" | "play" | "result">(props.char ? "loading" : "setup");
+  const [phase, setPhase] = useState<"setup" | "loading" | "play" | "result">(
+    props.char || props.word ? "loading" : "setup",
+  );
   const [error, setError] = useState<string | null>(null);
   const [session, setSession] = useState<{ id: number; questions: Question[] } | null>(null);
   const [results, setResults] = useState<Result[]>([]);
@@ -98,12 +105,18 @@ export function QuizApp(props: Props) {
 
   // /quiz?char=会 -> start immediately with all types for that kanji
   const autoStarted = useRef(false);
+  /* eslint-disable react-hooks/set-state-in-effect -- one-shot auto start from URL (?char= / ?word=) */
   useEffect(() => {
-    if (props.char && !autoStarted.current) {
+    if (autoStarted.current) return;
+    if (props.char) {
       autoStarted.current = true;
-      start({ ...DEFAULT_CONFIG, items: ALL_TYPES.map((type) => ({ char: props.char!, type })) });
+      start({ ...DEFAULT_CONFIG, items: KANJI_TYPES.map((type) => ({ char: props.char!, type })) });
+    } else if (props.word) {
+      autoStarted.current = true;
+      start({ ...DEFAULT_CONFIG, items: [{ char: `v:${props.word}`, type: "vocab" }] });
     }
-  }, [props.char, start]);
+  }, [props.char, props.word, start]);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   const set = (patch: Partial<QuizConfig>) => {
     setActivePreset(null);
@@ -201,7 +214,7 @@ export function QuizApp(props: Props) {
               >
                 {QTYPE_LABEL[t]}
                 <span className="opacity-60 text-xs">
-                  {t === "meaning" ? "漢→意味" : t === "reading" ? "漢字読み" : "かな→漢字"}
+                  {t === "meaning" ? "漢→意味" : t === "reading" ? "漢字読み" : t === "writing" ? "かな→漢字" : "語→意味"}
                 </span>
               </Chip>
             ))}
@@ -355,6 +368,7 @@ const PROMPT_TITLE: Record<QType, string> = {
   meaning: "คันจินี้มีความหมายว่า?",
   reading: "คำที่ขีดเส้นใต้อ่านว่า?",
   writing: "คำนี้เขียนด้วยคันจิอย่างไร?",
+  vocab: "คำนี้แปลว่า?",
 };
 
 function Player({
@@ -453,7 +467,7 @@ function Player({
           <Prompt q={q} />
         </div>
 
-        <div className={`grid gap-2 ${q.type === "meaning" ? "grid-cols-1" : "grid-cols-2"}`}>
+        <div className={`grid gap-2 ${q.type === "meaning" || q.type === "vocab" ? "grid-cols-1" : "grid-cols-2"}`}>
           {q.options.map((o, idx) => {
             const state = !answered ? "idle" : idx === q.answer ? "right" : idx === chosen ? "wrong" : "dim";
             return (
@@ -471,7 +485,7 @@ function Player({
                 }`}
               >
                 <span className="absolute top-1.5 right-2.5 text-[10px] text-muted">{idx + 1}</span>
-                <span className={q.type === "meaning" ? "font-medium" : "mincho text-xl"}>{o.label}</span>
+                <span className={q.type === "meaning" || q.type === "vocab" ? "font-medium" : "mincho text-xl"}>{o.label}</span>
                 {o.sub && <span className="block text-xs text-muted">{o.sub}</span>}
               </button>
             );
@@ -483,6 +497,22 @@ function Player({
             <p className={`font-semibold mb-2 ${isRight ? "text-matcha" : "text-shu"}`}>
               {isRight ? "正解！ ถูกต้อง" : "ไม่ถูก — คำตอบคือ " + q.options[q.answer].label}
             </p>
+            {q.type === "vocab" ? (
+              <div className="text-sm space-y-0.5">
+                <p>
+                  <Link href={`/vocab?q=${encodeURIComponent(q.explain.word!)}`} target="_blank" className="mincho text-3xl hover:text-shu mr-2">
+                    {q.explain.word}
+                  </Link>
+                  {q.explain.reading && <span className="jp text-muted">【{q.explain.reading}】</span>}
+                  <span className="text-xs text-muted ml-2">N{q.explain.level}</span>
+                </p>
+                <p>
+                  <b>{q.explain.th}</b>
+                </p>
+                {q.explain.note && <p className="text-xs bg-kin/10 text-ink rounded px-2 py-1 mt-1">📝 {q.explain.note}</p>}
+                {stat && <p className="text-xs text-muted">ความจำจะลดครึ่งใน {fmtDays(stat.halfLife)}</p>}
+              </div>
+            ) : (
             <div className="flex gap-4 items-start">
               <Link href={`/kanji/${encodeURIComponent(q.char)}`} target="_blank" className="mincho text-5xl leading-none hover:text-shu">
                 {q.char}
@@ -505,6 +535,7 @@ function Player({
                 )}
               </div>
             </div>
+            )}
             <button onClick={next} className="btn btn-primary w-full mt-4">
               {i + 1 >= questions.length ? "ดูผล" : "ถัดไป"} <span className="opacity-50 text-xs">Enter</span>
             </button>
@@ -518,6 +549,14 @@ function Player({
 function Prompt({ q }: { q: Question }) {
   if (q.type === "meaning") {
     return <span className="mincho text-8xl leading-none">{q.prompt}</span>;
+  }
+  if (q.type === "vocab") {
+    const len = [...q.prompt].length;
+    return (
+      <span className={`mincho leading-tight text-center break-all ${len <= 4 ? "text-6xl" : len <= 7 ? "text-5xl" : "text-4xl"}`}>
+        {q.prompt}
+      </span>
+    );
   }
   if (q.type === "writing") {
     return (
@@ -594,14 +633,20 @@ function ResultView({
         {results.map((r, idx) => (
           <Link
             key={idx}
-            href={`/kanji/${encodeURIComponent(r.q.char)}`}
+            href={
+              r.q.type === "vocab"
+                ? `/vocab?q=${encodeURIComponent(r.q.explain.word!)}`
+                : `/kanji/${encodeURIComponent(r.q.char)}`
+            }
             className="flex items-center gap-3 px-4 py-2.5 hover:bg-ink/[0.03]"
           >
             <span className={`w-5 text-center ${r.correct ? "text-matcha" : "text-shu"}`}>{r.correct ? "○" : "✕"}</span>
-            <span className="mincho text-2xl w-10">{r.q.char}</span>
+            <span className="mincho text-2xl w-10 truncate">{r.q.type === "vocab" ? r.q.explain.word : r.q.char}</span>
             <span className="text-xs px-1.5 py-0.5 rounded bg-ink/5 text-muted shrink-0">{QTYPE_LABEL[r.q.type]}</span>
             <span className="text-sm truncate flex-1">
-              {r.q.type === "meaning" ? r.q.explain.th : `${r.q.explain.word}【${r.q.explain.reading}】`}
+              {r.q.type === "meaning" || r.q.type === "vocab"
+                ? r.q.explain.th
+                : `${r.q.explain.word}【${r.q.explain.reading}】`}
             </span>
             {!r.correct && <span className="text-xs text-shu truncate max-w-28">ตอบ {r.q.options[r.chosen].label}</span>}
           </Link>

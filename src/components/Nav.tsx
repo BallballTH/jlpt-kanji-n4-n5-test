@@ -7,6 +7,7 @@ const ITEMS = [
   { href: "/", label: "หน้าแรก", icon: "家" },
   { href: "/quiz", label: "ทดสอบ", icon: "試" },
   { href: "/kanji", label: "คันจิ", icon: "字" },
+  { href: "/vocab", label: "คำศัพท์", icon: "語" },
   { href: "/tags", label: "หมวดหมู่", icon: "類" },
 ];
 
@@ -33,7 +34,7 @@ export function Nav({ variant }: { variant: "top" | "bottom" }) {
   }
   return (
     <nav className="md:hidden fixed bottom-0 inset-x-0 z-20 bg-card/95 backdrop-blur border-t border-line pb-[env(safe-area-inset-bottom)]">
-      <div className="grid grid-cols-4">
+      <div className="grid grid-cols-5">
         {ITEMS.map((it) => (
           <Link
             key={it.href}

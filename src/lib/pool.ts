@@ -1,10 +1,10 @@
 /** Quiz candidate pool — shared by the setup page (preview count) and the server (building). */
-import { KANJI, WORDS_BY_KANJI } from "./data";
+import { KANJI, VOCAB, WORDS_BY_KANJI, vocabKey } from "./data";
 import { accuracy, strength, type StatsMap, type Track } from "./memory";
 
-export type QType = "meaning" | "reading" | "writing";
-export const QTYPE_TRACK: Record<QType, Track> = { meaning: "meaning", reading: "reading", writing: "reading" };
-export const QTYPE_LABEL: Record<QType, string> = { meaning: "ความหมาย", reading: "คำอ่าน", writing: "表記" };
+export type QType = "meaning" | "reading" | "writing" | "vocab";
+export const QTYPE_TRACK: Record<QType, Track> = { meaning: "meaning", reading: "reading", writing: "reading", vocab: "vocab" };
+export const QTYPE_LABEL: Record<QType, string> = { meaning: "ความหมาย", reading: "คำอ่าน", writing: "表記", vocab: "คำศัพท์" };
 
 export type QuizConfig = {
   count: number; // 0 = all
@@ -47,21 +47,39 @@ export function buildPool(
   }
   const out: PoolItem[] = [];
   const tagSet = new Set(cfg.tagIds);
-  for (const k of KANJI) {
-    if (!cfg.levels.includes(k.level)) continue;
-    if (tagSet.size && !(kanjiTags[k.char] ?? []).some((t) => tagSet.has(t))) continue;
-    for (const type of cfg.types) {
-      if (type !== "meaning" && !(WORDS_BY_KANJI.get(k.char)?.length)) continue;
-      const st = stats[k.char]?.[QTYPE_TRACK[type]];
-      const str = strength(st, now);
-      if (str === null) {
-        if (cfg.includeNew) out.push({ char: k.char, type, weight: 1 });
-        continue;
+  const tagged = (c: string) => (kanjiTags[c] ?? []).some((t) => tagSet.has(t));
+
+  const consider = (key: string, type: QType) => {
+    const st = stats[key]?.[QTYPE_TRACK[type]];
+    const str = strength(st, now);
+    if (str === null) {
+      if (cfg.includeNew) out.push({ char: key, type, weight: 1 });
+      return;
+    }
+    if (!cfg.includeSeen) return;
+    const v = (cfg.metric === "strength" ? str : accuracy(st)!) * 100;
+    if (v + 1e-9 < cfg.min || v - 1e-9 > cfg.max) return;
+    out.push({ char: key, type, weight: 1.05 - str });
+  };
+
+  const kanjiTypes = cfg.types.filter((t) => t !== "vocab");
+  if (kanjiTypes.length) {
+    for (const k of KANJI) {
+      if (!cfg.levels.includes(k.level)) continue;
+      if (tagSet.size && !tagged(k.char)) continue;
+      for (const type of kanjiTypes) {
+        if (type !== "meaning" && !WORDS_BY_KANJI.get(k.char)?.length) continue;
+        consider(k.char, type);
       }
-      if (!cfg.includeSeen) continue;
-      const v = (cfg.metric === "strength" ? str : accuracy(st)!) * 100;
-      if (v + 1e-9 < cfg.min || v - 1e-9 > cfg.max) continue;
-      out.push({ char: k.char, type, weight: 1.05 - str });
+    }
+  }
+
+  if (cfg.types.includes("vocab")) {
+    for (const w of VOCAB) {
+      if (!cfg.levels.includes(w.lv as 4 | 5)) continue;
+      // tag filter: word must contain a kanji from the selected tags
+      if (tagSet.size && !w.k.some(tagged)) continue;
+      consider(vocabKey(w), "vocab");
     }
   }
   return out;

@@ -1,9 +1,9 @@
 # 漢字 Kanji Memory
 
-เว็บจำคันจิ JLPT N5 + N4 (245 ตัว) สำหรับใช้คนเดียว รายละเอียดการออกแบบอยู่ใน [SPEC.md](SPEC.md)
+เว็บจำคันจิ JLPT N5 + N4 (247 ตัว) และคำศัพท์ N5 + N4 (1,307 คำ) สำหรับใช้คนเดียว รายละเอียดการออกแบบอยู่ใน [SPEC.md](SPEC.md)
 
-- ทดสอบได้ 3 แบบ: ความหมาย / คำอ่าน (漢字読み) / 表記 — เป็นตัวเลือก 4 ข้อทั้งหมด
-- เก็บคะแนนแยก track ความหมายกับคำอ่าน ความจำลดลงตามเวลา (spaced repetition)
+- ทดสอบได้ 4 แบบ: ความหมายคันจิ / คำอ่าน (漢字読み) / 表記 / คำศัพท์→ความหมาย — เป็นตัวเลือก 4 ข้อทั้งหมด
+- เก็บคะแนนแยก track ความหมาย / คำอ่าน ของคันจิ และรายคำของคำศัพท์ ความจำลดลงตามเวลา (spaced repetition)
 - กรองข้อสอบตามช่วง % ได้, preset "ต้องทวนวันนี้ / จุดอ่อน / ตัวใหม่", ทำใหม่เฉพาะข้อผิด
 - หมวดหมู่ (tag), แก้ความหมายไทย และจดโน้ตวิธีจำได้
 
@@ -29,40 +29,39 @@ git init
 git add .
 git commit -m "Kanji Memory"
 git branch -M main
-git remote add origin https://github.com/<username>/<repo>.git
+git remote add origin https://github.com/BallballTH/jlpt-kanji-n4-n5-test.git
 git push -u origin main
 ```
 
 `.env.local` กับ `local.db` อยู่ใน `.gitignore` แล้ว รหัสผ่านจึงไม่หลุดขึ้น GitHub
 
-## 3. สร้างฐานข้อมูล Turso (ฟรี)
+## 3. Deploy บน Vercel + สร้าง DB Turso (ฟรีทั้งคู่)
 
-1. สมัครที่ https://app.turso.tech
-2. กด **Create Database** ตั้งชื่ออะไรก็ได้ เช่น `kanji` แล้วเลือก region ที่ใกล้ เช่น Singapore / Tokyo
-3. ในหน้า database ให้คัดลอก **URL** ซึ่งขึ้นต้นด้วย `libsql://...`
-4. กด **Create Token** แล้วคัดลอก token
-
-ไม่ต้องสร้างตารางเอง แอปจะสร้างให้ตอนเปิดใช้ครั้งแรก
-
-## 4. Deploy บน Vercel (ฟรี)
-
-1. สมัครที่ https://vercel.com ด้วยบัญชี GitHub
-2. **Add New → Project** → เลือก repo นี้ → **Import**
-3. ที่ **Environment Variables** ใส่ค่าเหล่านี้:
+1. สมัคร https://vercel.com ด้วยบัญชี GitHub
+2. **Add New → Project** → เลือก repo `jlpt-kanji-n4-n5-test` → ที่ **Environment Variables** ใส่ 2 ตัว:
 
 | ชื่อ | ค่า |
 |---|---|
 | `APP_PASSWORD` | รหัสผ่านสำหรับเข้าเว็บ |
-| `SESSION_SECRET` | ข้อความสุ่มยาวๆ (สร้างได้ด้วย `node -e "console.log(crypto.randomUUID()+crypto.randomUUID())"`) |
-| `TURSO_DATABASE_URL` | `libsql://...` จากข้อ 3 |
-| `TURSO_AUTH_TOKEN` | token จากข้อ 3 |
-| `EXAM_DATE` | (ไม่ใส่ก็ได้) วันสอบ เช่น `2026-12-06` |
+| `SESSION_SECRET` | ข้อความสุ่มยาวๆ (สร้างด้วย `node -e "console.log(crypto.randomUUID()+crypto.randomUUID())"`) |
 
-4. กด **Deploy** รอสัก 1 นาทีก็จะได้ URL `https://<project>.vercel.app` เปิดได้ทั้งคอมและมือถือ
+3. กด **Deploy** — รอบแรกจะเปิดเว็บได้ แต่ยังไม่มี DB
+4. ในหน้าโปรเจกต์ไปที่แท็บ **Storage → Create Database → Turso** → เลือก plan Free → region ใกล้ๆ (เช่น Tokyo/Singapore) → **Connect** กับโปรเจกต์นี้
+   Vercel จะใส่ `TURSO_DATABASE_URL` และ `TURSO_AUTH_TOKEN` ให้อัตโนมัติ
+5. แท็บ **Deployments** → เมนู ⋯ ของอันล่าสุด → **Redeploy** (เพื่อให้ได้ env ใหม่)
+6. เปิด `https://<project>.vercel.app` → login → ใช้ได้ทั้งคอมและมือถือ (กด "เพิ่มไปยังหน้าจอโฮม" บนมือถือจะเหมือนแอป)
 
+ไม่ต้องสร้างตารางเอง แอปจะสร้างให้ตอนเปิดใช้ครั้งแรก
 หลังจากนี้ทุกครั้งที่ `git push` Vercel จะ deploy ใหม่ให้อัตโนมัติ
 
-> ถ้าเปลี่ยน `SESSION_SECRET` ทุกเครื่องจะต้อง login ใหม่
+> ทางเลือก: สร้าง DB เองที่ https://app.turso.tech แล้วใส่ `TURSO_DATABASE_URL` / `TURSO_AUTH_TOKEN` เองใน Environment Variables ก็ได้
+> `EXAM_DATE` (ไม่ใส่ก็ได้ ค่าเริ่มต้น 2026-12-06) · ถ้าเปลี่ยน `SESSION_SECRET` ทุกเครื่องต้อง login ใหม่
+
+## 4. ข้อมูลคันจิ/คำศัพท์มาจากไหน
+
+- คันจิ N5 80 ตัว + N4 167 ตัว จากลิสต์ของ Jonathan Waller (tanos.co.uk) — JLPT ไม่มีลิสต์ทางการตั้งแต่ปี 2010 ทุกเว็บใช้ลิสต์ที่รวบรวมเอง
+- คำศัพท์: ลิสต์คำศัพท์ N5/N4 ของ tanos ทั้ง 1,307 คำ (รวมคำคานะล้วนและคาตาคานะ) ความหมายไทยร่างเอง แก้ได้ในหน้า "คำศัพท์"
+- คำที่ใช้ถามคำอ่าน/表記 ของคันจิ: คำ JLPT ที่คันจิทุกตัวอยู่ใน 247 ตัวนี้ + คำ common จาก JMdict ที่เติมให้คันจิทุกตัวมีอย่างน้อย 3 คำ
 
 ## 5. โครงสร้างโปรเจกต์
 
@@ -77,7 +76,8 @@ src/
   proxy.ts                      เช็ค login ทุก request
   app/(main)/...                หน้าเว็บ
 scripts/build_data.py           สคริปต์สร้าง kanji.json / words.json ใหม่
-scripts/meanings.tsv            ความหมายไทย/อังกฤษเริ่มต้น
+scripts/meanings.tsv            ความหมายไทย/อังกฤษเริ่มต้นของคันจิ
+scripts/vocab_th.tsv            ความหมายไทยเริ่มต้นของคำศัพท์
 ```
 
 ## เครดิตข้อมูล

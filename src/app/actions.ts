@@ -4,7 +4,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { COOKIE, MAX_AGE, checkPassword, makeToken } from "@/lib/auth";
-import { KANJI_MAP } from "@/lib/data";
+import { KANJI_MAP, VOCAB_BY_KEY } from "@/lib/data";
 import * as repo from "@/lib/repo";
 
 export async function login(_prev: string | null, form: FormData): Promise<string | null> {
@@ -33,6 +33,15 @@ export async function saveNote(char: string, meaningTh: string, note: string) {
   const th = meaningTh.trim() && meaningTh.trim() !== def ? meaningTh.trim() : null;
   await repo.saveNote(char, th, note.trim() || null);
   revalidatePath(`/kanji/${char}`);
+}
+
+/** Thai meaning override for a vocab word (key "v:<word>") */
+export async function saveVocabNote(key: string, meaningTh: string, note: string) {
+  const w = VOCAB_BY_KEY.get(key);
+  if (!w) return;
+  const th = meaningTh.trim() && meaningTh.trim() !== w.th ? meaningTh.trim() : null;
+  await repo.saveNote(key, th, note.trim() || null);
+  revalidatePath("/vocab");
 }
 
 export async function createTag(name: string, color: string) {
