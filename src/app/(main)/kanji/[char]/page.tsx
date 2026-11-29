@@ -7,6 +7,7 @@ import { snapshot } from "@/lib/repo";
 import { QTYPE_LABEL, type QType } from "@/lib/pool";
 import { STATUS_COLOR, fmtDate, fmtDays, pct, strengthColor } from "@/lib/ui";
 import { NoteEditor, TagToggles } from "@/components/KanjiDetailClient";
+import { posShort } from "@/lib/pos";
 
 const TRACK_LABEL: Record<Track, string> = { meaning: "ความหมาย", reading: "คำอ่าน", vocab: "คำศัพท์" };
 
@@ -144,6 +145,7 @@ export default async function KanjiDetail({ params }: { params: Promise<{ char: 
               {!w.q && <span className="text-muted">*</span>}
               <span className="jp text-muted">{[w.r, ...(w.ra ?? [])].join("・")}</span>
               <span className="text-xs px-1.5 rounded bg-ink/5 text-muted">{w.lv ? `N${w.lv}` : "common"}</span>
+              {w.p && <span className="jp text-[11px] text-ai">{posShort(w.p)}</span>}
               <span className="text-sm truncate basis-full sm:basis-auto sm:flex-1">
                 {w.th && <b className="font-medium mr-2">{w.th}</b>}
                 <span className="text-muted">{w.g}</span>

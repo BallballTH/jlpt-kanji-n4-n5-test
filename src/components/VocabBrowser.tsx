@@ -7,6 +7,8 @@ import { accuracy, dueAt, status, strength, STATUS_LABEL, type Status, type Stat
 import type { Note } from "@/lib/repo";
 import { STATUS_COLOR, fmtDays, pct, strengthColor } from "@/lib/ui";
 import { saveVocabNote } from "@/app/actions";
+import { posClass, posShort, POS_CLASS_LABEL, type PosClass } from "@/lib/pos";
+import { PosChips } from "./Pos";
 
 type Props = { stats: StatsMap; notes: Record<string, Note>; initialQuery: string; now: number };
 type Sort = "order" | "weak" | "kana";
@@ -21,6 +23,7 @@ export function VocabBrowser({ stats, notes, initialQuery, now }: Props) {
   const [levels, setLevels] = useState<number[]>([5, 4]);
   const [statuses, setStatuses] = useState<Status[]>([]);
   const [kind, setKind] = useState<"all" | "kanji" | "kana">("all");
+  const [classes, setClasses] = useState<PosClass[]>([]);
   const [sort, setSort] = useState<Sort>("order");
   const [limit, setLimit] = useState(PAGE);
   const [open, setOpen] = useState<string | null>(null);
@@ -39,6 +42,7 @@ export function VocabBrowser({ stats, notes, initialQuery, now }: Props) {
       if (statuses.length && !statuses.includes(s)) return false;
       if (kind === "kanji" && !w.k.length) return false;
       if (kind === "kana" && w.k.length) return false;
+      if (classes.length && !classes.includes(posClass(w.p))) return false;
       if (term) {
         const th = localTh[vocabKey(w)] ?? notes[vocabKey(w)]?.meaning_th ?? w.th;
         const hay = [w.w, toHira(w.r), ...(w.ra ?? []), th, w.g].join(" ").toLowerCase();
@@ -49,7 +53,7 @@ export function VocabBrowser({ stats, notes, initialQuery, now }: Props) {
     if (sort === "weak") list.sort((a, b) => (a.str ?? -1) - (b.str ?? -1));
     if (sort === "kana") list.sort((a, b) => toHira(a.w.r).localeCompare(toHira(b.w.r), "ja"));
     return list;
-  }, [q, levels, statuses, kind, sort, stats, notes, localTh, now]);
+  }, [q, levels, statuses, kind, classes, sort, stats, notes, localTh, now]);
 
   const toggle = <T,>(arr: T[], v: T) => (arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v]);
   const counts = useMemo(() => {
@@ -112,6 +116,14 @@ export function VocabBrowser({ stats, notes, initialQuery, now }: Props) {
           </select>
         </div>
         <div className="flex flex-wrap gap-2 items-center text-sm">
+          <span className="label">ชนิดคำ</span>
+          {(Object.keys(POS_CLASS_LABEL) as PosClass[]).map((c) => (
+            <button key={c} className="chip" data-on={classes.includes(c)} onClick={() => setClasses(toggle(classes, c))}>
+              {POS_CLASS_LABEL[c]}
+            </button>
+          ))}
+        </div>
+        <div className="flex flex-wrap gap-2 items-center text-sm">
           {(["new", "due", "learning", "mastered"] as Status[]).map((s) => (
             <button key={s} className="chip" data-on={statuses.includes(s)} onClick={() => setStatuses(toggle(statuses, s))}>
               <i className="w-2 h-2 rounded-full" style={{ background: STATUS_COLOR[s] }} />
@@ -134,7 +146,10 @@ export function VocabBrowser({ stats, notes, initialQuery, now }: Props) {
                   <span className="mincho text-xl block truncate">{w.w}</span>
                   {w.r !== w.w && <span className="jp text-xs text-muted block truncate">{[w.r, ...(w.ra ?? [])].join("・")}</span>}
                 </span>
-                <span className="flex-1 min-w-0 text-sm truncate">{thOf(w)}</span>
+                <span className="flex-1 min-w-0 text-sm truncate">
+                  {thOf(w)}
+                  <span className="jp text-[11px] text-ai ml-2">{posShort(w.p)}</span>
+                </span>
                 <span className="text-[10px] px-1.5 rounded bg-ink/5 text-muted shrink-0">N{w.lv}</span>
                 <span className="w-14 sm:w-20 shrink-0" title={`${STATUS_LABEL[s]} ${pct(str)}`}>
                   <span className="block h-1.5 rounded-full bg-line overflow-hidden">
@@ -218,7 +233,8 @@ function WordDetail(props: {
           </p>
         </div>
       </div>
-      {w.g && <p className="text-xs text-muted">EN (JMdict, ลำดับความหมายอาจไม่ตรง): {w.g}</p>}
+      <PosChips p={w.p} />
+      {w.g && <p className="text-xs text-muted">EN: {w.g}</p>}
       {w.k.length > 0 && (
         <div className="flex gap-1 flex-wrap items-center">
           <span className="label mr-1">คันจิ</span>

@@ -2,6 +2,7 @@
 import { KANJI, KANJI_MAP, VOCAB, VOCAB_BY_KEY, WORDS, WORDS_BY_KANJI, WORD_KEYS, type Kanji, type Word } from "./data";
 import { readingDistractors, normReading, shuffle } from "./kana";
 import { QTYPE_TRACK, type PoolItem, type QType } from "./pool";
+import { posClass } from "./pos";
 import type { Track } from "./memory";
 
 export type Option = { label: string; sub?: string };
@@ -18,7 +19,17 @@ export type Question = {
   options: Option[];
   answer: number;
   /** shown after answering */
-  explain: { word?: string; reading?: string; gloss?: string; th: string; en: string; note?: string; level?: number };
+  explain: {
+    word?: string;
+    reading?: string;
+    gloss?: string;
+    th: string;
+    en: string;
+    note?: string;
+    level?: number;
+    pos?: string[];
+    wordTh?: string;
+  };
 };
 
 type Meaning = { th: string; en: string; note?: string };
@@ -83,7 +94,7 @@ function readingQuestion(k: Kanji, m: (c: string) => Meaning): Question {
     highlight: highlightIdx(w.w, k.char),
     options: opts.map((label) => ({ label })),
     answer: opts.indexOf(w.r),
-    explain: { word: w.w, reading: w.r, gloss: w.g, ...m(k.char) },
+    explain: { word: w.w, reading: w.r, gloss: w.g, ...m(k.char), pos: w.p, wordTh: w.th || undefined },
   };
 }
 
@@ -114,19 +125,16 @@ function writingQuestion(k: Kanji, m: (c: string) => Meaning): Question {
     highlight: [],
     options: opts.map((label) => ({ label })),
     answer: opts.indexOf(w.w),
-    explain: { word: w.w, reading: w.r, gloss: w.g, ...m(k.char) },
+    explain: { word: w.w, reading: w.r, gloss: w.g, ...m(k.char), pos: w.p, wordTh: w.th || undefined },
   };
 }
 
 /** rough word class from its shape, so distractors look alike */
 function wordClass(w: Word): string {
-  if (/^[\u30a0-\u30ffー]+$/.test(w.w)) return "katakana";
-  const last = w.w[w.w.length - 1];
-  if (w.w.endsWith("する")) return "suru";
-  if (/[\u4e00-\u9fff]/.test(w.w) && "うくぐすつぬぶむる".includes(last)) return "verb";
-  if (/[\u4e00-\u9fff]/.test(w.w) && last === "い") return "adj";
-  if (!/[\u4e00-\u9fff]/.test(w.w)) return "kana";
-  return "noun";
+  const c = posClass(w.p);
+  // katakana loanwords look alike among themselves
+  if (c === "noun" && /^[\u30a0-\u30ffー]+$/.test(w.w)) return "katakana";
+  return c;
 }
 
 function vocabQuestion(w: Word, key: string, thOf: (w: Word) => string): Question {
@@ -157,7 +165,7 @@ function vocabQuestion(w: Word, key: string, thOf: (w: Word) => string): Questio
     highlight: [],
     options: opts.map((x) => ({ label: thOf(x) })),
     answer: opts.indexOf(w),
-    explain: { word: w.w, reading: readings === w.w ? undefined : readings, gloss: w.g, th: mine, en: "", level: w.lv },
+    explain: { word: w.w, reading: readings === w.w ? undefined : readings, gloss: w.g, th: mine, en: "", level: w.lv, pos: w.p },
   };
 }
 

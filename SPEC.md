@@ -13,6 +13,8 @@
 
 | คำศัพท์ N5+N4 ทั้งหมด (โหมดคำศัพท์) | ลิสต์คำศัพท์ tanos ทั้ง 1,307 คำ (รวมคานะล้วน/คาตาคานะ) + ความหมายไทยที่ร่างเอง | `src/data/words.json` (`lv` 4/5), `scripts/vocab_th.tsv` |
 
+| ชนิดคำ + คำแปลอังกฤษ (เรียงตามความหมายหลัก) | JMdict (jmdict-simplified) | `scripts/jmdict_pos.json` (จาก `scripts/jmdict_pos.py`) |
+
 สร้างใหม่ได้ด้วย `scripts/build_data.py`
 
 ข้อมูลคันจิ/คำศัพท์เป็น **static JSON** ใน repo ส่วน DB เก็บเฉพาะข้อมูลของผู้ใช้ (คะแนน, tag, โน้ต)

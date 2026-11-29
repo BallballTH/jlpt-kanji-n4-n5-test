@@ -7,6 +7,7 @@ import { buildPool, DEFAULT_CONFIG, QTYPE_LABEL, type QType, type QuizConfig } f
 import type { Question } from "@/lib/quiz";
 import type { StatsMap, TrackStat } from "@/lib/memory";
 import type { Tag } from "@/lib/repo";
+import { PosChips } from "./Pos";
 import { fmtDays, strengthColor } from "@/lib/ui";
 
 type Props = {
@@ -519,9 +520,10 @@ function Player({
                   {q.explain.reading && <span className="jp text-muted">【{q.explain.reading}】</span>}
                   <span className="text-xs text-muted ml-2">N{q.explain.level}</span>
                 </p>
-                <p>
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                   <b>{q.explain.th}</b>
-                </p>
+                  <PosChips p={q.explain.pos} size="xs" />
+                </div>
                 {q.explain.note && <p className="text-xs bg-kin/10 text-ink rounded px-2 py-1 mt-1">📝 {q.explain.note}</p>}
                 {stat && <p className="text-xs text-muted">ความจำจะลดครึ่งใน {fmtDays(stat.halfLife)}</p>}
               </div>
@@ -535,11 +537,15 @@ function Player({
                   <b>{q.explain.th}</b> <span className="text-muted">· {q.explain.en}</span>
                 </p>
                 {q.explain.word && (
-                  <p className="jp">
-                    {q.explain.word}【{q.explain.reading}】
+                  <p>
+                    <span className="jp">
+                      {q.explain.word}【{q.explain.reading}】
+                    </span>
+                    {q.explain.wordTh && <span className="ml-1">= {q.explain.wordTh}</span>}
                   </p>
                 )}
-                {q.explain.gloss && <p className="text-muted text-xs truncate">{q.explain.gloss}</p>}
+                {q.explain.pos && <PosChips p={q.explain.pos} size="xs" />}
+                {q.explain.gloss && !q.explain.wordTh && <p className="text-muted text-xs truncate">{q.explain.gloss}</p>}
                 {q.explain.note && <p className="text-xs bg-kin/10 text-ink rounded px-2 py-1 mt-1">📝 {q.explain.note}</p>}
                 {stat && (
                   <p className="text-xs text-muted">
@@ -549,14 +555,22 @@ function Player({
               </div>
             </div>
             )}
-            <div className="max-sm:fixed max-sm:inset-x-0 max-sm:bottom-0 max-sm:z-30 max-sm:px-4 max-sm:pt-3 max-sm:pb-[calc(env(safe-area-inset-bottom)+0.75rem)] max-sm:bg-paper/90 max-sm:backdrop-blur max-sm:border-t max-sm:border-line sm:mt-4">
-              <button onClick={next} className="btn btn-primary w-full max-sm:py-3.5">
-                {i + 1 >= questions.length ? "ดูผล" : "ถัดไป"} <span className="opacity-50 text-xs max-sm:hidden">Enter</span>
-              </button>
-            </div>
+            <button onClick={next} className="btn btn-primary w-full mt-4 max-sm:hidden">
+              {i + 1 >= questions.length ? "ดูผล" : "ถัดไป"} <span className="opacity-50 text-xs">Enter</span>
+            </button>
           </div>
         )}
       </div>
+
+      {/* phones: fixed bar. Must live OUTSIDE the animated card — a transformed ancestor
+          would make `position: fixed` relative to the card for the length of the animation. */}
+      {answered && (
+        <div className="sm:hidden fixed inset-x-0 bottom-0 z-30 px-4 pt-3 pb-[calc(env(safe-area-inset-bottom)+0.75rem)] bg-paper/90 backdrop-blur border-t border-line slide-up">
+          <button onClick={next} className="btn btn-primary w-full py-3.5">
+            {i + 1 >= questions.length ? "ดูผล" : "ถัดไป"}
+          </button>
+        </div>
+      )}
     </div>
   );
 }

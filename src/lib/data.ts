@@ -11,6 +11,7 @@ export type Word = {
   g: string; // English gloss
   th: string; // Thai meaning ("" for common words)
   q: boolean; // usable for kanji reading/表記 questions (all kanji in the 247 list)
+  p?: string[]; // JMdict part-of-speech codes (n, v5k, vt, adj-na, ...)
 };
 
 export const WORDS = wordsJson as Word[];

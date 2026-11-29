@@ -39,6 +39,8 @@ body {
   background-size: 18px 18px;
 }
 
+/* component classes live in a layer so Tailwind utilities (e.g. max-sm:hidden, py-3) can override them */
+@layer components {
 .card {
   background: var(--card);
   border: 1px solid var(--line);
@@ -126,6 +128,8 @@ body {
   letter-spacing: 0.02em;
 }
 
+}
+
 .jp {
   font-family: var(--font-jp);
 }
@@ -170,4 +174,16 @@ input[type="range"] {
 /* full-screen quiz on phones: hide the tab bar while answering */
 body.quiz-playing .bottom-nav {
   display: none;
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+.slide-up {
+  animation: slide-up 0.16s ease-out;
 }

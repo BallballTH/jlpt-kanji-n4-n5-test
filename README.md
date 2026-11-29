@@ -84,3 +84,4 @@ scripts/vocab_th.tsv            ความหมายไทยเริ่ม
 
 - ลิสต์คันจิและคำศัพท์ JLPT: Jonathan Waller, [tanos.co.uk](https://www.tanos.co.uk/jlpt/) (CC BY) ผ่าน [Bluskyo/JLPT_Vocabulary](https://github.com/Bluskyo/JLPT_Vocabulary)
 - ข้อมูลคันจิ/คำศัพท์: [kanjiapi.dev](https://kanjiapi.dev) (KANJIDIC / JMdict © EDRDG)
+- ชนิดคำ (คำนาม/กริยากลุ่ม/自他/い・な形容詞) และคำแปลอังกฤษ: JMdict ผ่าน [jmdict-simplified](https://github.com/scriptin/jmdict-simplified) — สร้างด้วย `scripts/jmdict_pos.py` → `scripts/jmdict_pos.json`

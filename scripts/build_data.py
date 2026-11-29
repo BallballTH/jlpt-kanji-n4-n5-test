@@ -194,6 +194,19 @@ for w, rd, g in MANUAL:
         words.append({'w': w, 'r': rd, 'lv': 0, 'k': ks, 'g': g, 'th': '', 'q': True})
         written_seen.add(w)
 
+# part of speech + properly ordered glosses from JMdict (see jmdict_pos.py)
+import os
+POS = json.load(open('jmdict_pos.json', encoding='utf8')) if os.path.exists('jmdict_pos.json') else {}
+MANUAL_POS = {'コピーする': ['vs-i', 'vt'], 'ゆっくりと': ['adv']}
+for x in words:
+    info = POS.get(f"{x['w']}|{x['r']}")
+    p = info['p'] if info else MANUAL_POS.get(x['w'], [])
+    # keep only the first transitivity marker (the one of the main sense)
+    trans = next((t for t in p if t in ('vt', 'vi')), None)
+    x['p'] = [t for t in p if t not in ('vt', 'vi')] + ([trans] if trans else [])
+    if info and info['g']:
+        x['g'] = info['g']
+
 for i, x in enumerate(words):
     x['id'] = i
 
