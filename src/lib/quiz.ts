@@ -1,0 +1,141 @@
+/** Build concrete questions from pool items (server side). */
+import { KANJI, KANJI_MAP, WORDS, WORDS_BY_KANJI, WORD_KEYS, type Kanji, type Word } from "./data";
+import { readingDistractors, normReading, shuffle } from "./kana";
+import { QTYPE_TRACK, type PoolItem, type QType } from "./pool";
+import type { Track } from "./memory";
+
+export type Option = { label: string; sub?: string };
+
+export type Question = {
+  char: string;
+  type: QType;
+  track: Track;
+  wordId: number | null;
+  /** what to show big */
+  prompt: string;
+  /** index of target kanji in prompt (for highlighting), -1 = none */
+  highlight: number[];
+  options: Option[];
+  answer: number;
+  /** shown after answering */
+  explain: { word?: string; reading?: string; gloss?: string; th: string; en: string; note?: string };
+};
+
+type Meaning = { th: string; en: string; note?: string };
+
+function pickWord(char: string): Word {
+  const list = WORDS_BY_KANJI.get(char)!;
+  // JLPT words weigh 3x common words
+  const weights = list.map((w) => (w.lv ? 3 : 1));
+  let r = Math.random() * weights.reduce((a, b) => a + b, 0);
+  for (let i = 0; i < list.length; i++) {
+    r -= weights[i];
+    if (r <= 0) return list[i];
+  }
+  return list[list.length - 1];
+}
+
+function highlightIdx(word: string, char: string): number[] {
+  const chars = [...word];
+  return chars.flatMap((c, i) => (c === char || (c === "々" && chars[i - 1] === char) ? [i] : []));
+}
+
+function meaningQuestion(k: Kanji, m: (c: string) => Meaning): Question {
+  const mine = m(k.char);
+  const sameLevel = shuffle(KANJI.filter((x) => x.char !== k.char && x.level === k.level));
+  const others = shuffle(KANJI.filter((x) => x.char !== k.char && x.level !== k.level));
+  const distract: Kanji[] = [];
+  const seenTh = new Set([mine.th]);
+  for (const x of [...sameLevel, ...others]) {
+    if (distract.length >= 3) break;
+    const t = m(x.char).th;
+    if (seenTh.has(t)) continue;
+    seenTh.add(t);
+    distract.push(x);
+  }
+  const opts = shuffle([k, ...distract]);
+  return {
+    char: k.char,
+    type: "meaning",
+    track: "meaning",
+    wordId: null,
+    prompt: k.char,
+    highlight: [],
+    options: opts.map((x) => ({ label: m(x.char).th, sub: m(x.char).en })),
+    answer: opts.indexOf(k),
+    explain: { ...mine },
+  };
+}
+
+function readingQuestion(k: Kanji, m: (c: string) => Meaning): Question {
+  const w = pickWord(k.char);
+  // readings that are also valid for this written form -> never a distractor
+  const avoid = WORDS.filter((x) => x.w === w.w && x.r !== w.r).map((x) => x.r);
+  const others = WORDS.filter((x) => x.id !== w.id).map((x) => x.r);
+  const wrong = readingDistractors(w.r, others, avoid);
+  const opts = shuffle([w.r, ...wrong]);
+  return {
+    char: k.char,
+    type: "reading",
+    track: "reading",
+    wordId: w.id,
+    prompt: w.w,
+    highlight: highlightIdx(w.w, k.char),
+    options: opts.map((label) => ({ label })),
+    answer: opts.indexOf(w.r),
+    explain: { word: w.w, reading: w.r, gloss: w.g, ...m(k.char) },
+  };
+}
+
+/** kanji that share an on/kun reading stem with `k` — confusable for 表記 */
+function soundAlikes(k: Kanji): Kanji[] {
+  const mine = new Set([...k.on, ...k.kun].map(normReading));
+  return KANJI.filter((x) => x.char !== k.char && [...x.on, ...x.kun].some((r) => mine.has(normReading(r))));
+}
+
+function writingQuestion(k: Kanji, m: (c: string) => Meaning): Question {
+  const w = pickWord(k.char);
+  const candidates = [...shuffle(soundAlikes(k)), ...shuffle(KANJI.filter((x) => x.level === k.level))];
+  const wrong: string[] = [];
+  for (const x of candidates) {
+    if (wrong.length >= 3) break;
+    if (x.char === k.char) continue;
+    const alt = w.w.split(k.char).join(x.char);
+    if (alt === w.w || wrong.includes(alt) || WORD_KEYS.has(`${alt}|${w.r}`)) continue;
+    wrong.push(alt);
+  }
+  const opts = shuffle([w.w, ...wrong]);
+  return {
+    char: k.char,
+    type: "writing",
+    track: "reading",
+    wordId: w.id,
+    prompt: w.r,
+    highlight: [],
+    options: opts.map((label) => ({ label })),
+    answer: opts.indexOf(w.w),
+    explain: { word: w.w, reading: w.r, gloss: w.g, ...m(k.char) },
+  };
+}
+
+export function buildQuestions(
+  items: PoolItem[],
+  thOverrides: Record<string, string | null>,
+  notes: Record<string, string | null> = {},
+): Question[] {
+  const m = (c: string): Meaning => {
+    const k = KANJI_MAP.get(c)!;
+    return { th: thOverrides[c] || k.th, en: k.en, note: notes[c] || undefined };
+  };
+  const out: Question[] = [];
+  for (const it of items) {
+    const k = KANJI_MAP.get(it.char);
+    if (!k) continue;
+    if (it.type !== "meaning" && !WORDS_BY_KANJI.get(k.char)?.length) continue;
+    const q =
+      it.type === "meaning" ? meaningQuestion(k, m) : it.type === "reading" ? readingQuestion(k, m) : writingQuestion(k, m);
+    q.track = QTYPE_TRACK[it.type];
+    out.push(q);
+  }
+  return out;
+}

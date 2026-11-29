@@ -1,0 +1,612 @@
+"use client";
+
+import Link from "next/link";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { buildPool, DEFAULT_CONFIG, QTYPE_LABEL, type QType, type QuizConfig } from "@/lib/pool";
+import type { Question } from "@/lib/quiz";
+import type { StatsMap, TrackStat } from "@/lib/memory";
+import type { Tag } from "@/lib/repo";
+import { fmtDays, strengthColor } from "@/lib/ui";
+
+type Props = {
+  stats: StatsMap;
+  kanjiTags: Record<string, number[]>;
+  tags: Tag[];
+  preset: string | null;
+  char: string | null;
+  tag: number | null;
+  now: number;
+};
+
+type Preset = { id: string; label: string; desc: string; cfg: Partial<QuizConfig> };
+
+const PRESETS: Preset[] = [
+  {
+    id: "due",
+    label: "ต้องทวนวันนี้",
+    desc: "ความจำ < 50%",
+    cfg: { metric: "strength", min: 0, max: 49, includeNew: false, includeSeen: true, weighted: true, count: 20 },
+  },
+  {
+    id: "weak",
+    label: "จุดอ่อน",
+    desc: "ความจำ < 30%",
+    cfg: { metric: "strength", min: 0, max: 29, includeNew: false, includeSeen: true, weighted: true, count: 20 },
+  },
+  {
+    id: "new",
+    label: "ตัวใหม่",
+    desc: "ยังไม่เคยทำ",
+    cfg: { metric: "strength", min: 0, max: 100, includeNew: true, includeSeen: false, weighted: false, count: 10 },
+  },
+  {
+    id: "strong",
+    label: "ทบทวนตัวที่จำได้",
+    desc: "ความจำ > 80%",
+    cfg: { metric: "strength", min: 80, max: 100, includeNew: false, includeSeen: true, weighted: false, count: 20 },
+  },
+  {
+    id: "mix",
+    label: "สุ่มทั้งหมด",
+    desc: "ถ่วงตัวที่อ่อน",
+    cfg: { metric: "strength", min: 0, max: 100, includeNew: true, includeSeen: true, weighted: true, count: 20 },
+  },
+];
+
+const ALL_TYPES: QType[] = ["meaning", "reading", "writing"];
+
+type Result = { q: Question; chosen: number; correct: boolean; stat?: TrackStat };
+
+export function QuizApp(props: Props) {
+  const initial = useMemo<QuizConfig>(() => {
+    const p = PRESETS.find((x) => x.id === props.preset);
+    const base = { ...DEFAULT_CONFIG, ...(p?.cfg ?? {}) };
+    if (props.tag) base.tagIds = [props.tag];
+    return base;
+  }, [props.preset, props.tag]);
+
+  const [cfg, setCfg] = useState<QuizConfig>(initial);
+  const [activePreset, setActivePreset] = useState<string | null>(props.preset);
+  const [phase, setPhase] = useState<"setup" | "loading" | "play" | "result">(props.char ? "loading" : "setup");
+  const [error, setError] = useState<string | null>(null);
+  const [session, setSession] = useState<{ id: number; questions: Question[] } | null>(null);
+  const [results, setResults] = useState<Result[]>([]);
+  const lastCfg = useRef<QuizConfig>(cfg);
+
+  const pool = useMemo(
+    () => buildPool(cfg, props.stats, props.kanjiTags, props.now),
+    [cfg, props.stats, props.kanjiTags, props.now],
+  );
+  const willAsk = cfg.count > 0 ? Math.min(cfg.count, pool.length) : pool.length;
+
+  const start = useCallback(async (c: QuizConfig) => {
+    setPhase("loading");
+    setError(null);
+    lastCfg.current = c;
+    const res = await fetch("/api/quiz", { method: "POST", body: JSON.stringify(c) });
+    const data = await res.json();
+    if (!res.ok) {
+      setError(data.error ?? "เกิดข้อผิดพลาด");
+      setPhase("setup");
+      return;
+    }
+    setSession({ id: data.sessionId, questions: data.questions });
+    setResults([]);
+    setPhase("play");
+    window.scrollTo({ top: 0 });
+  }, []);
+
+  // /quiz?char=会 -> start immediately with all types for that kanji
+  const autoStarted = useRef(false);
+  useEffect(() => {
+    if (props.char && !autoStarted.current) {
+      autoStarted.current = true;
+      start({ ...DEFAULT_CONFIG, items: ALL_TYPES.map((type) => ({ char: props.char!, type })) });
+    }
+  }, [props.char, start]);
+
+  const set = (patch: Partial<QuizConfig>) => {
+    setActivePreset(null);
+    setCfg((c) => ({ ...c, ...patch }));
+  };
+
+  if (phase === "play" && session) {
+    return (
+      <Player
+        session={session}
+        onDone={(r) => {
+          setResults(r);
+          setPhase("result");
+          fetch("/api/finish", { method: "POST", body: JSON.stringify({ sessionId: session.id }) });
+          window.scrollTo({ top: 0 });
+        }}
+        onQuit={(r) => {
+          setResults(r);
+          setPhase(r.length ? "result" : "setup");
+        }}
+      />
+    );
+  }
+
+  if (phase === "result") {
+    const wrong = results.filter((r) => !r.correct);
+    return (
+      <ResultView
+        results={results}
+        onRetryWrong={
+          wrong.length
+            ? () => start({ ...lastCfg.current, items: wrong.map((r) => ({ char: r.q.char, type: r.q.type })) })
+            : undefined
+        }
+        onAgain={() => start({ ...lastCfg.current, items: lastCfg.current.items })}
+        onSetup={() => setPhase("setup")}
+      />
+    );
+  }
+
+  return (
+    <div className="space-y-5 pb-28">
+      <div>
+        <h1 className="text-2xl font-semibold">ตั้งค่าการทดสอบ</h1>
+        <p className="text-muted text-sm">เลือก preset หรือปรับเองด้านล่าง</p>
+      </div>
+
+      <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+        {PRESETS.map((p) => (
+          <button
+            key={p.id}
+            onClick={() => {
+              setActivePreset(p.id);
+              setCfg((c) => ({ ...c, ...p.cfg }));
+            }}
+            className={`card p-3 text-left transition ${activePreset === p.id ? "ring-2 ring-shu" : "hover:-translate-y-0.5"}`}
+          >
+            <div className="font-semibold text-sm">{p.label}</div>
+            <div className="text-xs text-muted">{p.desc}</div>
+          </button>
+        ))}
+      </div>
+
+      <div className="card p-5 space-y-5">
+        <Field label="จำนวนข้อ">
+          <div className="flex flex-wrap gap-2 items-center">
+            {[10, 20, 30, 50].map((n) => (
+              <Chip key={n} on={cfg.count === n} onClick={() => set({ count: n })}>
+                {n}
+              </Chip>
+            ))}
+            <Chip on={cfg.count === 0} onClick={() => set({ count: 0 })}>
+              ทั้งหมด
+            </Chip>
+            <input
+              type="number"
+              min={1}
+              placeholder="กำหนดเอง"
+              className="input !w-28 !py-1"
+              value={[0, 10, 20, 30, 50].includes(cfg.count) ? "" : cfg.count}
+              onChange={(e) => set({ count: Math.max(0, Number(e.target.value) || 0) })}
+            />
+          </div>
+        </Field>
+
+        <Field label="แบบคำถาม">
+          <div className="flex flex-wrap gap-2">
+            {ALL_TYPES.map((t) => (
+              <Chip
+                key={t}
+                on={cfg.types.includes(t)}
+                onClick={() =>
+                  set({ types: cfg.types.includes(t) ? cfg.types.filter((x) => x !== t) : [...cfg.types, t] })
+                }
+              >
+                {QTYPE_LABEL[t]}
+                <span className="opacity-60 text-xs">
+                  {t === "meaning" ? "漢→意味" : t === "reading" ? "漢字読み" : "かな→漢字"}
+                </span>
+              </Chip>
+            ))}
+          </div>
+        </Field>
+
+        <div className="grid sm:grid-cols-2 gap-5">
+          <Field label="ระดับ">
+            <div className="flex gap-2">
+              {([5, 4] as const).map((lv) => (
+                <Chip
+                  key={lv}
+                  on={cfg.levels.includes(lv)}
+                  onClick={() =>
+                    set({ levels: cfg.levels.includes(lv) ? cfg.levels.filter((x) => x !== lv) : [...cfg.levels, lv] })
+                  }
+                >
+                  N{lv}
+                </Chip>
+              ))}
+            </div>
+          </Field>
+          <Field label="หมวดหมู่ (ไม่เลือก = ทั้งหมด)">
+            {props.tags.length === 0 ? (
+              <Link href="/tags" className="text-sm text-ai underline">
+                สร้างหมวดหมู่
+              </Link>
+            ) : (
+              <div className="flex flex-wrap gap-2">
+                {props.tags.map((t) => (
+                  <Chip
+                    key={t.id}
+                    on={cfg.tagIds.includes(t.id)}
+                    onClick={() =>
+                      set({
+                        tagIds: cfg.tagIds.includes(t.id) ? cfg.tagIds.filter((x) => x !== t.id) : [...cfg.tagIds, t.id],
+                      })
+                    }
+                  >
+                    <i className="w-2 h-2 rounded-full" style={{ background: t.color }} />
+                    {t.name}
+                  </Chip>
+                ))}
+              </div>
+            )}
+          </Field>
+        </div>
+
+        <Field label="กรองตามความแม่นยำ">
+          <div className="flex gap-2 mb-3">
+            <Chip on={cfg.metric === "strength"} onClick={() => set({ metric: "strength" })}>
+              ความจำตอนนี้ <span className="opacity-60 text-xs">(ลดตามเวลา)</span>
+            </Chip>
+            <Chip on={cfg.metric === "accuracy"} onClick={() => set({ metric: "accuracy" })}>
+              Accuracy <span className="opacity-60 text-xs">(10 ครั้งล่าสุด)</span>
+            </Chip>
+          </div>
+          <RangePicker min={cfg.min} max={cfg.max} onChange={(min, max) => set({ min, max })} />
+          <div className="flex flex-wrap gap-4 mt-3 text-sm">
+            <label className="flex items-center gap-2">
+              <input type="checkbox" checked={cfg.includeSeen} onChange={(e) => set({ includeSeen: e.target.checked })} />
+              ตัวที่เคยทำ (อยู่ในช่วง)
+            </label>
+            <label className="flex items-center gap-2">
+              <input type="checkbox" checked={cfg.includeNew} onChange={(e) => set({ includeNew: e.target.checked })} />
+              ตัวที่ยังไม่เคยทำ
+            </label>
+            <label className="flex items-center gap-2">
+              <input type="checkbox" checked={cfg.weighted} onChange={(e) => set({ weighted: e.target.checked })} />
+              ถ่วงน้ำหนัก (ตัวที่อ่อนออกบ่อยกว่า)
+            </label>
+          </div>
+        </Field>
+      </div>
+
+      {error && <p className="text-shu">{error}</p>}
+
+      <div className="fixed bottom-16 md:bottom-0 inset-x-0 z-10 bg-paper/90 backdrop-blur border-t border-line">
+        <div className="mx-auto max-w-5xl px-4 py-3 flex items-center gap-3">
+          <div className="text-sm">
+            <span className="text-muted">ตรงเงื่อนไข</span> <b>{pool.length}</b>
+            <span className="text-muted"> · จะถาม </span>
+            <b>{willAsk}</b> <span className="text-muted">ข้อ</span>
+          </div>
+          <button
+            className="btn btn-shu ml-auto px-8"
+            disabled={willAsk === 0 || phase === "loading"}
+            onClick={() => start({ ...cfg, items: undefined })}
+          >
+            {phase === "loading" ? "กำลังเตรียม…" : "เริ่มทดสอบ"}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Field({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div>
+      <p className="label mb-2">{label}</p>
+      {children}
+    </div>
+  );
+}
+
+function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; children: React.ReactNode }) {
+  return (
+    <button type="button" className="chip" data-on={on} onClick={onClick}>
+      {children}
+    </button>
+  );
+}
+
+function RangePicker({ min, max, onChange }: { min: number; max: number; onChange: (min: number, max: number) => void }) {
+  return (
+    <div className="space-y-2">
+      <div className="relative h-3 rounded-full overflow-hidden" style={{ background: "linear-gradient(90deg,#c63f28,#d6a034 50%,#5b8746 80%,#427846)" }}>
+        <div className="absolute inset-y-0 left-0 bg-paper/80" style={{ width: `${min}%` }} />
+        <div className="absolute inset-y-0 right-0 bg-paper/80" style={{ width: `${100 - max}%` }} />
+      </div>
+      <div className="grid grid-cols-2 gap-4">
+        <label className="text-sm">
+          <span className="text-muted">ตั้งแต่</span> <b>{min}%</b>
+          <input
+            type="range"
+            min={0}
+            max={100}
+            value={min}
+            className="w-full"
+            onChange={(e) => onChange(Math.min(Number(e.target.value), max), max)}
+          />
+        </label>
+        <label className="text-sm">
+          <span className="text-muted">ถึง</span> <b>{max}%</b>
+          <input
+            type="range"
+            min={0}
+            max={100}
+            value={max}
+            className="w-full"
+            onChange={(e) => onChange(min, Math.max(Number(e.target.value), min))}
+          />
+        </label>
+      </div>
+    </div>
+  );
+}
+
+const PROMPT_TITLE: Record<QType, string> = {
+  meaning: "คันจินี้มีความหมายว่า?",
+  reading: "คำที่ขีดเส้นใต้อ่านว่า?",
+  writing: "คำนี้เขียนด้วยคันจิอย่างไร?",
+};
+
+function Player({
+  session,
+  onDone,
+  onQuit,
+}: {
+  session: { id: number; questions: Question[] };
+  onDone: (r: Result[]) => void;
+  onQuit: (r: Result[]) => void;
+}) {
+  const { questions } = session;
+  const [i, setI] = useState(0);
+  const [chosen, setChosen] = useState<number | null>(null);
+  const [results, setResults] = useState<Result[]>([]);
+  const pending = useRef<Promise<unknown>[]>([]);
+  const q = questions[i];
+
+  const choose = useCallback(
+    (idx: number) => {
+      if (chosen !== null) return;
+      setChosen(idx);
+      const correct = idx === q.answer;
+      const entry: Result = { q, chosen: idx, correct };
+      setResults((r) => [...r, entry]);
+      const p = fetch("/api/answer", {
+        method: "POST",
+        body: JSON.stringify({
+          sessionId: session.id,
+          char: q.char,
+          track: q.track,
+          qtype: q.type,
+          wordId: q.wordId,
+          correct,
+        }),
+      })
+        .then((r) => r.json())
+        .then((d) => {
+          entry.stat = d.stat;
+          setResults((r) => [...r]);
+        })
+        .catch(() => {});
+      pending.current.push(p);
+    },
+    [chosen, q, session.id],
+  );
+
+  const next = useCallback(async () => {
+    if (chosen === null) return;
+    if (i + 1 >= questions.length) {
+      await Promise.all(pending.current);
+      onDone(results);
+      return;
+    }
+    setI(i + 1);
+    setChosen(null);
+  }, [chosen, i, questions.length, onDone, results]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key >= "1" && e.key <= "4") choose(Number(e.key) - 1);
+      else if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        next();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [choose, next]);
+
+  const answered = chosen !== null;
+  const isRight = answered && chosen === q.answer;
+  const stat = results[i]?.stat;
+  const score = results.filter((r) => r.correct).length;
+
+  return (
+    <div className="max-w-xl mx-auto">
+      <div className="flex items-center gap-3 mb-4">
+        <button onClick={() => onQuit(results)} className="text-muted hover:text-ink text-sm">
+          ✕ จบ
+        </button>
+        <div className="flex-1 h-2 rounded-full bg-line overflow-hidden">
+          <div className="h-full bg-ai transition-all" style={{ width: `${((i + (answered ? 1 : 0)) / questions.length) * 100}%` }} />
+        </div>
+        <span className="text-sm tabular-nums text-muted">
+          {i + 1}/{questions.length} · <span className="text-matcha">{score}</span>
+        </span>
+      </div>
+
+      <div key={i} className={`card p-6 pop ${answered && !isRight ? "shake" : ""}`}>
+        <div className="flex justify-between items-center mb-2">
+          <span className="text-xs px-2 py-0.5 rounded-full bg-ai/10 text-ai font-medium">{QTYPE_LABEL[q.type]}</span>
+          <span className="text-sm text-muted">{PROMPT_TITLE[q.type]}</span>
+        </div>
+        <div className="grid place-items-center py-6 min-h-40">
+          <Prompt q={q} />
+        </div>
+
+        <div className={`grid gap-2 ${q.type === "meaning" ? "grid-cols-1" : "grid-cols-2"}`}>
+          {q.options.map((o, idx) => {
+            const state = !answered ? "idle" : idx === q.answer ? "right" : idx === chosen ? "wrong" : "dim";
+            return (
+              <button
+                key={idx}
+                onClick={() => choose(idx)}
+                className={`relative rounded-xl border px-4 py-3 text-left transition ${
+                  state === "idle"
+                    ? "border-line bg-card hover:border-ai hover:bg-ai/5"
+                    : state === "right"
+                      ? "border-matcha bg-matcha/15"
+                      : state === "wrong"
+                        ? "border-shu bg-shu/10"
+                        : "border-line opacity-50"
+                }`}
+              >
+                <span className="absolute top-1.5 right-2.5 text-[10px] text-muted">{idx + 1}</span>
+                <span className={q.type === "meaning" ? "font-medium" : "mincho text-xl"}>{o.label}</span>
+                {o.sub && <span className="block text-xs text-muted">{o.sub}</span>}
+              </button>
+            );
+          })}
+        </div>
+
+        {answered && (
+          <div className="mt-5 pt-4 border-t border-line pop">
+            <p className={`font-semibold mb-2 ${isRight ? "text-matcha" : "text-shu"}`}>
+              {isRight ? "正解！ ถูกต้อง" : "ไม่ถูก — คำตอบคือ " + q.options[q.answer].label}
+            </p>
+            <div className="flex gap-4 items-start">
+              <Link href={`/kanji/${encodeURIComponent(q.char)}`} target="_blank" className="mincho text-5xl leading-none hover:text-shu">
+                {q.char}
+              </Link>
+              <div className="text-sm space-y-0.5 min-w-0">
+                <p>
+                  <b>{q.explain.th}</b> <span className="text-muted">· {q.explain.en}</span>
+                </p>
+                {q.explain.word && (
+                  <p className="jp">
+                    {q.explain.word}【{q.explain.reading}】
+                  </p>
+                )}
+                {q.explain.gloss && <p className="text-muted text-xs truncate">{q.explain.gloss}</p>}
+                {q.explain.note && <p className="text-xs bg-kin/10 text-ink rounded px-2 py-1 mt-1">📝 {q.explain.note}</p>}
+                {stat && (
+                  <p className="text-xs text-muted">
+                    {q.track === "meaning" ? "ความหมาย" : "คำอ่าน"}: ความจำจะลดครึ่งใน {fmtDays(stat.halfLife)}
+                  </p>
+                )}
+              </div>
+            </div>
+            <button onClick={next} className="btn btn-primary w-full mt-4">
+              {i + 1 >= questions.length ? "ดูผล" : "ถัดไป"} <span className="opacity-50 text-xs">Enter</span>
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function Prompt({ q }: { q: Question }) {
+  if (q.type === "meaning") {
+    return <span className="mincho text-8xl leading-none">{q.prompt}</span>;
+  }
+  if (q.type === "writing") {
+    return (
+      <span className="jp text-4xl tracking-wide underline decoration-2 underline-offset-8 decoration-ink/60">
+        {q.prompt}
+      </span>
+    );
+  }
+  const chars = [...q.prompt];
+  return (
+    <span className="mincho text-6xl leading-none">
+      {chars.map((c, idx) => (
+        <span
+          key={idx}
+          className={q.highlight.includes(idx) ? "underline decoration-shu decoration-[3px] underline-offset-[10px]" : ""}
+        >
+          {c}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+function ResultView({
+  results,
+  onRetryWrong,
+  onAgain,
+  onSetup,
+}: {
+  results: Result[];
+  onRetryWrong?: () => void;
+  onAgain: () => void;
+  onSetup: () => void;
+}) {
+  const right = results.filter((r) => r.correct).length;
+  const p = results.length ? right / results.length : 0;
+  const byType = ALL_TYPES.map((t) => {
+    const rs = results.filter((r) => r.q.type === t);
+    return { t, n: rs.length, c: rs.filter((r) => r.correct).length };
+  }).filter((x) => x.n);
+
+  return (
+    <div className="max-w-xl mx-auto space-y-4">
+      <div className="card p-6 text-center pop">
+        <p className="label">ผลการทดสอบ</p>
+        <p className="text-6xl font-semibold mt-2" style={{ color: strengthColor(p) }}>
+          {right}
+          <span className="text-2xl text-muted">/{results.length}</span>
+        </p>
+        <p className="text-muted">{Math.round(p * 100)}%</p>
+        <div className="flex justify-center gap-4 mt-3 text-sm">
+          {byType.map((x) => (
+            <span key={x.t}>
+              {QTYPE_LABEL[x.t]} <b>{x.c}</b>/{x.n}
+            </span>
+          ))}
+        </div>
+        <div className="flex flex-col sm:flex-row gap-2 mt-6">
+          {onRetryWrong && (
+            <button onClick={onRetryWrong} className="btn btn-shu flex-1">
+              ทำใหม่เฉพาะข้อผิด ({results.length - right})
+            </button>
+          )}
+          <button onClick={onAgain} className="btn btn-primary flex-1">
+            ชุดใหม่ ตั้งค่าเดิม
+          </button>
+          <button onClick={onSetup} className="btn btn-ghost flex-1">
+            ตั้งค่าใหม่
+          </button>
+        </div>
+      </div>
+
+      <div className="card divide-y divide-line">
+        {results.map((r, idx) => (
+          <Link
+            key={idx}
+            href={`/kanji/${encodeURIComponent(r.q.char)}`}
+            className="flex items-center gap-3 px-4 py-2.5 hover:bg-ink/[0.03]"
+          >
+            <span className={`w-5 text-center ${r.correct ? "text-matcha" : "text-shu"}`}>{r.correct ? "○" : "✕"}</span>
+            <span className="mincho text-2xl w-10">{r.q.char}</span>
+            <span className="text-xs px-1.5 py-0.5 rounded bg-ink/5 text-muted shrink-0">{QTYPE_LABEL[r.q.type]}</span>
+            <span className="text-sm truncate flex-1">
+              {r.q.type === "meaning" ? r.q.explain.th : `${r.q.explain.word}【${r.q.explain.reading}】`}
+            </span>
+            {!r.correct && <span className="text-xs text-shu truncate max-w-28">ตอบ {r.q.options[r.chosen].label}</span>}
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+}

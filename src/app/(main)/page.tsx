@@ -1,0 +1,164 @@
+import { requestNow } from "@/lib/time";
+import Link from "next/link";
+import { KANJI } from "@/lib/data";
+import { status, strength, TRACKS, STATUS_LABEL, type Status, type Track } from "@/lib/memory";
+import { attemptsToday, getStats, recentSessions } from "@/lib/repo";
+import { STATUS_COLOR, strengthColor, fmtDate } from "@/lib/ui";
+
+const TRACK_LABEL: Record<Track, string> = { meaning: "ความหมาย", reading: "คำอ่าน" };
+const ORDER: Status[] = ["mastered", "learning", "due", "new"];
+
+function startOfTodayBkk(now: number) {
+  const offset = 7 * 3600_000;
+  return Math.floor((now + offset) / 86_400_000) * 86_400_000 - offset;
+}
+
+export default async function Dashboard() {
+  const now = requestNow();
+  const [stats, sessions, today] = await Promise.all([getStats(), recentSessions(), attemptsToday(startOfTodayBkk(now))]);
+
+  const counts = Object.fromEntries(
+    TRACKS.map((t) => [t, { new: 0, due: 0, learning: 0, mastered: 0 } as Record<Status, number>]),
+  ) as Record<Track, Record<Status, number>>;
+  for (const k of KANJI) for (const t of TRACKS) counts[t][status(stats[k.char]?.[t], now)]++;
+
+  const dueTotal = counts.meaning.due + counts.reading.due;
+  const newTotal = counts.meaning.new + counts.reading.new;
+
+  const examDate = new Date(`${process.env.EXAM_DATE || "2026-12-06"}T09:00:00+07:00`).getTime();
+  const daysLeft = Math.ceil((examDate - now) / 86_400_000);
+
+  const weak = KANJI.filter((k) =>
+    TRACKS.some((t) => {
+      const s = strength(stats[k.char]?.[t], now);
+      return s !== null && s < 0.3;
+    }),
+  ).length;
+
+  return (
+    <div className="space-y-6">
+      <section className="grid gap-4 md:grid-cols-3">
+        <div className="card p-5 md:col-span-2 relative overflow-hidden">
+          <div className="absolute -right-4 -top-6 mincho text-[9rem] leading-none text-shu/10 select-none">試験</div>
+          <p className="label">JLPT N4</p>
+          <p className="text-3xl font-semibold mt-1">
+            {daysLeft > 0 ? (
+              <>
+                อีก <span className="text-shu">{daysLeft}</span> วัน
+              </>
+            ) : daysLeft === 0 ? (
+              "วันนี้สอบ! がんばって"
+            ) : (
+              "สอบผ่านไปแล้ว"
+            )}
+          </p>
+          <p className="text-muted text-sm mt-1">
+            วันนี้ทำไป {today.n} ข้อ
+            {today.n > 0 && <> · ถูก {Math.round((today.c / today.n) * 100)}%</>}
+          </p>
+          <div className="flex flex-wrap gap-2 mt-5 relative">
+            <Link href="/quiz?preset=due" className="btn btn-shu">
+              ทวนตัวที่ถึงกำหนด <span className="opacity-80">({dueTotal})</span>
+            </Link>
+            <Link href="/quiz?preset=new" className="btn btn-primary">
+              เรียนตัวใหม่ <span className="opacity-70">({newTotal})</span>
+            </Link>
+            <Link href="/quiz?preset=weak" className="btn btn-ghost">
+              จุดอ่อน &lt;30% <span className="text-muted">({weak})</span>
+            </Link>
+          </div>
+        </div>
+
+        <div className="card p-5 space-y-4">
+          {TRACKS.map((t) => (
+            <div key={t}>
+              <div className="flex justify-between text-sm mb-1.5">
+                <span className="font-medium">{TRACK_LABEL[t]}</span>
+                <span className="text-muted">
+                  จำได้ดี {counts[t].mastered}/{KANJI.length}
+                </span>
+              </div>
+              <div className="flex h-3 rounded-full overflow-hidden bg-line">
+                {ORDER.map((s) => (
+                  <div
+                    key={s}
+                    style={{ width: `${(counts[t][s] / KANJI.length) * 100}%`, background: STATUS_COLOR[s] }}
+                    title={`${STATUS_LABEL[s]} ${counts[t][s]}`}
+                  />
+                ))}
+              </div>
+              <div className="flex gap-3 mt-1.5 text-xs text-muted flex-wrap">
+                {ORDER.map((s) => (
+                  <span key={s} className="flex items-center gap-1">
+                    <i className="w-2 h-2 rounded-full inline-block" style={{ background: STATUS_COLOR[s] }} />
+                    {STATUS_LABEL[s]} {counts[t][s]}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="card p-5">
+        <div className="flex items-baseline justify-between mb-3">
+          <h2 className="font-semibold">แผนที่ความจำ</h2>
+          <span className="text-xs text-muted">ครึ่งบน = ความหมาย · ครึ่งล่าง = คำอ่าน</span>
+        </div>
+        {[5, 4].map((lv) => (
+          <div key={lv} className="mb-4 last:mb-0">
+            <p className="label mb-2">N{lv}</p>
+            <div className="grid grid-cols-[repeat(auto-fill,minmax(2.4rem,1fr))] gap-1">
+              {KANJI.filter((k) => k.level === lv).map((k) => {
+                const m = strength(stats[k.char]?.meaning, now);
+                const r = strength(stats[k.char]?.reading, now);
+                return (
+                  <Link
+                    key={k.char}
+                    href={`/kanji/${encodeURIComponent(k.char)}`}
+                    className="relative aspect-square rounded-md overflow-hidden grid place-items-center hover:scale-110 transition"
+                    title={`${k.char} ${k.th}`}
+                  >
+                    <span className="absolute inset-x-0 top-0 h-1/2" style={{ background: strengthColor(m) }} />
+                    <span className="absolute inset-x-0 bottom-0 h-1/2" style={{ background: strengthColor(r) }} />
+                    <span
+                      className="relative jp text-lg font-medium"
+                      style={{ color: m === null && r === null ? "#6b6157" : "#fff", textShadow: "0 1px 2px rgba(0,0,0,.25)" }}
+                    >
+                      {k.char}
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </section>
+
+      <section className="card p-5">
+        <h2 className="font-semibold mb-3">ประวัติล่าสุด</h2>
+        {sessions.length === 0 ? (
+          <p className="text-muted text-sm">ยังไม่มี — เริ่มทดสอบครั้งแรกได้เลย</p>
+        ) : (
+          <ul className="divide-y divide-line">
+            {sessions.map((s) => {
+              const p = s.answered ? s.correct / s.answered : 0;
+              return (
+                <li key={s.id} className="py-2.5 flex items-center gap-3 text-sm">
+                  <span className="text-muted w-32 shrink-0">{fmtDate(Number(s.started_at))}</span>
+                  <div className="flex-1 h-2 rounded-full bg-line overflow-hidden">
+                    <div className="h-full" style={{ width: `${p * 100}%`, background: strengthColor(p) }} />
+                  </div>
+                  <span className="w-20 text-right tabular-nums">
+                    {s.correct}/{s.answered}
+                    {s.answered < s.total && <span className="text-muted"> ·{s.total}</span>}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </section>
+    </div>
+  );
+}

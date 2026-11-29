@@ -1,0 +1,50 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+const ITEMS = [
+  { href: "/", label: "หน้าแรก", icon: "家" },
+  { href: "/quiz", label: "ทดสอบ", icon: "試" },
+  { href: "/kanji", label: "คันจิ", icon: "字" },
+  { href: "/tags", label: "หมวดหมู่", icon: "類" },
+];
+
+export function Nav({ variant }: { variant: "top" | "bottom" }) {
+  const path = usePathname();
+  const active = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
+
+  if (variant === "top") {
+    return (
+      <nav className="hidden md:flex items-center gap-1">
+        {ITEMS.map((it) => (
+          <Link
+            key={it.href}
+            href={it.href}
+            className={`px-3 py-1.5 rounded-lg text-sm transition ${
+              active(it.href) ? "bg-ink text-card" : "text-muted hover:text-ink hover:bg-ink/5"
+            }`}
+          >
+            {it.label}
+          </Link>
+        ))}
+      </nav>
+    );
+  }
+  return (
+    <nav className="md:hidden fixed bottom-0 inset-x-0 z-20 bg-card/95 backdrop-blur border-t border-line pb-[env(safe-area-inset-bottom)]">
+      <div className="grid grid-cols-4">
+        {ITEMS.map((it) => (
+          <Link
+            key={it.href}
+            href={it.href}
+            className={`flex flex-col items-center py-2 text-xs ${active(it.href) ? "text-shu" : "text-muted"}`}
+          >
+            <span className="mincho text-xl leading-tight">{it.icon}</span>
+            {it.label}
+          </Link>
+        ))}
+      </div>
+    </nav>
+  );
+}
