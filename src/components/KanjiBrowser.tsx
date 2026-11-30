@@ -85,6 +85,10 @@ export function KanjiBrowser({ stats, kanjiTags, tags, thOverrides, initialTag, 
             {rows.length} / {KANJI.length} ตัว
           </p>
         </div>
+        <div className="flex gap-2 flex-wrap">
+        <Link href="/parts" className="btn btn-ghost">
+          ค้นตามส่วนประกอบ
+        </Link>
         <button
           className={`btn ${selecting ? "btn-primary" : "btn-ghost"}`}
           onClick={() => {
@@ -94,6 +98,7 @@ export function KanjiBrowser({ stats, kanjiTags, tags, thOverrides, initialTag, 
         >
           {selecting ? "ยกเลิกการเลือก" : "เลือกหลายตัว → ใส่หมวดหมู่"}
         </button>
+        </div>
       </div>
 
       <div className="card p-4 space-y-3">

@@ -14,6 +14,7 @@ import {
 import { readingDistractors, normReading, shuffle } from "./kana";
 import { QTYPE_TRACK, type PoolItem, type QType } from "./pool";
 import { posClass } from "./pos";
+import { etySummary, type Part } from "./etymology";
 import type { Track } from "./memory";
 
 export type Option = { label: string; sub?: string };
@@ -44,6 +45,8 @@ export type Question = {
     level?: number;
     pos?: string[];
     wordTh?: string;
+    /** components / origin / mnemonic (kanji questions) */
+    ety?: { parts: Part[]; type: string; origin: string; mnemo: string };
     /** example words containing the kanji (meaning questions) */
     examples?: { w: string; r: string; th: string }[];
   };
@@ -102,7 +105,7 @@ function meaningQuestion(k: Kanji, m: (c: string) => Meaning, thOf: (w: Word) =>
     options: opts.map((x) => ({ label: m(x.char).th, sub: m(x.char).en })),
     answer: opts.indexOf(k),
     promptReading: [...k.on, ...k.kun.map((x) => x.replace(/\./g, ""))].slice(0, 4).join("・"),
-    explain: { ...mine, examples: examplesFor(k.char, thOf) },
+    explain: { ...mine, examples: examplesFor(k.char, thOf), ety: etySummary(k.char) },
   };
 }
 

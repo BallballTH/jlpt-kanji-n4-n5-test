@@ -606,10 +606,11 @@ function Player({
                 <p>
                   <b>{q.explain.th}</b> <span className="text-muted">· {q.explain.en}</span>
                 </p>
+                {q.explain.ety && <EtyLine ety={q.explain.ety} />}
                 {q.explain.examples && q.explain.examples.length > 0 && (
                   <ul className="pt-0.5 space-y-0.5">
                     {q.explain.examples.map((ex, n) => (
-                      <li key={ex.w} className={`flex gap-1.5 items-baseline min-w-0 ${n >= 2 ? "max-sm:hidden" : ""}`}>
+                      <li key={ex.w} className={`flex gap-1.5 items-baseline min-w-0 ${n >= (q.explain.ety ? 1 : 2) ? "max-sm:hidden" : ""}`}>
                         <span className="mincho text-base shrink-0">
                           {[...ex.w].map((c, ci) => (
                             <span key={ci} className={c === q.char ? "text-shu" : ""}>
@@ -791,6 +792,37 @@ function ResultView({
           </Link>
         ))}
       </div>
+    </div>
+  );
+}
+
+function EtyLine({ ety }: { ety: NonNullable<Question["explain"]["ety"]> }) {
+  return (
+    <div className="space-y-0.5 pt-0.5">
+      {ety.parts.length > 0 && (
+        <p className="text-xs">
+          <span className="text-muted">= </span>
+          {ety.parts.map((p, i) => (
+            <span key={i}>
+              {i > 0 && <span className="text-muted"> + </span>}
+              <span className={`mincho text-base ${p.role === "S" ? "text-shu" : p.role === "P" ? "text-ai" : ""}`}>{p.c}</span>
+              <span className="text-muted"> {p.th}</span>
+            </span>
+          ))}
+        </p>
+      )}
+      <p className="text-xs bg-kin/10 rounded px-2 py-1">
+        <span className="font-semibold text-kin mr-1">ช่วยจำ</span>
+        {ety.mnemo}
+      </p>
+      <p className="text-xs text-muted max-sm:hidden">
+        <span className="font-semibold text-ai mr-1">ที่มา</span>
+        <span className="jp">{ety.type}</span> · {ety.origin}
+      </p>
+      <details className="sm:hidden text-xs text-muted">
+        <summary className="cursor-pointer">ที่มาจริง</summary>
+        <span className="jp">{ety.type}</span> · {ety.origin}
+      </details>
     </div>
   );
 }

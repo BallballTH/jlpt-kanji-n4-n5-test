@@ -84,4 +84,5 @@ scripts/vocab_th.tsv            ความหมายไทยเริ่ม
 
 - ลิสต์คันจิและคำศัพท์ JLPT: Jonathan Waller, [tanos.co.uk](https://www.tanos.co.uk/jlpt/) (CC BY) ผ่าน [Bluskyo/JLPT_Vocabulary](https://github.com/Bluskyo/JLPT_Vocabulary)
 - ข้อมูลคันจิ/คำศัพท์: [kanjiapi.dev](https://kanjiapi.dev) (KANJIDIC / JMdict © EDRDG)
+- ส่วนประกอบคันจิ, ส่วนบอกความหมาย/เสียง: [Make Me a Hanzi](https://github.com/skishore/makemeahanzi) (LGPL) · ชื่อ/ความหมายบุชุ: [Kanji alive](https://github.com/kanjialive/kanji-data-media) (CC BY 4.0) · เส้นขีดและโครงสร้าง: [KanjiVG](https://kanjivg.tagaini.net) © Ulrich Apel (CC BY-SA 3.0) — รวมด้วย `scripts/build_etymology.py`; คำอธิบาย "ที่มา" และ "ช่วยจำ" ภาษาไทยเขียนเอง (`scripts/ety_th.tsv`)
 - ชนิดคำ (คำนาม/กริยากลุ่ม/自他/い・な形容詞) และคำแปลอังกฤษ: JMdict ผ่าน [jmdict-simplified](https://github.com/scriptin/jmdict-simplified) — สร้างด้วย `scripts/jmdict_pos.py` → `scripts/jmdict_pos.json`

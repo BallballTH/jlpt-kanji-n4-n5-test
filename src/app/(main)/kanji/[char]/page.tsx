@@ -8,6 +8,7 @@ import { QTYPE_LABEL, type QType } from "@/lib/pool";
 import { STATUS_COLOR, fmtDate, fmtDays, pct, strengthColor } from "@/lib/ui";
 import { NoteEditor, TagToggles } from "@/components/KanjiDetailClient";
 import { posShort } from "@/lib/pos";
+import { KanjiOrigin } from "@/components/KanjiParts";
 
 const TRACK_LABEL: Record<Track, string> = { meaning: "ความหมาย", reading: "คำอ่าน", vocab: "คำศัพท์" };
 
@@ -80,6 +81,8 @@ export default async function KanjiDetail({ params }: { params: Promise<{ char: 
           </div>
         </div>
       </section>
+
+      <KanjiOrigin char={k.char} />
 
       <section className="grid md:grid-cols-2 gap-4">
         {TRACKS.map((t) => {

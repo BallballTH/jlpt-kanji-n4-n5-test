@@ -1,0 +1,7683 @@
+[
+{
+"c": "日",
+"trad": null,
+"dec": "⿴口一",
+"ety": {
+"type": "pictographic",
+"hint": "The sun"
+},
+"mrad": "日",
+"kvg": [],
+"rad": "⽇",
+"rad_name": "ひ",
+"rad_meaning": "sun, day, time",
+"rad_pos": "",
+"en": "day, sun, Japan"
+},
+{
+"c": "一",
+"trad": null,
+"dec": "？",
+"ety": {
+"type": "ideographic",
+"hint": "Represents heaven (天), earth (旦), or the number 1"
+},
+"mrad": "一",
+"kvg": [],
+"rad": "⼀",
+"rad_name": "いち",
+"rad_meaning": "one, horizontal stroke",
+"rad_pos": "",
+"en": "one"
+},
+{
+"c": "国",
+"trad": null,
+"dec": "⿴囗玉",
+"ety": {
+"type": "ideographic",
+"hint": "Treasure 玉 within a country's borders 囗"
+},
+"mrad": "囗",
+"kvg": [
+{
+"el": "囗",
+"orig": null,
+"pos": "kamae",
+"rad": "general",
+"phon": null,
+"n": 2
+},
+{
+"el": "玉",
+"orig": null,
+"pos": null,
+"rad": null,
+"phon": "或V",
+"n": 5
+},
+{
+"el": "囗",
+"orig": null,
+"pos": "kamae",
+"rad": "general",
+"phon": null,
+"n": 1
+}
+],
+"rad": "⼞",
+"rad_name": "くにがまえ",
+"rad_meaning": "border, territorial boundaries",
+"rad_pos": "かまえ, くにがまえ",
+"en": "country"
+},
+{
+"c": "人",
+"trad": null,
+"dec": "？",
+"ety": {
+"type": "pictographic",
+"hint": "The legs of a human being"
+},
+"mrad": "人",
+"kvg": [],
+"rad": "⼈",
+"rad_name": "ひと",
+"rad_meaning": "person",
+"rad_pos": "",
+"en": "person"
+},
+{
+"c": "年",
+"trad": null,
+"dec": "⿻干？",
+"ety": {
+"type": "ideographic",
+"hint": "A man 干 carrying grain, representing the annual harvest"
+},
+"mrad": "干",
+"kvg": [
+{
+"el": "丿",
+"orig": null,
+"pos": null,
+"rad": "nelson",
+"phon": null,
+"n": 1
+},
+{
+"el": "干",
+"orig": null,
+"pos": null,
+"rad": "tradit",
+"phon": null,
+"n": 2
+},
+{
+"el": "干",
+"orig": null,
+"pos": null,
+"rad": "tradit",
+"phon": null,
+"n": 1
+}
+],
+"rad": "⼲",
+"rad_name": "かん",
+"rad_meaning": "to dry, shield",
+"rad_pos": "",
+"en": "year"
+},
+{
+"c": "大",
+"trad": null,
+"dec": "⿻一人",
+"ety": {
+"type": "ideographic",
+"hint": "A man 人 with outstretched arms"
+},
+"mrad": "大",
+"kvg": [],
+"rad": "⼤",
+"rad_name": "だい",
+"rad_meaning": "large, big",
+"rad_pos": "",
+"en": "big"
+},
+{
+"c": "十",
+"trad": null,
+"dec": "⿻一丨",
+"ety": null,
+"mrad": "十",
+"kvg": [],
+"rad": "⼗",
+"rad_name": "じゅう",
+"rad_meaning": "ten",
+"rad_pos": "",
+"en": "ten"
+},
+{
+"c": "二",
+"trad": null,
+"dec": "⿱一一",
+"ety": {
+"type": "ideographic",
+"hint": "Two  parallel lines; compare 一 (one) and 三 (three)"
+},
+"mrad": "二",
+"kvg": [
+{
+"el": null,
+"orig": null,
+"pos": "top",
+"rad": null,
+"phon": null,
+"n": 1
+},
+{
+"el": null,
+"orig": null,
+"pos": "bottom",
+"rad": null,
+"phon": null,
+"n": 1
+}
+],
+"rad": "⼆",
+"rad_name": "に",
+"rad_meaning": "two",
+"rad_pos": "",
+"en": "two"
+},
+{
+"c": "本",
+"trad": null,
+"dec": "⿻木一",
+"ety": {
+"type": "ideographic",
+"hint": "A tree 木 with its roots highlighted"
+},
+"mrad": "木",
+"kvg": [
+{
+"el": "木",
+"orig": null,
+"pos": null,
+"rad": "tradit",
+"phon": null,
+"n": 4
+}
+],
+"rad": "⽊",
+"rad_name": "き",
+"rad_meaning": "tree, wood",
+"rad_pos": "",
+"en": "book, origin, main"
+},
+{
+"c": "中",
+"trad": null,
+"dec": "⿻口丨",
+"ety": {
+"type": "ideographic",
+"hint": "A line 丨 through the center of a box 口"
+},
+"mrad": "丨",
+"kvg": [
+{
+"el": "口",
+"orig": null,
+"pos": null,
+"rad": null,
+"phon": null,
+"n": 3
+},
+{
+"el": "丨",
+"orig": null,
+"pos": null,
+"rad": "general",
+"phon": null,
+"n": 1
+}
+],
+"rad": "⼁",
+"rad_name": "たてぼう",
+"rad_meaning": "vertical stroke",
+"rad_pos": "",
+"en": "middle, inside"
+},
+{
+"c": "長",
+"trad": null,
+"dec": "⿱？？",
+"ety": {
+"type": "pictographic",
+"hint": "An old man with long hair and a cane"
+},
+"mrad": "長",
+"kvg": [],
+"rad": "⻑",
+"rad_name": "ながい",
+"rad_meaning": "long",
+"rad_pos": "",
+"en": "long, leader"
+},
+{
+"c": "出",
+"trad": null,
+"dec": "⿱屮凵",
+"ety": {
+"type": "ideographic",
+"hint": "A sprout 屮 growing out of a container 凵"
+},
+"mrad": "凵",
+"kvg": [
+{
+"el": "山",
+"orig": null,
+"pos": null,
+"rad": null,
+"phon": null,
+"n": 3
+},
+{
+"el": "凵",
+"orig": null,
+"pos": null,
+"rad": "tradit",
+"phon": null,
+"n": 2
+}
+],
+"rad": "⼐",
+"rad_name": "かんにょう",
+"rad_meaning": "container, open box",
+"rad_pos": "にょう",
+"en": "exit, go out"
+},
+{
+"c": "三",
+"trad": null,
+"dec": "⿱一二",
+"ety": {
+"type": "ideographic",
+"hint": "Three  parallel lines; compare 一 (one) and 二 (two)"
+},
+"mrad": "一",
+"kvg": [
+{
+"el": "一",
+"orig": null,
+"pos": "top",
+"rad": "general",
+"phon": null,
+"n": 1
+},
+{
+"el": null,
+"orig": null,
+"pos": "bottom",
+"rad": null,
+"phon": null,
+"n": 2
+}
+],
+"rad": "⼀",
+"rad_name": "いち",
+"rad_meaning": "one, horizontal stroke",
+"rad_pos": "",
+"en": "three"
+},
+{
+"c": "時",
+"trad": null,
+"dec": "⿰日寺",
+"ety": {
+"type": "pictophonetic",
+"semantic": "日",
+"hint": "day",
+"phonetic": "寺"
+},
+"mrad": "日",
+"kvg": [
+{
+"el": "日",
+"orig": null,
+"pos": "left",
+"rad": "general",
+"phon": null,
+"n": 4
+},
+{
+"el": "寺",
+"orig": null,
+"pos": "right",
+"rad": null,
+"phon": "寺",
+"n": 6
+}
+],
+"rad": "",
+"rad_name": "ひへん",
+"rad_meaning": "sun, day, time",
+"rad_pos": "へん",
+"en": "time, hour"
+},
+{
+"c": "行",
+"trad": null,
+"dec": "⿰彳亍",
+"ety": {
+"type": "ideographic",
+"hint": "To take small steps 亍 with one's feet 彳"
+},
+"mrad": "行",
+"kvg": [
+{
+"el": "彳",
+"orig": null,
+"pos": "left",
+"rad": null,
+"phon": null,
+"n": 3
+},
+{
+"el": null,
+"orig": null,
+"pos": "right",
+"rad": null,
+"phon": null,
+"n": 3
+}
+],
+"rad": "⾏",
+"rad_name": "ぎょうがまえ",
+"rad_meaning": "to go",
+"rad_pos": "かまえ, ぎょうがまえ",
+"en": "go, conduct, line"
+},
+{
+"c": "見",
+"trad": null,
+"dec": "⿱目儿",
+"ety": {
+"type": "ideographic",
+"hint": "A man 儿 with the eye 目 emphasized"
+},
+"mrad": "見",
+"kvg": [
+{
+"el": "目",
+"orig": null,
+"pos": "top",
+"rad": null,
+"phon": null,
+"n": 5
+},
+{
+"el": "儿",
+"orig": null,
+"pos": "bottom",
+"rad": null,
+"phon": null,
+"n": 2
+}
+],
+"rad": "⾒",
+"rad_name": "みる",
+"rad_meaning": "to see",
+"rad_pos": "",
+"en": "see, look"
+},
+{
+"c": "月",
+"trad": null,
+"dec": "⿵冂二",
+"ety": {
+"type": "pictographic",
+"hint": "A crescent moon"
+},
+"mrad": "月",
+"kvg": [],
+"rad": "⽉",
+"rad_name": "つき",
+"rad_meaning": "moon, month, period",
+"rad_pos": "",
+"en": "month, moon"
+},
+{
+"c": "後",
+"trad": null,
+"dec": "⿰彳⿱幺夂",
+"ety": {
+"type": "ideographic",
+"hint": "One step 彳 coming behind another 夂; 幺 provides the pronunciation"
+},
+"mrad": "彳",
+"kvg": [
+{
+"el": "彳",
+"orig": null,
+"pos": "left",
+"rad": "general",
+"phon": null,
+"n": 3
+},
+{
+"el": null,
+"orig": null,
+"pos": "right",
+"rad": null,
+"phon": null,
+"n": 6
+}
+],
+"rad": "⼻",
+"rad_name": "ぎょうにんべん",
+"rad_meaning": "step, stride, street, to go",
+"rad_pos": "へん",
+"en": "after, behind"
+},
+{
+"c": "前",
+"trad": null,
+"dec": "⿱⿱丷一刖",
+"ety": null,
+"mrad": "刂",
+"kvg": [
+{
+"el": null,
+"orig": null,
+"pos": "top",
+"rad": null,
+"phon": "歬1V",
+"n": 3
+},
+{
+"el": null,
+"orig": null,
+"pos": "bottom",
+"rad": null,
+"phon": null,
+"n": 6
+}
+],
+"rad": "⺉",
+"rad_name": "りっとう",
+"rad_meaning": "knife, sword",
+"rad_pos": "つくり",
+"en": "before, in front"
+},
+{
+"c": "生",
+"trad": null,
+"dec": "⿻一土",
+"ety": {
+"type": "ideographic",
+"hint": " A shoot 屮 growing in the soil 土"
+},
+"mrad": "生",
+"kvg": [],
+"rad": "⽣",
+"rad_name": "うまれる",
+"rad_meaning": "birth, to be born, live",
+"rad_pos": "",
+"en": "life, birth, raw"
+},
+{
+"c": "五",
+"trad": null,
+"dec": "⿴二？",
+"ety": {
+"type": "ideographic",
+"hint": "Five elements (the cross with the extra stroke) between heaven 一 and earth 一 "
+},
+"mrad": "二",
+"kvg": [
+{
+"el": "二",
+"orig": null,
+"pos": null,
+"rad": "tradit",
+"phon": null,
+"n": 1
+},
+{
+"el": "二",
+"orig": null,
+"pos": null,
+"rad": "tradit",
+"phon": null,
+"n": 1
+}
+],
+"rad": "⼆",
+"rad_name": "に",
+"rad_meaning": "two",
+"rad_pos": "",
+"en": "five"
+},
+{
+"c": "間",
+"trad": null,
+"dec": "⿵門日",
+"ety": {
+"type": "ideographic",
+"hint": "The sun 日 shining through a doorway 門"
+},
+"mrad": "門",
+"kvg": [
+{
+"el": "門",
+"orig": null,
+"pos": "kamae",
+"rad": "general",
+"phon": null,
+"n": 8
+},
+{
+"el": "日",
+"orig": null,
+"pos": null,
+"rad": null,
+"phon": null,
+"n": 4
+}
+],
+"rad": "⾨",
+"rad_name": "もんがまえ",
+"rad_meaning": "gate, door",
+"rad_pos": "かまえ, もんがまえ",
+"en": "interval, between"
+},
+{
+"c": "上",
+"trad": null,
+"dec": "⿱⺊一",
+"ety": {
+"type": "ideographic",
+"hint": "One stroke on top of another; compare 下 (below)"
+},
+"mrad": "一",
+"kvg": [
+{
+"el": "卜",
+"orig": null,
+"pos": null,
+"rad": "nelson",
+"phon": null,
+"n": 2
+},
+{
+"el": "一",
+"orig": null,
+"pos": null,
+"rad": "tradit",
+"phon": null,
+"n": 1
+}
+],
+"rad": "⼀",
+"rad_name": "いち",
+"rad_meaning": "one, horizontal stroke",
+"rad_pos": "",
+"en": "up, above"
+},
+{
+"c": "東",
+"trad": null,
+"dec": "⿻木日",
+"ety": {
+"type": "ideographic",
+"hint": "The sun 日 rising behind a tree 木; compare 西"
+},
+"mrad": "木",
+"kvg": [
+{
+"el": "木",
+"orig": null,
+"pos": null,
+"rad": "tradit",
+"phon": null,
+"n": 1
+},
+{
+"el": "日",
+"orig": null,
+"pos": null,
+"rad": null,
+"phon": null,
+"n": 4
+},
+{
+"el": "木",
+"orig": null,
+"pos": null,
+"rad": "tradit",
+"phon": null,
+"n": 3
+}
+],
+"rad": "⽊",
+"rad_name": "き",
+"rad_meaning": "tree, wood",
+"rad_pos": "",
+"en": "east"
+},
+{
+"c": "四",
+"trad": null,
+"dec": "⿴囗儿",
+"ety": {
+"type": "ideographic",
+"hint": "A child 儿 in a room with four walls 囗"
+},
+"mrad": "囗",
+"kvg": [
+{
+"el": "囗",
+"orig": null,
+"pos": "kamae",
+"rad": "general",
+"phon": null,
+"n": 2
+},
+{
+"el": "儿",
+"orig": "八",
+"pos": null,
+"rad": null,
+"phon": null,
+"n": 2
+},
+{
+"el": "囗",
+"orig": null,
+"pos": "kamae",
+"rad": "general",
+"phon": null,
+"n": 1
+}
+],
+"rad": "⼞",
+"rad_name": "くにがまえ",
+"rad_meaning": "border, territorial boundaries",
+"rad_pos": "かまえ, くにがまえ",
+"en": "four"
+},
+{
+"c": "今",
+"trad": null,
+"dec": "⿱人？",
+"ety": {
+"type": "ideographic",
+"hint": "A mouth 亼 talking about things"
+},
+"mrad": "人",
+"kvg": [
+{
+"el": "人",
+"orig": null,
+"pos": "top",
+"rad": "general",
+"phon": null,
+"n": 2
+},
+{
+"el": null,
+"orig": null,
+"pos": "bottom",
+"rad": null,
+"phon": null,
+"n": 2
+}
+],
+"rad": "𠆢",
+"rad_name": "ひとやね",
+"rad_meaning": "person",
+"rad_pos": "かんむり",
+"en": "now"
+},
+{
+"c": "金",
+"trad": null,
+"dec": "⿱人⿻王丷",
+"ety": {
+"type": "pictographic",
+"hint": "A cast-iron bell"
+},
+"mrad": "金",
+"kvg": [
+{
+"el": null,
+"orig": null,
+"pos": "top",
+"rad": null,
+"phon": "今1",
+"n": 2
+},
+{
+"el": null,
+"orig": null,
+"pos": "bottom",
+"rad": null,
+"phon": null,
+"n": 6
+}
+],
+"rad": "⾦",
+"rad_name": "かね",
+"rad_meaning": "metal, gold, mineral",
+"rad_pos": "",
+"en": "gold, money"
+},
+{
+"c": "九",
+"trad": null,
+"dec": "⿻丿乙",
+"ety": {
+"type": "pictographic",
+"hint": "An elbow"
+},
+"mrad": "乙",
+"kvg": [
+{
+"el": "丿",
+"orig": null,
+"pos": null,
+"rad": "nelson",
+"phon": null,
+"n": 1
+},
+{
+"el": "乙",
+"orig": null,
+"pos": null,
+"rad": "tradit",
+"phon": null,
+"n": 1
+}
+],
+"rad": "⼄",
+"rad_name": "おつ",
+"rad_meaning": "the second",
+"rad_pos": "",
+"en": "nine"
+},
+{
+"c": "入",
+"trad": null,
+"dec": "？",
+"ety": {
+"type": "ideographic",
+"hint": "An arrow indicating \"enter\""
+},
+"mrad": "入",
+"kvg": [],
+"rad": "⼊",
+"rad_name": "いる",
+"rad_meaning": "to enter",
+"rad_pos": "",
+"en": "enter, insert"
+},
+{
+"c": "学",
+"trad": null,
+"dec": "⿱⿱⺍冖子",
+"ety": {
+"type": "ideographic",
+"hint": "A building 冖 where children 子 study; ⺍ provides the pronunciation"
+},
+"mrad": "子",
+"kvg": [
+{
+"el": null,
+"orig": null,
+"pos": "top",
+"rad": null,
+"phon": "𦥯",
+"n": 5
+},
+{
+"el": "子",
+"orig": null,
+"pos": "bottom",
+"rad": "general",
+"phon": null,
+"n": 3
+}
+],
+"rad": "⼦",
+"rad_name": "こ",
+"rad_meaning": "child, son",
+"rad_pos": "",
+"en": "study, learning"
+},
+{
+"c": "高",
+"trad": null,
+"dec": "⿳亠口冋",
+"ety": {
+"type": "pictographic",
+"hint": "A tall palace"
+},
+"mrad": "高",
+"kvg": [
+{
+"el": null,
+"orig": null,
+"pos": "top",
+"rad": null,
+"phon": null,
+"n": 5
+},
+{
+"el": "冋",
+"orig": null,
+"pos": "bottom",
+"rad": null,
+"phon": null,
+"n": 5
+}
+],
+"rad": "⾼",
+"rad_name": "たかい",
+"rad_meaning": "high",
+"rad_pos": "",
+"en": "high, expensive"
+},
+{
+"c": "円",
+"trad": null,
+"dec": "⿵冂丄",
+"ety": null,
+"mrad": "冂",
+"kvg": [
+{
+"el": "冂",
+"orig": null,
+"pos": null,
+"rad": "general",
+"phon": null,
+"n": 2
+},
+{
+"el": null,
+"orig": null,
+"pos": null,
+"rad": null,
+"phon": "員V",
+"n": 2
+}
+],
+"rad": "⼌",
+"rad_name": "けいがまえ",
+"rad_meaning": "to enclose",
+"rad_pos": "かまえ, けいがまえ",
+"en": "yen, circle"
+},
+{
+"c": "子",
+"trad": null,
+"dec": "⿻了一",
+"ety": {
+"type": "pictographic",
+"hint": "A child in a wrap, with outstretched arms but bundled legs"
+},
+"mrad": "子",
+"kvg": [],
+"rad": "⼦",
+"rad_name": "こ",
+"rad_meaning": "child, son",
+"rad_pos": "",
+"en": "child"
+},
+{
+"c": "外",
+"trad": null,
+"dec": "⿰夕卜",
+"ety": {
+"type": "ideographic",
+"hint": "Night-time 夕 divinations 卜; the supernatural, the foreign"
+},
+"mrad": "夕",
+"kvg": [
+{
+"el": "夕",
+"orig": null,
+"pos": "left",
+"rad": "general",
+"phon": "夕",
+"n": 3
+},
+{
+"el": "卜",
+"orig": null,
+"pos": "right",
+"rad": null,
+"phon": null,
+"n": 2
+}
+],
+"rad": "⼣",
+"rad_name": "ゆうべ",
+"rad_meaning": "evening",
+"rad_pos": "",
+"en": "outside"
+},
+{
+"c": "八",
+"trad": null,
+"dec": "？",
+"ety": {
+"type": "ideographic",
+"hint": "Two bent lines meaning \"to divide\""
+},
+"mrad": "八",
+"kvg": [
+{
+"el": null,
+"orig": null,
+"pos": "left",
+"rad": null,
+"phon": null,
+"n": 1
+},
+{
+"el": null,
+"orig": null,
+"pos": "right",
+"rad": null,
+"phon": null,
+"n": 1
+}
+],
+"rad": "⼋",
+"rad_name": "はち",
+"rad_meaning": "eight",
+"rad_pos": "",
+"en": "eight"
+},
+{
+"c": "六",
+"trad": null,
+"dec": "⿱亠八",
+"ety": null,
+"mrad": "八",
+"kvg": [
+{
+"el": "亠",
+"orig": null,
+"pos": "top",
+"rad": "nelson",
+"phon": null,
+"n": 2
+},
+{
+"el": "八",
+"orig": null,
+"pos": "bottom",
+"rad": "tradit",
+"phon": null,
+"n": 2
+}
+],
+"rad": "⼋",
+"rad_name": "はち",
+"rad_meaning": "eight",
+"rad_pos": "",
+"en": "six"
+},
+{
+"c": "下",
+"trad": null,
+"dec": "⿱一卜",
+"ety": {
+"type": "ideographic",
+"hint": "One stroke under another; compare 上 (above)"
+},
+"mrad": "一",
+"kvg": [
+{
+"el": "一",
+"orig": null,
+"pos": null,
+"rad": "general",
+"phon": null,
+"n": 1
+},
+{
+"el": "卜",
+"orig": null,
+"pos": null,
+"rad": null,
+"phon": null,
+"n": 2
+}
+],
+"rad": "⼀",
+"rad_name": "いち",
+"rad_meaning": "one, horizontal stroke",
+"rad_pos": "",
+"en": "below, down"
+},
+{
+"c": "来",
+"trad": null,
+"dec": "⿻未丷",
+"ety": {
+"type": "ideographic",
+"hint": "A wheat plant that has not yet borne fruit; compare 來"
+},
+"mrad": "木",
+"kvg": [
+{
+"el": "米",
+"orig": null,
+"pos": null,
+"rad": null,
+"phon": null,
+"n": 6
+}
+],
+"rad": "⽊",
+"rad_name": "き",
+"rad_meaning": "tree, wood",
+"rad_pos": "",
+"en": "come"
+},
+{
+"c": "気",
+"trad": "氣",
+"dec": "⿹气米",
+"ety": {
+"type": "ideographic",
+"hint": "A person 亻 breathing air 米"
+},
+"mrad": "气",
+"kvg": [
+{
+"el": "气",
+"orig": null,
+"pos": "kamae",
+"rad": "general",
+"phon": "气",
+"n": 4
+},
+{
+"el": "乂",
+"orig": null,
+"pos": null,
+"rad": null,
+"phon": null,
+"n": 2
+}
+],
+"rad": "⽓",
+"rad_name": "きがまえ",
+"rad_meaning": "steam, air",
+"rad_pos": "かまえ, きがまえ",
+"en": "spirit, air, mood"
+},
+{
+"c": "小",
+"trad": null,
+"dec": "⿻亅八",
+"ety": {
+"type": "ideographic",
+"hint": "Dividing 八 by a line 亅"
+},
+"mrad": "小",
+"kvg": [],
+"rad": "⼩",
+"rad_name": "しょう",
+"rad_meaning": "small",
+"rad_pos": "",
+"en": "small"
+},
+{
+"c": "七",
+"trad": null,
+"dec": "⿻一乚",
+"ety": null,
+"mrad": "一",
+"kvg": [
+{
+"el": "一",
+"orig": null,
+"pos": null,
+"rad": "tradit",
+"phon": null,
+"n": 1
+},
+{
+"el": "乙",
+"orig": null,
+"pos": null,
+"rad": "nelson",
+"phon": null,
+"n": 1
+}
+],
+"rad": "⼀",
+"rad_name": "いち",
+"rad_meaning": "one, horizontal stroke",
+"rad_pos": "",
+"en": "seven"
+},
+{
+"c": "山",
+"trad": null,
+"dec": "⿶凵丨",
+"ety": {
+"type": "pictographic",
+"hint": "Three mountain peaks"
+},
+"mrad": "山",
+"kvg": [],
+"rad": "⼭",
+"rad_name": "やま",
+"rad_meaning": "mountain",
+"rad_pos": "",
+"en": "mountain"
+},
+{
+"c": "話",
+"trad": null,
+"dec": "⿰言舌",
+"ety": {
+"type": "ideographic",
+"hint": "A spoken 言 tongue 舌; 舌 also provides the pronunciation"
+},
+"mrad": "言",
+"kvg": [
+{
+"el": "言",
+"orig": null,
+"pos": "left",
+"rad": "general",
+"phon": null,
+"n": 7
+},
+{
+"el": "舌",
+"orig": null,
+"pos": "right",
+"rad": null,
+"phon": "舌",
+"n": 6
+}
+],
+"rad": "",
+"rad_name": "ごんべん",
+"rad_meaning": "words, to speak, say",
+"rad_pos": "へん",
+"en": "talk, story"
+},
+{
+"c": "女",
+"trad": null,
+"dec": "？",
+"ety": {
+"type": "pictographic",
+"hint": "A woman turned to the side"
+},
+"mrad": "女",
+"kvg": [],
+"rad": "⼥",
+"rad_name": "おんな",
+"rad_meaning": "woman",
+"rad_pos": "",
+"en": "woman"
+},
+{
+"c": "北",
+"trad": null,
+"dec": "⿰？匕",
+"ety": {
+"type": "pictographic",
+"hint": "Two people 匕 sitting back-to-back; phonetic loan for \"north\""
+},
+"mrad": "匕",
+"kvg": [
+{
+"el": null,
+"orig": null,
+"pos": "left",
+"rad": null,
+"phon": null,
+"n": 3
+},
+{
+"el": "匕",
+"orig": null,
+"pos": "right",
+"rad": "general",
+"phon": null,
+"n": 2
+}
+],
+"rad": "⼔",
+"rad_name": "さじ",
+"rad_meaning": "spoon",
+"rad_pos": "つくり",
+"en": "north"
+},
+{
+"c": "午",
+"trad": null,
+"dec": "⿻丿干",
+"ety": null,
+"mrad": "十",
+"kvg": [
+{
+"el": null,
+"orig": null,
+"pos": "top",
+"rad": null,
+"phon": null,
+"n": 2
+},
+{
+"el": "干",
+"orig": null,
+"pos": "bottom",
+"rad": null,
+"phon": null,
+"n": 2
+}
+],
+"rad": "⼗",
+"rad_name": "じゅう",
+"rad_meaning": "ten",
+"rad_pos": "",
+"en": "noon"
+},
+{
+"c": "百",
+"trad": null,
+"dec": "⿱一白",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "白",
+"semantic": "一",
+"hint": "one"
+},
+"mrad": "白",
+"kvg": [
+{
+"el": "一",
+"orig": null,
+"pos": "top",
+"rad": "nelson",
+"phon": null,
+"n": 1
+},
+{
+"el": "白",
+"orig": null,
+"pos": "bottom",
+"rad": "tradit",
+"phon": null,
+"n": 5
+}
+],
+"rad": "⽩",
+"rad_name": "しろ",
+"rad_meaning": "white",
+"rad_pos": "",
+"en": "hundred"
+},
+{
+"c": "書",
+"trad": null,
+"dec": "⿱聿曰",
+"ety": {
+"type": "ideographic",
+"hint": "A brush 聿 used to write words 曰"
+},
+"mrad": "曰",
+"kvg": [
+{
+"el": "聿",
+"orig": null,
+"pos": "top",
+"rad": "nelson",
+"phon": null,
+"n": 6
+},
+{
+"el": "日",
+"orig": "曰",
+"pos": "bottom",
+"rad": "tradit",
+"phon": "者T",
+"n": 4
+}
+],
+"rad": "⽇",
+"rad_name": "ひ",
+"rad_meaning": "sun, day, time",
+"rad_pos": "",
+"en": "write"
+},
+{
+"c": "先",
+"trad": null,
+"dec": "⿱⿰？土儿",
+"ety": {
+"type": "ideographic",
+"hint": "Someone stepping 止 in front of another person 儿"
+},
+"mrad": "儿",
+"kvg": [
+{
+"el": null,
+"orig": null,
+"pos": "top",
+"rad": null,
+"phon": null,
+"n": 4
+},
+{
+"el": "儿",
+"orig": "八",
+"pos": "bottom",
+"rad": "general",
+"phon": null,
+"n": 2
+}
+],
+"rad": "⼉",
+"rad_name": "ひとあし",
+"rad_meaning": "human legs",
+"rad_pos": "あし",
+"en": "ahead, previous, tip"
+},
+{
+"c": "名",
+"trad": null,
+"dec": "⿸夕口",
+"ety": {
+"type": "ideographic",
+"hint": "A name called out 口 to hail someone at night 夕"
+},
+"mrad": "口",
+"kvg": [
+{
+"el": "夕",
+"orig": null,
+"pos": "top",
+"rad": "nelson",
+"phon": null,
+"n": 3
+},
+{
+"el": "口",
+"orig": null,
+"pos": "bottom",
+"rad": "tradit",
+"phon": null,
+"n": 3
+}
+],
+"rad": "⼝",
+"rad_name": "くち",
+"rad_meaning": "mouth",
+"rad_pos": "",
+"en": "name"
+},
+{
+"c": "川",
+"trad": null,
+"dec": "⿲丿丨丨",
+"ety": {
+"type": "ideographic",
+"hint": "A river's flow; compare 巛"
+},
+"mrad": "川",
+"kvg": [],
+"rad": "川",
+"rad_name": "さんぼんがわ",
+"rad_meaning": "river",
+"rad_pos": "",
+"en": "river"
+},
+{
+"c": "千",
+"trad": null,
+"dec": "⿱丿十",
+"ety": null,
+"mrad": "十",
+"kvg": [
+{
+"el": "丿",
+"orig": null,
+"pos": "top",
+"rad": "nelson",
+"phon": null,
+"n": 1
+},
+{
+"el": "十",
+"orig": null,
+"pos": "bottom",
+"rad": "tradit",
+"phon": null,
+"n": 2
+}
+],
+"rad": "⼗",
+"rad_name": "じゅう",
+"rad_meaning": "ten",
+"rad_pos": "",
+"en": "thousand"
+},
+{
+"c": "水",
+"trad": null,
+"dec": "⿻亅？",
+"ety": {
+"type": "pictographic",
+"hint": "A river running between two banks; compare 川"
+},
+"mrad": "水",
+"kvg": [],
+"rad": "⽔",
+"rad_name": "みず",
+"rad_meaning": "water",
+"rad_pos": "",
+"en": "water"
+},
+{
+"c": "半",
+"trad": null,
+"dec": "⿻丷牛",
+"ety": {
+"type": "ideographic",
+"hint": "A cow 牛 splitting 丷 wood in half"
+},
+"mrad": "十",
+"kvg": [
+{
+"el": "丶",
+"orig": null,
+"pos": null,
+"rad": "nelson",
+"phon": null,
+"n": 1
+},
+{
+"el": "二",
+"orig": null,
+"pos": null,
+"rad": null,
+"phon": null,
+"n": 1
+},
+{
+"el": "十",
+"orig": null,
+"pos": null,
+"rad": "tradit",
+"phon": null,
+"n": 2
+}
+],
+"rad": "⼗",
+"rad_name": "じゅう",
+"rad_meaning": "ten",
+"rad_pos": "",
+"en": "half"
+},
+{
+"c": "分",
+"trad": null,
+"dec": "⿱八刀",
+"ety": {
+"type": "ideographic",
+"hint": "Pieces 八 being further subdivided with a knife 刀 "
+},
+"mrad": "刀",
+"kvg": [
+{
+"el": "八",
+"orig": null,
+"pos": "top",
+"rad": "nelson",
+"phon": null,
+"n": 2
+},
+{
+"el": "刀",
+"orig": null,
+"pos": "bottom",
+"rad": "tradit",
+"phon": null,
+"n": 2
+}
+],
+"rad": "⼑",
+"rad_name": "かたな",
+"rad_meaning": "knife, sword",
+"rad_pos": "",
+"en": "minute, part, understand"
+},
+{
+"c": "男",
+"trad": null,
+"dec": "⿱田力",
+"ety": {
+"type": "ideographic",
+"hint": "Someone who can work 力 the farm 田"
+},
+"mrad": "田",
+"kvg": [
+{
+"el": "田",
+"orig": null,
+"pos": "top",
+"rad": "general",
+"phon": null,
+"n": 5
+},
+{
+"el": "力",
+"orig": null,
+"pos": "bottom",
+"rad": null,
+"phon": null,
+"n": 2
+}
+],
+"rad": "⽥",
+"rad_name": "た",
+"rad_meaning": "rice paddy",
+"rad_pos": "",
+"en": "man"
+},
+{
+"c": "西",
+"trad": null,
+"dec": "⿻兀囗",
+"ety": {
+"type": "pictographic",
+"hint": "A bird settling into its nest, representing sunset; compare 東"
+},
+"mrad": "西",
+"kvg": [],
+"rad": "⻃",
+"rad_name": "にし",
+"rad_meaning": "cover, west",
+"rad_pos": "",
+"en": "west"
+},
+{
+"c": "電",
+"trad": null,
+"dec": "⿱雨电",
+"ety": {
+"type": "ideographic",
+"hint": "A thunderbolt 电 cast by a storm cloud 雨"
+},
+"mrad": "雨",
+"kvg": [
+{
+"el": "雨",
+"orig": null,
+"pos": "top",
+"rad": "general",
+"phon": null,
+"n": 8
+},
+{
+"el": null,
+"orig": null,
+"pos": "bottom",
+"rad": null,
+"phon": "申V",
+"n": 5
+}
+],
+"rad": "⻗",
+"rad_name": "あめかんむり",
+"rad_meaning": "rain",
+"rad_pos": "かんむり",
+"en": "electricity"
+},
+{
+"c": "校",
+"trad": null,
+"dec": "⿰木交",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "交",
+"semantic": "木",
+"hint": "wood"
+},
+"mrad": "木",
+"kvg": [
+{
+"el": "木",
+"orig": null,
+"pos": "left",
+"rad": "general",
+"phon": null,
+"n": 4
+},
+{
+"el": "交",
+"orig": null,
+"pos": "right",
+"rad": null,
+"phon": "交",
+"n": 6
+}
+],
+"rad": "",
+"rad_name": "きへん",
+"rad_meaning": "tree, wood",
+"rad_pos": "へん",
+"en": "school"
+},
+{
+"c": "語",
+"trad": null,
+"dec": "⿰言吾",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "吾",
+"semantic": "言",
+"hint": "words"
+},
+"mrad": "言",
+"kvg": [
+{
+"el": "言",
+"orig": null,
+"pos": "left",
+"rad": "general",
+"phon": null,
+"n": 7
+},
+{
+"el": "吾",
+"orig": null,
+"pos": "right",
+"rad": null,
+"phon": "吾",
+"n": 7
+}
+],
+"rad": "",
+"rad_name": "ごんべん",
+"rad_meaning": "words, to speak, say",
+"rad_pos": "へん",
+"en": "language, word"
+},
+{
+"c": "土",
+"trad": null,
+"dec": "⿱十一",
+"ety": {
+"type": "pictographic",
+"hint": "A lump of clay on a potter's wheel"
+},
+"mrad": "土",
+"kvg": [],
+"rad": "⼟",
+"rad_name": "つち",
+"rad_meaning": "earth",
+"rad_pos": "",
+"en": "soil, earth"
+},
+{
+"c": "木",
+"trad": null,
+"dec": "⿻十八",
+"ety": {
+"type": "pictographic",
+"hint": "A tree"
+},
+"mrad": "木",
+"kvg": [],
+"rad": "⽊",
+"rad_name": "き",
+"rad_meaning": "tree, wood",
+"rad_pos": "",
+"en": "tree, wood"
+},
+{
+"c": "聞",
+"trad": null,
+"dec": "⿵門耳",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "門",
+"semantic": "耳",
+"hint": "ear"
+},
+"mrad": "耳",
+"kvg": [
+{
+"el": "門",
+"orig": null,
+"pos": "kamae",
+"rad": "nelson",
+"phon": "門",
+"n": 8
+},
+{
+"el": "耳",
+"orig": null,
+"pos": null,
+"rad": "tradit",
+"phon": null,
+"n": 6
+}
+],
+"rad": "⾨",
+"rad_name": "もんがまえ",
+"rad_meaning": "gate, door",
+"rad_pos": "かまえ, もんがまえ",
+"en": "hear, listen, ask"
+},
+{
+"c": "食",
+"trad": null,
+"dec": "⿱人良",
+"ety": {
+"type": "pictographic",
+"hint": "A dish of food 良 with a lid on top 人"
+},
+"mrad": "食",
+"kvg": [],
+"rad": "⾷",
+"rad_name": "しょく",
+"rad_meaning": "food, to eat",
+"rad_pos": "",
+"en": "eat, food"
+},
+{
+"c": "車",
+"trad": null,
+"dec": "⿻？日",
+"ety": {
+"type": "pictographic",
+"hint": "A cart with two wheels, seen from above"
+},
+"mrad": "車",
+"kvg": [],
+"rad": "⾞",
+"rad_name": "くるま",
+"rad_meaning": "vehicle, wheel, car",
+"rad_pos": "",
+"en": "car, vehicle"
+},
+{
+"c": "何",
+"trad": null,
+"dec": "⿰亻可",
+"ety": null,
+"mrad": "亻",
+"kvg": [
+{
+"el": "亻",
+"orig": "人",
+"pos": "left",
+"rad": "general",
+"phon": null,
+"n": 2
+},
+{
+"el": "可",
+"orig": null,
+"pos": "right",
+"rad": null,
+"phon": "可",
+"n": 5
+}
+],
+"rad": "⺅",
+"rad_name": "にんべん",
+"rad_meaning": "person",
+"rad_pos": "へん",
+"en": "what"
+},
+{
+"c": "南",
+"trad": null,
+"dec": "⿱十⿵冂⿱丷干",
+"ety": {
+"type": "pictographic",
+"hint": "A musical bell"
+},
+"mrad": "十",
+"kvg": [
+{
+"el": "十",
+"orig": null,
+"pos": "top",
+"rad": "general",
+"phon": null,
+"n": 2
+},
+{
+"el": null,
+"orig": null,
+"pos": "bottom",
+"rad": null,
+"phon": null,
+"n": 7
+}
+],
+"rad": "⼗",
+"rad_name": "じゅう",
+"rad_meaning": "ten",
+"rad_pos": "",
+"en": "south"
+},
+{
+"c": "万",
+"trad": null,
+"dec": "⿱一？",
+"ety": null,
+"mrad": "一",
+"kvg": [
+{
+"el": "一",
+"orig": null,
+"pos": null,
+"rad": "general",
+"phon": null,
+"n": 1
+}
+],
+"rad": "⼀",
+"rad_name": "いち",
+"rad_meaning": "one, horizontal stroke",
+"rad_pos": "",
+"en": "ten thousand"
+},
+{
+"c": "毎",
+"trad": "每",
+"dec": "⿱？母",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "母"
+},
+"mrad": "母",
+"kvg": [
+{
+"el": "𠂉",
+"orig": null,
+"pos": "top",
+"rad": null,
+"phon": null,
+"n": 2
+},
+{
+"el": "毋",
+"orig": null,
+"pos": "bottom",
+"rad": "general",
+"phon": null,
+"n": 4
+}
+],
+"rad": "⽏",
+"rad_name": "なかれ",
+"rad_meaning": "not, mother",
+"rad_pos": "",
+"en": "every"
+},
+{
+"c": "白",
+"trad": null,
+"dec": "⿻？日",
+"ety": {
+"type": "ideographic",
+"hint": "A burning candle; the rays of the sun"
+},
+"mrad": "白",
+"kvg": [
+{
+"el": null,
+"orig": null,
+"pos": "top",
+"rad": null,
+"phon": null,
+"n": 1
+},
+{
+"el": "日",
+"orig": null,
+"pos": "bottom",
+"rad": null,
+"phon": null,
+"n": 4
+}
+],
+"rad": "⽩",
+"rad_name": "しろ",
+"rad_meaning": "white",
+"rad_pos": "",
+"en": "white"
+},
+{
+"c": "天",
+"trad": null,
+"dec": "⿱一大",
+"ety": {
+"type": "ideographic",
+"hint": "The heavens 一 above a man 大"
+},
+"mrad": "大",
+"kvg": [
+{
+"el": "一",
+"orig": null,
+"pos": "top",
+"rad": "nelson",
+"phon": null,
+"n": 1
+},
+{
+"el": "大",
+"orig": null,
+"pos": "bottom",
+"rad": "tradit",
+"phon": null,
+"n": 3
+}
+],
+"rad": "⼤",
+"rad_name": "だい",
+"rad_meaning": "large, big",
+"rad_pos": "",
+"en": "sky, heaven"
+},
+{
+"c": "母",
+"trad": null,
+"dec": "？",
+"ety": {
+"type": "ideographic",
+"hint": "A mother's breasts"
+},
+"mrad": "母",
+"kvg": [
+{
+"el": "毋",
+"orig": null,
+"pos": null,
+"rad": "general",
+"phon": null,
+"n": 2
+},
+{
+"el": "毋",
+"orig": null,
+"pos": null,
+"rad": "general",
+"phon": null,
+"n": 1
+}
+],
+"rad": "⽏",
+"rad_name": "なかれ",
+"rad_meaning": "not, mother",
+"rad_pos": "",
+"en": "mother"
+},
+{
+"c": "火",
+"trad": null,
+"dec": "⿻丷人",
+"ety": {
+"type": "pictographic",
+"hint": "Flames"
+},
+"mrad": "火",
+"kvg": [],
+"rad": "⽕",
+"rad_name": "ひ",
+"rad_meaning": "fire",
+"rad_pos": "",
+"en": "fire"
+},
+{
+"c": "右",
+"trad": null,
+"dec": "⿸？口",
+"ety": null,
+"mrad": "口",
+"kvg": [
+{
+"el": "丆",
+"orig": null,
+"pos": null,
+"rad": null,
+"phon": null,
+"n": 2
+},
+{
+"el": "口",
+"orig": null,
+"pos": null,
+"rad": "general",
+"phon": null,
+"n": 3
+}
+],
+"rad": "⼝",
+"rad_name": "くち",
+"rad_meaning": "mouth",
+"rad_pos": "",
+"en": "right"
+},
+{
+"c": "読",
+"trad": "讀",
+"dec": "⿰言賣",
+"ety": {
+"type": "ideographic",
+"hint": "To show off 賣 one's literacy 言"
+},
+"mrad": "言",
+"kvg": [
+{
+"el": "言",
+"orig": null,
+"pos": "left",
+"rad": "general",
+"phon": null,
+"n": 7
+},
+{
+"el": "売",
+"orig": null,
+"pos": "right",
+"rad": null,
+"phon": "売",
+"n": 7
+}
+],
+"rad": "",
+"rad_name": "ごんべん",
+"rad_meaning": "words, to speak, say",
+"rad_pos": "へん",
+"en": "read"
+},
+{
+"c": "友",
+"trad": null,
+"dec": "⿸？又",
+"ety": {
+"type": "ideographic",
+"hint": "Two hands 又 joined, representing friendship; 又 also provides the pronunciation"
+},
+"mrad": "又",
+"kvg": [
+{
+"el": "𠂇",
+"orig": null,
+"pos": "kamae",
+"rad": null,
+"phon": null,
+"n": 2
+},
+{
+"el": "又",
+"orig": null,
+"pos": "kamaec",
+"rad": "general",
+"phon": null,
+"n": 2
+}
+],
+"rad": "⼜",
+"rad_name": "また",
+"rad_meaning": "again, right hand",
+"rad_pos": "",
+"en": "friend"
+},
+{
+"c": "左",
+"trad": null,
+"dec": "⿸？工",
+"ety": {
+"type": "pictographic",
+"hint": "A left hand; compare 又"
+},
+"mrad": "工",
+"kvg": [
+{
+"el": null,
+"orig": null,
+"pos": "kamae",
+"rad": null,
+"phon": null,
+"n": 2
+},
+{
+"el": "工",
+"orig": null,
+"pos": null,
+"rad": "general",
+"phon": null,
+"n": 3
+}
+],
+"rad": "⼯",
+"rad_name": "たくみ",
+"rad_meaning": "work, carpenter, skill",
+"rad_pos": "",
+"en": "left"
+},
+{
+"c": "休",
+"trad": null,
+"dec": "⿰亻木",
+"ety": {
+"type": "ideographic",
+"hint": "A person 亻 leaning against a tree 木"
+},
+"mrad": "亻",
+"kvg": [
+{
+"el": "亻",
+"orig": "人",
+"pos": "left",
+"rad": "general",
+"phon": null,
+"n": 2
+},
+{
+"el": "木",
+"orig": null,
+"pos": "right",
+"rad": null,
+"phon": null,
+"n": 4
+}
+],
+"rad": "⺅",
+"rad_name": "にんべん",
+"rad_meaning": "person",
+"rad_pos": "へん",
+"en": "rest, day off"
+},
+{
+"c": "父",
+"trad": null,
+"dec": "⿱八乂",
+"ety": {
+"type": "ideographic",
+"hint": "A hand 乂 holding an axe 八"
+},
+"mrad": "父",
+"kvg": [
+{
+"el": null,
+"orig": null,
+"pos": "top",
+"rad": null,
+"phon": null,
+"n": 2
+},
+{
+"el": null,
+"orig": null,
+"pos": "bottom",
+"rad": null,
+"phon": null,
+"n": 2
+}
+],
+"rad": "⽗",
+"rad_name": "ちち",
+"rad_meaning": "father",
+"rad_pos": "",
+"en": "father"
+},
+{
+"c": "雨",
+"trad": null,
+"dec": "⿻帀？",
+"ety": {
+"type": "pictographic",
+"hint": "Rain drops falling from a cloud 帀"
+},
+"mrad": "雨",
+"kvg": [],
+"rad": "⾬",
+"rad_name": "あめ",
+"rad_meaning": "rain",
+"rad_pos": "",
+"en": "rain"
+},
+{
+"c": "会",
+"trad": null,
+"dec": "⿱人云",
+"ety": {
+"type": "ideographic",
+"hint": "People 人 speaking 云"
+},
+"mrad": "人",
+"kvg": [
+{
+"el": "人",
+"orig": null,
+"pos": "top",
+"rad": "general",
+"phon": null,
+"n": 2
+},
+{
+"el": "云",
+"orig": null,
+"pos": "bottom",
+"rad": null,
+"phon": null,
+"n": 4
+}
+],
+"rad": "𠆢",
+"rad_name": "ひとやね",
+"rad_meaning": "person",
+"rad_pos": "かんむり",
+"en": "meet, meeting, association"
+},
+{
+"c": "同",
+"trad": null,
+"dec": "⿵凡口",
+"ety": {
+"type": "ideographic",
+"hint": "Sharing a common 凡 tongue 口"
+},
+"mrad": "口",
+"kvg": [
+{
+"el": "冂",
+"orig": null,
+"pos": "kamae",
+"rad": "nelson",
+"phon": null,
+"n": 2
+},
+{
+"el": "一",
+"orig": null,
+"pos": null,
+"rad": null,
+"phon": null,
+"n": 1
+},
+{
+"el": "口",
+"orig": null,
+"pos": null,
+"rad": "tradit",
+"phon": null,
+"n": 3
+}
+],
+"rad": "⼝",
+"rad_name": "くち",
+"rad_meaning": "mouth",
+"rad_pos": "",
+"en": "same"
+},
+{
+"c": "事",
+"trad": null,
+"dec": "⿻⿳一口彐亅",
+"ety": null,
+"mrad": "亅",
+"kvg": [
+{
+"el": "口",
+"orig": null,
+"pos": null,
+"rad": null,
+"phon": null,
+"n": 3
+},
+{
+"el": "⺕",
+"orig": "彑",
+"pos": null,
+"rad": null,
+"phon": null,
+"n": 3
+},
+{
+"el": "亅",
+"orig": null,
+"pos": null,
+"rad": "general",
+"phon": null,
+"n": 1
+}
+],
+"rad": "⼁",
+"rad_name": "たてぼう",
+"rad_meaning": "vertical stroke",
+"rad_pos": "",
+"en": "matter, thing"
+},
+{
+"c": "自",
+"trad": null,
+"dec": "⿻目？",
+"ety": {
+"type": "pictographic",
+"hint": "A nose; in China, people refer to themselves by pointing to their noses"
+},
+"mrad": "自",
+"kvg": [
+{
+"el": "目",
+"orig": null,
+"pos": null,
+"rad": null,
+"phon": null,
+"n": 5
+}
+],
+"rad": "⾃",
+"rad_name": "みずから",
+"rad_meaning": "self",
+"rad_pos": "",
+"en": "oneself"
+},
+{
+"c": "社",
+"trad": null,
+"dec": "⿰礻土",
+"ety": {
+"type": "ideographic",
+"hint": "An earth 土 spirit 礻; 礻 also provides the pronunciation"
+},
+"mrad": "礻",
+"kvg": [
+{
+"el": "礻",
+"orig": "示",
+"pos": "left",
+"rad": "general",
+"phon": null,
+"n": 4
+},
+{
+"el": "土",
+"orig": null,
+"pos": "right",
+"rad": null,
+"phon": "土",
+"n": 3
+}
+],
+"rad": "⺭",
+"rad_name": "しめすへん",
+"rad_meaning": "altar, festival, religious service",
+"rad_pos": "へん",
+"en": "company, shrine"
+},
+{
+"c": "発",
+"trad": "發",
+"dec": "⿱癶⿰弓殳",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "癶",
+"semantic": "弓",
+"hint": "bow"
+},
+"mrad": "癶",
+"kvg": [
+{
+"el": "癶",
+"orig": null,
+"pos": "top",
+"rad": "general",
+"phon": "癶",
+"n": 5
+},
+{
+"el": null,
+"orig": null,
+"pos": "bottom",
+"rad": null,
+"phon": null,
+"n": 4
+}
+],
+"rad": "⽨",
+"rad_name": "はつがしら",
+"rad_meaning": "outspread legs, departure",
+"rad_pos": "かんむり",
+"en": "depart, emit, discharge"
+},
+{
+"c": "者",
+"trad": null,
+"dec": "⿸耂日",
+"ety": null,
+"mrad": "耂",
+"kvg": [
+{
+"el": "耂",
+"orig": "老",
+"pos": "tare",
+"rad": "general",
+"phon": null,
+"n": 4
+},
+{
+"el": "日",
+"orig": null,
+"pos": "tarec",
+"rad": null,
+"phon": null,
+"n": 4
+}
+],
+"rad": "⺹",
+"rad_name": "おいかんむり",
+"rad_meaning": "old, old-age",
+"rad_pos": "かんむり",
+"en": "person, one who"
+},
+{
+"c": "地",
+"trad": null,
+"dec": "⿰土也",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "也",
+"semantic": "土",
+"hint": "earth"
+},
+"mrad": "土",
+"kvg": [
+{
+"el": "土",
+"orig": null,
+"pos": "left",
+"rad": "general",
+"phon": null,
+"n": 3
+},
+{
+"el": "也",
+"orig": null,
+"pos": "right",
+"rad": null,
+"phon": "也",
+"n": 3
+}
+],
+"rad": "",
+"rad_name": "つちへん",
+"rad_meaning": "earth",
+"rad_pos": "へん",
+"en": "ground, place"
+},
+{
+"c": "業",
+"trad": null,
+"dec": "⿱业⿱？未",
+"ety": {
+"type": "ideographic",
+"hint": "A musical instrument 业 made of wood 木"
+},
+"mrad": "木",
+"kvg": [
+{
+"el": "业",
+"orig": null,
+"pos": "top",
+"rad": null,
+"phon": null,
+"n": 5
+},
+{
+"el": null,
+"orig": null,
+"pos": "bottom",
+"rad": null,
+"phon": null,
+"n": 8
+}
+],
+"rad": "⽊",
+"rad_name": "き",
+"rad_meaning": "tree, wood",
+"rad_pos": "",
+"en": "business, work, industry"
+},
+{
+"c": "方",
+"trad": null,
+"dec": "⿱亠？",
+"ety": null,
+"mrad": "方",
+"kvg": [
+{
+"el": "亠",
+"orig": null,
+"pos": "top",
+"rad": null,
+"phon": null,
+"n": 2
+},
+{
+"el": null,
+"orig": null,
+"pos": "bottom",
+"rad": null,
+"phon": null,
+"n": 2
+}
+],
+"rad": "⽅",
+"rad_name": "ほう",
+"rad_meaning": "direction, flag",
+"rad_pos": "",
+"en": "direction, way, person (polite)"
+},
+{
+"c": "新",
+"trad": null,
+"dec": "⿰亲斤",
+"ety": {
+"type": "ideographic",
+"hint": "A freshly chopped 斤 tree 亲"
+},
+"mrad": "斤",
+"kvg": [
+{
+"el": null,
+"orig": null,
+"pos": "left",
+"rad": null,
+"phon": "辛+木",
+"n": 9
+},
+{
+"el": "斤",
+"orig": null,
+"pos": "right",
+"rad": "general",
+"phon": null,
+"n": 4
+}
+],
+"rad": "⽄",
+"rad_name": "おのづくり",
+"rad_meaning": "axe",
+"rad_pos": "つくり",
+"en": "new"
+},
+{
+"c": "場",
+"trad": null,
+"dec": "⿰土昜",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "昜",
+"semantic": "土",
+"hint": "earth"
+},
+"mrad": "土",
+"kvg": [
+{
+"el": "土",
+"orig": null,
+"pos": "left",
+"rad": "general",
+"phon": null,
+"n": 3
+},
+{
+"el": "昜",
+"orig": null,
+"pos": "right",
+"rad": null,
+"phon": "昜",
+"n": 9
+}
+],
+"rad": "",
+"rad_name": "つちへん",
+"rad_meaning": "earth",
+"rad_pos": "へん",
+"en": "place"
+},
+{
+"c": "員",
+"trad": null,
+"dec": "⿱口貝",
+"ety": {
+"type": "pictophonetic",
+"semantic": "貝",
+"hint": "money"
+},
+"mrad": "口",
+"kvg": [
+{
+"el": "口",
+"orig": null,
+"pos": "top",
+"rad": "general",
+"phon": null,
+"n": 3
+},
+{
+"el": "貝",
+"orig": null,
+"pos": "bottom",
+"rad": null,
+"phon": null,
+"n": 7
+}
+],
+"rad": "⼝",
+"rad_name": "くち",
+"rad_meaning": "mouth",
+"rad_pos": "",
+"en": "member, staff"
+},
+{
+"c": "立",
+"trad": null,
+"dec": "⿳亠丷一",
+"ety": {
+"type": "pictographic",
+"hint": "A man standing on the ground 一"
+},
+"mrad": "立",
+"kvg": [
+{
+"el": "亠",
+"orig": null,
+"pos": "top",
+"rad": null,
+"phon": null,
+"n": 2
+},
+{
+"el": null,
+"orig": null,
+"pos": "bottom",
+"rad": null,
+"phon": null,
+"n": 3
+}
+],
+"rad": "⽴",
+"rad_name": "たつ",
+"rad_meaning": "to stand",
+"rad_pos": "",
+"en": "stand, set up"
+},
+{
+"c": "開",
+"trad": null,
+"dec": "⿵門开",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "开",
+"semantic": "門",
+"hint": "gate"
+},
+"mrad": "門",
+"kvg": [
+{
+"el": "門",
+"orig": null,
+"pos": "kamae",
+"rad": "general",
+"phon": null,
+"n": 8
+},
+{
+"el": "开",
+"orig": "幵",
+"pos": null,
+"rad": null,
+"phon": null,
+"n": 4
+}
+],
+"rad": "⾨",
+"rad_name": "もんがまえ",
+"rad_meaning": "gate, door",
+"rad_pos": "かまえ, もんがまえ",
+"en": "open"
+},
+{
+"c": "手",
+"trad": null,
+"dec": "？",
+"ety": {
+"type": "pictographic",
+"hint": "A hand with the fingers splayed"
+},
+"mrad": "手",
+"kvg": [],
+"rad": "⼿",
+"rad_name": "て",
+"rad_meaning": "hand",
+"rad_pos": "",
+"en": "hand"
+},
+{
+"c": "力",
+"trad": null,
+"dec": "⿻丿？",
+"ety": {
+"type": "ideographic",
+"hint": "A plow's head representing strength"
+},
+"mrad": "力",
+"kvg": [],
+"rad": "⼒",
+"rad_name": "ちから",
+"rad_meaning": "power",
+"rad_pos": "",
+"en": "power, strength"
+},
+{
+"c": "問",
+"trad": null,
+"dec": "⿵門口",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "門",
+"semantic": "口",
+"hint": "mouth"
+},
+"mrad": "口",
+"kvg": [
+{
+"el": "門",
+"orig": null,
+"pos": "kamae",
+"rad": "nelson",
+"phon": "門",
+"n": 8
+},
+{
+"el": "口",
+"orig": null,
+"pos": null,
+"rad": "tradit",
+"phon": null,
+"n": 3
+}
+],
+"rad": "⾨",
+"rad_name": "もんがまえ",
+"rad_meaning": "gate, door",
+"rad_pos": "かまえ, もんがまえ",
+"en": "ask, question"
+},
+{
+"c": "代",
+"trad": null,
+"dec": "⿰亻弋",
+"ety": {
+"type": "ideographic",
+"hint": "A man 亻 caught 弋 by the passing of time"
+},
+"mrad": "亻",
+"kvg": [
+{
+"el": "亻",
+"orig": "人",
+"pos": "left",
+"rad": "general",
+"phon": null,
+"n": 2
+},
+{
+"el": "弋",
+"orig": null,
+"pos": "right",
+"rad": null,
+"phon": "弋",
+"n": 3
+}
+],
+"rad": "⺅",
+"rad_name": "にんべん",
+"rad_meaning": "person",
+"rad_pos": "へん",
+"en": "era, fee, substitute"
+},
+{
+"c": "明",
+"trad": null,
+"dec": "⿰日月",
+"ety": {
+"type": "ideographic",
+"hint": "The light of the sun 日 and moon 月"
+},
+"mrad": "日",
+"kvg": [
+{
+"el": "日",
+"orig": null,
+"pos": "left",
+"rad": "general",
+"phon": null,
+"n": 4
+},
+{
+"el": "月",
+"orig": null,
+"pos": "right",
+"rad": null,
+"phon": null,
+"n": 4
+}
+],
+"rad": "",
+"rad_name": "ひへん",
+"rad_meaning": "sun, day, time",
+"rad_pos": "へん",
+"en": "bright, clear"
+},
+{
+"c": "動",
+"trad": null,
+"dec": "⿰重力",
+"ety": {
+"type": "pictophonetic",
+"semantic": "力",
+"hint": "strength",
+"phonetic": "重"
+},
+"mrad": "力",
+"kvg": [
+{
+"el": "重",
+"orig": null,
+"pos": "left",
+"rad": null,
+"phon": "重",
+"n": 9
+},
+{
+"el": "力",
+"orig": null,
+"pos": "right",
+"rad": "general",
+"phon": null,
+"n": 2
+}
+],
+"rad": "⼒",
+"rad_name": "ちから",
+"rad_meaning": "power",
+"rad_pos": "",
+"en": "move"
+},
+{
+"c": "京",
+"trad": null,
+"dec": "⿳亠口小",
+"ety": {
+"type": "pictographic",
+"hint": "A capital building on a hill"
+},
+"mrad": "亠",
+"kvg": [
+{
+"el": "亠",
+"orig": null,
+"pos": "top",
+"rad": "general",
+"phon": null,
+"n": 2
+},
+{
+"el": null,
+"orig": null,
+"pos": "bottom",
+"rad": null,
+"phon": null,
+"n": 6
+}
+],
+"rad": "⼇",
+"rad_name": "なべぶた",
+"rad_meaning": "lid, top",
+"rad_pos": "かんむり",
+"en": "capital"
+},
+{
+"c": "目",
+"trad": null,
+"dec": "⿴口二",
+"ety": {
+"type": "pictographic",
+"hint": "An eye drawn on its side"
+},
+"mrad": "目",
+"kvg": [],
+"rad": "⽬",
+"rad_name": "め",
+"rad_meaning": "eye",
+"rad_pos": "",
+"en": "eye, ordinal"
+},
+{
+"c": "通",
+"trad": null,
+"dec": "⿺辶甬",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "甬",
+"semantic": "辶",
+"hint": "walk"
+},
+"mrad": "辶",
+"kvg": [
+{
+"el": "甬",
+"orig": null,
+"pos": "nyoc",
+"rad": null,
+"phon": "甬",
+"n": 7
+},
+{
+"el": "⻌",
+"orig": "辶",
+"pos": "nyo",
+"rad": "general",
+"phon": null,
+"n": 3
+}
+],
+"rad": "⻌",
+"rad_name": "しんにょう",
+"rad_meaning": "road, walk, to advance",
+"rad_pos": "にょう",
+"en": "pass through, commute"
+},
+{
+"c": "言",
+"trad": null,
+"dec": "⿱亠⿱二口",
+"ety": {
+"type": "ideographic",
+"hint": "A tongue sticking out of a mouth 口"
+},
+"mrad": "言",
+"kvg": [
+{
+"el": "口",
+"orig": null,
+"pos": null,
+"rad": null,
+"phon": null,
+"n": 3
+}
+],
+"rad": "⾔",
+"rad_name": "げん",
+"rad_meaning": "words, to speak, say",
+"rad_pos": "",
+"en": "say, word"
+},
+{
+"c": "理",
+"trad": null,
+"dec": "⿰王里",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "里",
+"semantic": "王",
+"hint": "king"
+},
+"mrad": "王",
+"kvg": [
+{
+"el": "王",
+"orig": "玉",
+"pos": "left",
+"rad": "general",
+"phon": null,
+"n": 4
+},
+{
+"el": "里",
+"orig": null,
+"pos": "right",
+"rad": null,
+"phon": "里",
+"n": 7
+}
+],
+"rad": "",
+"rad_name": "おうへん",
+"rad_meaning": "jewelry, jeweled king",
+"rad_pos": "へん",
+"en": "reason, logic"
+},
+{
+"c": "体",
+"trad": null,
+"dec": "⿰亻本",
+"ety": null,
+"mrad": "亻",
+"kvg": [
+{
+"el": "亻",
+"orig": "人",
+"pos": "left",
+"rad": "general",
+"phon": null,
+"n": 2
+},
+{
+"el": "本",
+"orig": null,
+"pos": "right",
+"rad": null,
+"phon": null,
+"n": 5
+}
+],
+"rad": "⺅",
+"rad_name": "にんべん",
+"rad_meaning": "person",
+"rad_pos": "へん",
+"en": "body"
+},
+{
+"c": "田",
+"trad": null,
+"dec": "⿵冂土",
+"ety": {
+"type": "pictographic",
+"hint": "The plots of a rice paddy"
+},
+"mrad": "田",
+"kvg": [],
+"rad": "⽥",
+"rad_name": "た",
+"rad_meaning": "rice paddy",
+"rad_pos": "",
+"en": "rice field"
+},
+{
+"c": "主",
+"trad": null,
+"dec": "⿱丶王",
+"ety": {
+"type": "pictographic",
+"hint": "A lamp 王 with a flame 丶"
+},
+"mrad": "丶",
+"kvg": [
+{
+"el": "亠",
+"orig": null,
+"pos": "top",
+"rad": "nelson",
+"phon": null,
+"n": 1
+},
+{
+"el": "王",
+"orig": "玉",
+"pos": "bottom",
+"rad": null,
+"phon": null,
+"n": 4
+}
+],
+"rad": "⼂",
+"rad_name": "てん",
+"rad_meaning": "dot",
+"rad_pos": "",
+"en": "main, master"
+},
+{
+"c": "題",
+"trad": null,
+"dec": "⿺是頁",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "是",
+"semantic": "頁",
+"hint": "head"
+},
+"mrad": "頁",
+"kvg": [
+{
+"el": "是",
+"orig": null,
+"pos": "nyo",
+"rad": null,
+"phon": "是",
+"n": 9
+},
+{
+"el": "頁",
+"orig": null,
+"pos": "nyoc",
+"rad": "tradit",
+"phon": null,
+"n": 9
+}
+],
+"rad": "⾴",
+"rad_name": "おおがい",
+"rad_meaning": "head, page",
+"rad_pos": "つくり",
+"en": "topic, title"
+},
+{
+"c": "意",
+"trad": null,
+"dec": "⿱音心",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "音",
+"semantic": "心",
+"hint": "heart"
+},
+"mrad": "心",
+"kvg": [
+{
+"el": "音",
+"orig": null,
+"pos": "top",
+"rad": "nelson",
+"phon": null,
+"n": 9
+},
+{
+"el": "心",
+"orig": null,
+"pos": "bottom",
+"rad": "tradit",
+"phon": null,
+"n": 4
+}
+],
+"rad": "⼼",
+"rad_name": "こころ",
+"rad_meaning": "heart, mind, spirit",
+"rad_pos": "",
+"en": "meaning, mind"
+},
+{
+"c": "不",
+"trad": null,
+"dec": "⿱一？",
+"ety": {
+"type": "ideographic",
+"hint": "A bird flying toward the sky 一"
+},
+"mrad": "一",
+"kvg": [
+{
+"el": "一",
+"orig": null,
+"pos": null,
+"rad": "general",
+"phon": null,
+"n": 1
+},
+{
+"el": "丿",
+"orig": null,
+"pos": null,
+"rad": null,
+"phon": null,
+"n": 1
+},
+{
+"el": "丨",
+"orig": null,
+"pos": null,
+"rad": null,
+"phon": null,
+"n": 1
+}
+],
+"rad": "⼀",
+"rad_name": "いち",
+"rad_meaning": "one, horizontal stroke",
+"rad_pos": "",
+"en": "not, un-"
+},
+{
+"c": "作",
+"trad": null,
+"dec": "⿰亻乍",
+"ety": {
+"type": "ideographic",
+"hint": "A person 亻 making something for the first time 乍; 乍 also provides the pronunciation"
+},
+"mrad": "亻",
+"kvg": [
+{
+"el": "亻",
+"orig": "人",
+"pos": "left",
+"rad": "general",
+"phon": null,
+"n": 2
+},
+{
+"el": "乍",
+"orig": null,
+"pos": "right",
+"rad": null,
+"phon": "乍",
+"n": 5
+}
+],
+"rad": "⺅",
+"rad_name": "にんべん",
+"rad_meaning": "person",
+"rad_pos": "へん",
+"en": "make, create"
+},
+{
+"c": "用",
+"trad": null,
+"dec": "⿵冂？",
+"ety": null,
+"mrad": "用",
+"kvg": [],
+"rad": "⽤",
+"rad_name": "もちいる",
+"rad_meaning": "to use",
+"rad_pos": "",
+"en": "use, errand"
+},
+{
+"c": "度",
+"trad": null,
+"dec": "⿸广⿱廿又",
+"ety": {
+"type": "ideographic",
+"hint": "Twenty 廿 people 又 meeting inside a building 广 to deliberate"
+},
+"mrad": "广",
+"kvg": [
+{
+"el": "广",
+"orig": null,
+"pos": "tare",
+"rad": "general",
+"phon": "庶1T",
+"n": 3
+},
+{
+"el": null,
+"orig": null,
+"pos": "tarec",
+"rad": null,
+"phon": null,
+"n": 6
+}
+],
+"rad": "⼴",
+"rad_name": "まだれ",
+"rad_meaning": "slanting roof",
+"rad_pos": "たれ",
+"en": "times, degree"
+},
+{
+"c": "強",
+"trad": null,
+"dec": "⿰弓⿱厶虫",
+"ety": {
+"type": "pictophonetic",
+"semantic": "弓",
+"hint": "bow",
+"phonetic": "虫"
+},
+"mrad": "弓",
+"kvg": [
+{
+"el": "弓",
+"orig": null,
+"pos": "left",
+"rad": "general",
+"phon": "弓",
+"n": 3
+},
+{
+"el": null,
+"orig": null,
+"pos": "right",
+"rad": null,
+"phon": null,
+"n": 8
+}
+],
+"rad": "",
+"rad_name": "ゆみへん",
+"rad_meaning": "bow（in archery）",
+"rad_pos": "へん",
+"en": "strong"
+},
+{
+"c": "公",
+"trad": null,
+"dec": "⿱八厶",
+"ety": {
+"type": "ideographic",
+"hint": "To divide 八 what is private 厶"
+},
+"mrad": "八",
+"kvg": [
+{
+"el": "八",
+"orig": null,
+"pos": "top",
+"rad": "general",
+"phon": null,
+"n": 2
+},
+{
+"el": "厶",
+"orig": null,
+"pos": "bottom",
+"rad": null,
+"phon": null,
+"n": 2
+}
+],
+"rad": "",
+"rad_name": "はちがしら",
+"rad_meaning": "eight",
+"rad_pos": "",
+"en": "public"
+},
+{
+"c": "持",
+"trad": null,
+"dec": "⿰扌寺",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "寺",
+"semantic": "扌",
+"hint": "hand"
+},
+"mrad": "扌",
+"kvg": [
+{
+"el": "扌",
+"orig": "手",
+"pos": "left",
+"rad": "general",
+"phon": null,
+"n": 3
+},
+{
+"el": "寺",
+"orig": null,
+"pos": "right",
+"rad": null,
+"phon": "寺",
+"n": 6
+}
+],
+"rad": "⺘",
+"rad_name": "てへん",
+"rad_meaning": "hand",
+"rad_pos": "へん",
+"en": "hold, have"
+},
+{
+"c": "野",
+"trad": null,
+"dec": "⿰里予",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "予",
+"semantic": "里",
+"hint": "village"
+},
+"mrad": "里",
+"kvg": [
+{
+"el": "里",
+"orig": null,
+"pos": "left",
+"rad": "general",
+"phon": null,
+"n": 7
+},
+{
+"el": "予",
+"orig": null,
+"pos": "right",
+"rad": null,
+"phon": "予",
+"n": 4
+}
+],
+"rad": "",
+"rad_name": "さとへん",
+"rad_meaning": "village, (3.93 km)",
+"rad_pos": "へん",
+"en": "field"
+},
+{
+"c": "以",
+"trad": null,
+"dec": "⿰？人",
+"ety": null,
+"mrad": "人",
+"kvg": [
+{
+"el": null,
+"orig": null,
+"pos": "left",
+"rad": null,
+"phon": "3+6+1",
+"n": 3
+},
+{
+"el": "人",
+"orig": null,
+"pos": "right",
+"rad": "general",
+"phon": null,
+"n": 2
+}
+],
+"rad": "⼈",
+"rad_name": "ひと",
+"rad_meaning": "person",
+"rad_pos": "",
+"en": "by means of, from (point)"
+},
+{
+"c": "思",
+"trad": null,
+"dec": "⿱田心",
+"ety": {
+"type": "ideographic",
+"hint": "Weighing something with your mind 囟 (altered) and heart 心"
+},
+"mrad": "心",
+"kvg": [
+{
+"el": "田",
+"orig": null,
+"pos": "top",
+"rad": "nelson",
+"phon": null,
+"n": 5
+},
+{
+"el": "心",
+"orig": null,
+"pos": "bottom",
+"rad": "tradit",
+"phon": null,
+"n": 4
+}
+],
+"rad": "⼼",
+"rad_name": "こころ",
+"rad_meaning": "heart, mind, spirit",
+"rad_pos": "",
+"en": "think"
+},
+{
+"c": "家",
+"trad": null,
+"dec": "⿱宀豕",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "豕",
+"semantic": "宀",
+"hint": "roof"
+},
+"mrad": "宀",
+"kvg": [
+{
+"el": "宀",
+"orig": null,
+"pos": "top",
+"rad": "general",
+"phon": null,
+"n": 3
+},
+{
+"el": "豕",
+"orig": null,
+"pos": "bottom",
+"rad": null,
+"phon": null,
+"n": 7
+}
+],
+"rad": "⼧",
+"rad_name": "うかんむり",
+"rad_meaning": "roof, house",
+"rad_pos": "かんむり",
+"en": "house, family"
+},
+{
+"c": "世",
+"trad": null,
+"dec": "⿻廿？",
+"ety": {
+"type": "pictographic",
+"hint": "Three leaves on a branch"
+},
+"mrad": "一",
+"kvg": [
+{
+"el": "廿",
+"orig": null,
+"pos": null,
+"rad": null,
+"phon": null,
+"n": 4
+}
+],
+"rad": "⼀",
+"rad_name": "いち",
+"rad_meaning": "one, horizontal stroke",
+"rad_pos": "",
+"en": "world, generation"
+},
+{
+"c": "多",
+"trad": null,
+"dec": "⿱夕夕",
+"ety": {
+"type": "ideographic",
+"hint": "Two nights 夕, suggesting many"
+},
+"mrad": "夕",
+"kvg": [
+{
+"el": "夕",
+"orig": null,
+"pos": "top",
+"rad": "general",
+"phon": null,
+"n": 3
+},
+{
+"el": "夕",
+"orig": null,
+"pos": "bottom",
+"rad": null,
+"phon": null,
+"n": 3
+}
+],
+"rad": "⼣",
+"rad_name": "ゆうべ",
+"rad_meaning": "evening",
+"rad_pos": "",
+"en": "many"
+},
+{
+"c": "正",
+"trad": null,
+"dec": "⿱一止",
+"ety": {
+"type": "ideographic",
+"hint": "A foot 止 stopping in the right place 一"
+},
+"mrad": "止",
+"kvg": [
+{
+"el": "一",
+"orig": null,
+"pos": null,
+"rad": "nelson",
+"phon": null,
+"n": 1
+},
+{
+"el": "止",
+"orig": null,
+"pos": null,
+"rad": "tradit",
+"phon": null,
+"n": 4
+}
+],
+"rad": "⽌",
+"rad_name": "とめる",
+"rad_meaning": "to stop",
+"rad_pos": "",
+"en": "correct"
+},
+{
+"c": "安",
+"trad": null,
+"dec": "⿱宀女",
+"ety": {
+"type": "ideographic",
+"hint": "A woman 女 safe in a house 宀"
+},
+"mrad": "宀",
+"kvg": [
+{
+"el": "宀",
+"orig": null,
+"pos": "top",
+"rad": "general",
+"phon": null,
+"n": 3
+},
+{
+"el": "女",
+"orig": null,
+"pos": "bottom",
+"rad": null,
+"phon": null,
+"n": 3
+}
+],
+"rad": "⼧",
+"rad_name": "うかんむり",
+"rad_meaning": "roof, house",
+"rad_pos": "かんむり",
+"en": "cheap, peaceful"
+},
+{
+"c": "院",
+"trad": null,
+"dec": "⿰阝完",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "完",
+"semantic": "阝",
+"hint": "place"
+},
+"mrad": "阝",
+"kvg": [
+{
+"el": "⻖",
+"orig": "阜",
+"pos": "left",
+"rad": "general",
+"phon": null,
+"n": 3
+},
+{
+"el": "完",
+"orig": null,
+"pos": "right",
+"rad": null,
+"phon": "完",
+"n": 7
+}
+],
+"rad": "⻖",
+"rad_name": "こざとへん",
+"rad_meaning": "hill, mound",
+"rad_pos": "へん",
+"en": "institution"
+},
+{
+"c": "心",
+"trad": null,
+"dec": "？",
+"ety": {
+"type": "pictographic",
+"hint": "A heart"
+},
+"mrad": "心",
+"kvg": [],
+"rad": "⼼",
+"rad_name": "こころ",
+"rad_meaning": "heart, mind, spirit",
+"rad_pos": "",
+"en": "heart, mind"
+},
+{
+"c": "界",
+"trad": null,
+"dec": "⿱田介",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "介",
+"semantic": "田",
+"hint": "farm"
+},
+"mrad": "田",
+"kvg": [
+{
+"el": "田",
+"orig": null,
+"pos": "top",
+"rad": "general",
+"phon": null,
+"n": 5
+},
+{
+"el": "介",
+"orig": null,
+"pos": "bottom",
+"rad": null,
+"phon": "介",
+"n": 4
+}
+],
+"rad": "⽥",
+"rad_name": "た",
+"rad_meaning": "rice paddy",
+"rad_pos": "",
+"en": "world, boundary"
+},
+{
+"c": "教",
+"trad": null,
+"dec": "⿰孝攵",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "孝",
+"semantic": "攵",
+"hint": "script"
+},
+"mrad": "攵",
+"kvg": [
+{
+"el": "孝",
+"orig": null,
+"pos": "left",
+"rad": null,
+"phon": "孝",
+"n": 7
+},
+{
+"el": "攵",
+"orig": "攴",
+"pos": "right",
+"rad": "general",
+"phon": null,
+"n": 4
+}
+],
+"rad": "⺙",
+"rad_name": "ぼくづくり",
+"rad_meaning": "activity, to strike, hit",
+"rad_pos": "つくり",
+"en": "teach"
+},
+{
+"c": "文",
+"trad": null,
+"dec": "⿱亠乂",
+"ety": {
+"type": "pictographic",
+"hint": "A tattooed chest, representing writing"
+},
+"mrad": "文",
+"kvg": [
+{
+"el": "亠",
+"orig": null,
+"pos": "top",
+"rad": null,
+"phon": null,
+"n": 2
+},
+{
+"el": "乂",
+"orig": null,
+"pos": "bottom",
+"rad": null,
+"phon": null,
+"n": 2
+}
+],
+"rad": "⽂",
+"rad_name": "ぶん",
+"rad_meaning": "literature, letters",
+"rad_pos": "",
+"en": "sentence, writing, literature"
+},
+{
+"c": "元",
+"trad": null,
+"dec": "⿱二儿",
+"ety": {
+"type": "pictographic",
+"hint": "A man 儿 with two lines emphasizing their head 二"
+},
+"mrad": "儿",
+"kvg": [
+{
+"el": "二",
+"orig": null,
+"pos": "top",
+"rad": "nelson",
+"phon": null,
+"n": 2
+},
+{
+"el": "儿",
+"orig": "八",
+"pos": "bottom",
+"rad": "tradit",
+"phon": null,
+"n": 2
+}
+],
+"rad": "⼉",
+"rad_name": "ひとあし",
+"rad_meaning": "human legs",
+"rad_pos": "あし",
+"en": "origin, former"
+},
+{
+"c": "重",
+"trad": null,
+"dec": "⿻千里",
+"ety": {
+"type": "ideographic",
+"hint": "A burden carried for a thousand 千 miles 里"
+},
+"mrad": "里",
+"kvg": [
+{
+"el": "千",
+"orig": null,
+"pos": null,
+"rad": null,
+"phon": null,
+"n": 2
+},
+{
+"el": "里",
+"orig": null,
+"pos": null,
+"rad": "tradit",
+"phon": null,
+"n": 7
+}
+],
+"rad": "⾥",
+"rad_name": "さと",
+"rad_meaning": "village, (3.93 km)",
+"rad_pos": "",
+"en": "heavy, important"
+},
+{
+"c": "近",
+"trad": null,
+"dec": "⿺辶斤",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "斤",
+"semantic": "辶",
+"hint": "walk"
+},
+"mrad": "辶",
+"kvg": [
+{
+"el": "斤",
+"orig": null,
+"pos": "nyoc",
+"rad": null,
+"phon": "斤",
+"n": 4
+},
+{
+"el": "⻌",
+"orig": "辶",
+"pos": "nyo",
+"rad": "general",
+"phon": null,
+"n": 3
+}
+],
+"rad": "⻌",
+"rad_name": "しんにょう",
+"rad_meaning": "road, walk, to advance",
+"rad_pos": "にょう",
+"en": "near"
+},
+{
+"c": "考",
+"trad": null,
+"dec": "⿸耂丂",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "丂",
+"semantic": "耂",
+"hint": "old"
+},
+"mrad": "耂",
+"kvg": [
+{
+"el": "耂",
+"orig": "老",
+"pos": "tare",
+"rad": "general",
+"phon": null,
+"n": 4
+},
+{
+"el": "丂",
+"orig": null,
+"pos": "tarec",
+"rad": null,
+"phon": "丂",
+"n": 2
+}
+],
+"rad": "⺹",
+"rad_name": "おいかんむり",
+"rad_meaning": "old, old-age",
+"rad_pos": "かんむり",
+"en": "consider"
+},
+{
+"c": "画",
+"trad": null,
+"dec": "⿱一⿶凵田",
+"ety": {
+"type": "ideographic",
+"hint": "A painting on an easel; compare 畫, which includes the brush"
+},
+"mrad": "田",
+"kvg": [
+{
+"el": "一",
+"orig": null,
+"pos": null,
+"rad": "nelson",
+"phon": null,
+"n": 1
+},
+{
+"el": "由",
+"orig": null,
+"pos": null,
+"rad": null,
+"phon": null,
+"n": 5
+},
+{
+"el": "凵",
+"orig": null,
+"pos": null,
+"rad": null,
+"phon": null,
+"n": 2
+}
+],
+"rad": "⽥",
+"rad_name": "た",
+"rad_meaning": "rice paddy",
+"rad_pos": "",
+"en": "picture, stroke"
+},
+{
+"c": "海",
+"trad": null,
+"dec": "⿰氵每",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "每",
+"semantic": "氵",
+"hint": "water"
+},
+"mrad": "氵",
+"kvg": [
+{
+"el": "氵",
+"orig": "水",
+"pos": "left",
+"rad": "general",
+"phon": null,
+"n": 3
+},
+{
+"el": "毎",
+"orig": null,
+"pos": "right",
+"rad": null,
+"phon": "毎",
+"n": 6
+}
+],
+"rad": "⺡",
+"rad_name": "さんずい",
+"rad_meaning": "water",
+"rad_pos": "へん",
+"en": "sea"
+},
+{
+"c": "売",
+"trad": "賣",
+"dec": "⿳士罒貝",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "买",
+"semantic": "貝",
+"hint": "money"
+},
+"mrad": "貝",
+"kvg": [
+{
+"el": "士",
+"orig": "土",
+"pos": "top",
+"rad": "general",
+"phon": null,
+"n": 3
+},
+{
+"el": null,
+"orig": null,
+"pos": "bottom",
+"rad": null,
+"phon": "買V",
+"n": 4
+}
+],
+"rad": "",
+"rad_name": "さむらいかんむり",
+"rad_meaning": "man, scholar, samurai",
+"rad_pos": "かんむり",
+"en": "sell"
+},
+{
+"c": "知",
+"trad": null,
+"dec": "⿰矢口",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "矢",
+"semantic": "口",
+"hint": "mouth"
+},
+"mrad": "矢",
+"kvg": [
+{
+"el": "矢",
+"orig": null,
+"pos": "left",
+"rad": "general",
+"phon": null,
+"n": 5
+},
+{
+"el": "口",
+"orig": null,
+"pos": "right",
+"rad": null,
+"phon": null,
+"n": 3
+}
+],
+"rad": "",
+"rad_name": "やへん",
+"rad_meaning": "arrow",
+"rad_pos": "へん",
+"en": "know"
+},
+{
+"c": "道",
+"trad": null,
+"dec": "⿺辶首",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "首",
+"semantic": "辶",
+"hint": "walk"
+},
+"mrad": "辶",
+"kvg": [
+{
+"el": "首",
+"orig": null,
+"pos": "nyoc",
+"rad": null,
+"phon": "首",
+"n": 9
+},
+{
+"el": "⻌",
+"orig": "辶",
+"pos": "nyo",
+"rad": "general",
+"phon": null,
+"n": 3
+}
+],
+"rad": "⻌",
+"rad_name": "しんにょう",
+"rad_meaning": "road, walk, to advance",
+"rad_pos": "にょう",
+"en": "road, way"
+},
+{
+"c": "集",
+"trad": null,
+"dec": "⿱隹木",
+"ety": {
+"type": "ideographic",
+"hint": "Birds 隹 flocking on a tree 木"
+},
+"mrad": "隹",
+"kvg": [
+{
+"el": "隹",
+"orig": null,
+"pos": "top",
+"rad": "general",
+"phon": null,
+"n": 8
+},
+{
+"el": "木",
+"orig": null,
+"pos": "bottom",
+"rad": null,
+"phon": null,
+"n": 4
+}
+],
+"rad": "⾫",
+"rad_name": "ふるとり",
+"rad_meaning": "small bird",
+"rad_pos": "",
+"en": "gather"
+},
+{
+"c": "別",
+"trad": null,
+"dec": "⿰另刂",
+"ety": {
+"type": "ideographic",
+"hint": "To draw boundaries 刂 between classes 另"
+},
+"mrad": "刂",
+"kvg": [
+{
+"el": null,
+"orig": null,
+"pos": "left",
+"rad": null,
+"phon": null,
+"n": 5
+},
+{
+"el": "刂",
+"orig": "刀",
+"pos": "right",
+"rad": "general",
+"phon": null,
+"n": 2
+}
+],
+"rad": "⺉",
+"rad_name": "りっとう",
+"rad_meaning": "knife, sword",
+"rad_pos": "つくり",
+"en": "separate, another"
+},
+{
+"c": "物",
+"trad": null,
+"dec": "⿰牛勿",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "勿",
+"semantic": "牛",
+"hint": "ox"
+},
+"mrad": "牛",
+"kvg": [
+{
+"el": "牛",
+"orig": null,
+"pos": "left",
+"rad": "general",
+"phon": null,
+"n": 4
+},
+{
+"el": "勿",
+"orig": null,
+"pos": "right",
+"rad": null,
+"phon": "勿",
+"n": 4
+}
+],
+"rad": "",
+"rad_name": "うしへん",
+"rad_meaning": "cow",
+"rad_pos": "へん",
+"en": "thing"
+},
+{
+"c": "使",
+"trad": null,
+"dec": "⿰亻吏",
+"ety": {
+"type": "ideographic",
+"hint": "A person 亻 working for the government 吏"
+},
+"mrad": "亻",
+"kvg": [
+{
+"el": "亻",
+"orig": "人",
+"pos": "left",
+"rad": "general",
+"phon": null,
+"n": 2
+},
+{
+"el": "吏",
+"orig": null,
+"pos": "right",
+"rad": null,
+"phon": null,
+"n": 6
+}
+],
+"rad": "⺅",
+"rad_name": "にんべん",
+"rad_meaning": "person",
+"rad_pos": "へん",
+"en": "use"
+},
+{
+"c": "品",
+"trad": null,
+"dec": "⿱口⿰口口",
+"ety": {
+"type": "ideographic",
+"hint": "Something that everyone is talking 口 about"
+},
+"mrad": "口",
+"kvg": [
+{
+"el": "口",
+"orig": null,
+"pos": "top",
+"rad": "general",
+"phon": null,
+"n": 3
+},
+{
+"el": null,
+"orig": null,
+"pos": "bottom",
+"rad": null,
+"phon": null,
+"n": 6
+}
+],
+"rad": "⼝",
+"rad_name": "くち",
+"rad_meaning": "mouth",
+"rad_pos": "",
+"en": "goods, article"
+},
+{
+"c": "計",
+"trad": null,
+"dec": "⿰言十",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "十",
+"semantic": "言",
+"hint": "speech"
+},
+"mrad": "言",
+"kvg": [
+{
+"el": "言",
+"orig": null,
+"pos": "left",
+"rad": "general",
+"phon": null,
+"n": 7
+},
+{
+"el": "十",
+"orig": null,
+"pos": "right",
+"rad": null,
+"phon": null,
+"n": 2
+}
+],
+"rad": "",
+"rad_name": "ごんべん",
+"rad_meaning": "words, to speak, say",
+"rad_pos": "へん",
+"en": "measure, plan"
+},
+{
+"c": "死",
+"trad": null,
+"dec": "⿸歹匕",
+"ety": {
+"type": "ideographic",
+"hint": "A person kneeling 匕 before a corpse 歹"
+},
+"mrad": "歹",
+"kvg": [
+{
+"el": "歹",
+"orig": null,
+"pos": null,
+"rad": "general",
+"phon": null,
+"n": 4
+},
+{
+"el": "匕",
+"orig": null,
+"pos": null,
+"rad": null,
+"phon": null,
+"n": 2
+}
+],
+"rad": "⽍",
+"rad_name": "がつ",
+"rad_meaning": "death & dying, to decompose",
+"rad_pos": "",
+"en": "die"
+},
+{
+"c": "特",
+"trad": null,
+"dec": "⿰牛寺",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "寺",
+"semantic": "牛",
+"hint": "ox"
+},
+"mrad": "牛",
+"kvg": [
+{
+"el": "牛",
+"orig": null,
+"pos": "left",
+"rad": "general",
+"phon": null,
+"n": 4
+},
+{
+"el": "寺",
+"orig": null,
+"pos": "right",
+"rad": null,
+"phon": "寺",
+"n": 6
+}
+],
+"rad": "",
+"rad_name": "うしへん",
+"rad_meaning": "cow",
+"rad_pos": "へん",
+"en": "special"
+},
+{
+"c": "私",
+"trad": null,
+"dec": "⿰禾厶",
+"ety": {
+"type": "ideographic",
+"hint": "厶 provides the meaning and pronunciation"
+},
+"mrad": "禾",
+"kvg": [
+{
+"el": "禾",
+"orig": null,
+"pos": "left",
+"rad": "general",
+"phon": null,
+"n": 5
+},
+{
+"el": "厶",
+"orig": null,
+"pos": "right",
+"rad": null,
+"phon": "厶",
+"n": 2
+}
+],
+"rad": "⽲",
+"rad_name": "のぎへん",
+"rad_meaning": "grain",
+"rad_pos": "へん",
+"en": "I, private"
+},
+{
+"c": "始",
+"trad": null,
+"dec": "⿰女台",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "台",
+"semantic": "女",
+"hint": "woman"
+},
+"mrad": "女",
+"kvg": [
+{
+"el": "女",
+"orig": null,
+"pos": "left",
+"rad": "general",
+"phon": null,
+"n": 3
+},
+{
+"el": "台",
+"orig": null,
+"pos": "right",
+"rad": null,
+"phon": "台",
+"n": 5
+}
+],
+"rad": "",
+"rad_name": "おんなへん",
+"rad_meaning": "woman",
+"rad_pos": "へん",
+"en": "begin"
+},
+{
+"c": "朝",
+"trad": null,
+"dec": "⿰龺月",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "龺",
+"semantic": "月",
+"hint": "moon"
+},
+"mrad": "月",
+"kvg": [
+{
+"el": "𠦝",
+"orig": null,
+"pos": "left",
+"rad": null,
+"phon": null,
+"n": 8
+},
+{
+"el": "月",
+"orig": "肉",
+"pos": "right",
+"rad": "general",
+"phon": "舟V",
+"n": 4
+}
+],
+"rad": "⽉",
+"rad_name": "つき",
+"rad_meaning": "moon, month, period",
+"rad_pos": "",
+"en": "morning"
+},
+{
+"c": "運",
+"trad": null,
+"dec": "⿺辶軍",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "軍",
+"semantic": "辶",
+"hint": "walk"
+},
+"mrad": "辶",
+"kvg": [
+{
+"el": "軍",
+"orig": null,
+"pos": "nyoc",
+"rad": null,
+"phon": "軍",
+"n": 9
+},
+{
+"el": "⻌",
+"orig": "辶",
+"pos": "nyo",
+"rad": "general",
+"phon": null,
+"n": 3
+}
+],
+"rad": "⻌",
+"rad_name": "しんにょう",
+"rad_meaning": "road, walk, to advance",
+"rad_pos": "にょう",
+"en": "carry, luck"
+},
+{
+"c": "終",
+"trad": null,
+"dec": "⿰糹冬",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "冬",
+"semantic": "糹",
+"hint": "thread"
+},
+"mrad": "糹",
+"kvg": [
+{
+"el": "糸",
+"orig": null,
+"pos": "left",
+"rad": "general",
+"phon": null,
+"n": 6
+},
+{
+"el": "冬",
+"orig": null,
+"pos": "right",
+"rad": null,
+"phon": "冬",
+"n": 5
+}
+],
+"rad": "",
+"rad_name": "いとへん",
+"rad_meaning": "thread",
+"rad_pos": "へん",
+"en": "end"
+},
+{
+"c": "台",
+"trad": null,
+"dec": "⿱厶口",
+"ety": null,
+"mrad": "口",
+"kvg": [
+{
+"el": "厶",
+"orig": null,
+"pos": "top",
+"rad": "nelson",
+"phon": "厶",
+"n": 2
+},
+{
+"el": "口",
+"orig": null,
+"pos": "bottom",
+"rad": "tradit",
+"phon": null,
+"n": 3
+}
+],
+"rad": "⼝",
+"rad_name": "くち",
+"rad_meaning": "mouth",
+"rad_pos": "",
+"en": "stand, counter for machines"
+},
+{
+"c": "広",
+"trad": "廣",
+"dec": "⿸广黄",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "黄",
+"semantic": "广",
+"hint": "building"
+},
+"mrad": "广",
+"kvg": [
+{
+"el": "广",
+"orig": null,
+"pos": "tare",
+"rad": "general",
+"phon": null,
+"n": 3
+},
+{
+"el": "厶",
+"orig": null,
+"pos": "tarec",
+"rad": null,
+"phon": "厶",
+"n": 2
+}
+],
+"rad": "⼴",
+"rad_name": "まだれ",
+"rad_meaning": "slanting roof",
+"rad_pos": "たれ",
+"en": "wide"
+},
+{
+"c": "住",
+"trad": null,
+"dec": "⿰亻主",
+"ety": {
+"type": "ideographic",
+"hint": "A person 亻 who hosts 主; 主 also provides the pronunciation"
+},
+"mrad": "亻",
+"kvg": [
+{
+"el": "亻",
+"orig": "人",
+"pos": "left",
+"rad": "general",
+"phon": null,
+"n": 2
+},
+{
+"el": "主",
+"orig": null,
+"pos": "right",
+"rad": null,
+"phon": "主",
+"n": 5
+}
+],
+"rad": "⺅",
+"rad_name": "にんべん",
+"rad_meaning": "person",
+"rad_pos": "へん",
+"en": "live, reside"
+},
+{
+"c": "無",
+"trad": null,
+"dec": "⿱？灬",
+"ety": null,
+"mrad": "灬",
+"kvg": [
+{
+"el": null,
+"orig": null,
+"pos": "top",
+"rad": null,
+"phon": "丿+2+一+3+3+3+3+2",
+"n": 8
+},
+{
+"el": "灬",
+"orig": "火",
+"pos": "bottom",
+"rad": "general",
+"phon": null,
+"n": 4
+}
+],
+"rad": "⺣",
+"rad_name": "れっか",
+"rad_meaning": "fire",
+"rad_pos": "あし",
+"en": "nothing, without"
+},
+{
+"c": "真",
+"trad": null,
+"dec": "⿱直几",
+"ety": {
+"type": "ideographic",
+"hint": "A straight 直 (that is, level) table 几"
+},
+"mrad": "目",
+"kvg": [
+{
+"el": "十",
+"orig": null,
+"pos": "top",
+"rad": "nelson",
+"phon": null,
+"n": 2
+},
+{
+"el": "具",
+"orig": null,
+"pos": "bottom",
+"rad": null,
+"phon": null,
+"n": 8
+}
+],
+"rad": "⽬",
+"rad_name": "め",
+"rad_meaning": "eye",
+"rad_pos": "",
+"en": "true, real"
+},
+{
+"c": "有",
+"trad": null,
+"dec": "⿸？月",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "月"
+},
+"mrad": "月",
+"kvg": [
+{
+"el": "月",
+"orig": "肉",
+"pos": null,
+"rad": "general",
+"phon": null,
+"n": 4
+}
+],
+"rad": "⽉",
+"rad_name": "つき",
+"rad_meaning": "moon, month, period",
+"rad_pos": "",
+"en": "have, exist"
+},
+{
+"c": "口",
+"trad": null,
+"dec": "⿱冂一",
+"ety": {
+"type": "pictographic",
+"hint": "An open mouth"
+},
+"mrad": "口",
+"kvg": [],
+"rad": "⼝",
+"rad_name": "くち",
+"rad_meaning": "mouth",
+"rad_pos": "",
+"en": "mouth"
+},
+{
+"c": "少",
+"trad": null,
+"dec": "⿱小丿",
+"ety": {
+"type": "pictographic",
+"hint": "Grains of sand; 小 provides the pronunciation and meaning"
+},
+"mrad": "小",
+"kvg": [
+{
+"el": "小",
+"orig": null,
+"pos": null,
+"rad": "tradit",
+"phon": null,
+"n": 3
+},
+{
+"el": "丿",
+"orig": null,
+"pos": null,
+"rad": "nelson",
+"phon": null,
+"n": 1
+}
+],
+"rad": "⼩",
+"rad_name": "しょう",
+"rad_meaning": "small",
+"rad_pos": "",
+"en": "few, little"
+},
+{
+"c": "町",
+"trad": null,
+"dec": "⿰田丁",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "丁",
+"semantic": "田",
+"hint": "field"
+},
+"mrad": "田",
+"kvg": [
+{
+"el": "田",
+"orig": null,
+"pos": "left",
+"rad": "general",
+"phon": null,
+"n": 5
+},
+{
+"el": "丁",
+"orig": null,
+"pos": "right",
+"rad": null,
+"phon": "丁",
+"n": 2
+}
+],
+"rad": "",
+"rad_name": "たへん",
+"rad_meaning": "rice paddy",
+"rad_pos": "へん",
+"en": "town"
+},
+{
+"c": "料",
+"trad": null,
+"dec": "⿰米斗",
+"ety": {
+"type": "ideographic",
+"hint": "A hand measuring 斗 a cup of rice 米"
+},
+"mrad": "斗",
+"kvg": [
+{
+"el": "米",
+"orig": null,
+"pos": "left",
+"rad": "nelson",
+"phon": null,
+"n": 6
+},
+{
+"el": "斗",
+"orig": null,
+"pos": "right",
+"rad": "tradit",
+"phon": null,
+"n": 4
+}
+],
+"rad": "⽃",
+"rad_name": "ますづくり",
+"rad_meaning": "big dipper, ladle, 18 liters",
+"rad_pos": "つくり",
+"en": "fee, material"
+},
+{
+"c": "工",
+"trad": null,
+"dec": "⿱一丄",
+"ety": {
+"type": "pictographic",
+"hint": "A spade or other workman's tool"
+},
+"mrad": "工",
+"kvg": [],
+"rad": "⼯",
+"rad_name": "たくみ",
+"rad_meaning": "work, carpenter, skill",
+"rad_pos": "",
+"en": "craft, construction"
+},
+{
+"c": "建",
+"trad": null,
+"dec": "⿺廴聿",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "聿",
+"semantic": "廴",
+"hint": "action"
+},
+"mrad": "廴",
+"kvg": [
+{
+"el": "聿",
+"orig": null,
+"pos": "nyoc",
+"rad": null,
+"phon": null,
+"n": 6
+},
+{
+"el": "廴",
+"orig": null,
+"pos": "nyo",
+"rad": "general",
+"phon": null,
+"n": 3
+}
+],
+"rad": "⼵",
+"rad_name": "えんにょう",
+"rad_meaning": "to move, stretch",
+"rad_pos": "にょう",
+"en": "build"
+},
+{
+"c": "空",
+"trad": null,
+"dec": "⿱穴工",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "工",
+"semantic": "穴",
+"hint": "cave"
+},
+"mrad": "穴",
+"kvg": [
+{
+"el": "穴",
+"orig": null,
+"pos": "top",
+"rad": "general",
+"phon": null,
+"n": 5
+},
+{
+"el": "工",
+"orig": null,
+"pos": "bottom",
+"rad": null,
+"phon": "工",
+"n": 3
+}
+],
+"rad": "",
+"rad_name": "あなかんむり",
+"rad_meaning": "hole, cave",
+"rad_pos": "かんむり",
+"en": "sky, empty"
+},
+{
+"c": "急",
+"trad": null,
+"dec": "⿱刍心",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "刍",
+"semantic": "心",
+"hint": "heart"
+},
+"mrad": "心",
+"kvg": [
+{
+"el": null,
+"orig": null,
+"pos": "top",
+"rad": null,
+"phon": "勹+けいがしら",
+"n": 5
+},
+{
+"el": "心",
+"orig": null,
+"pos": "bottom",
+"rad": "general",
+"phon": null,
+"n": 4
+}
+],
+"rad": "⼼",
+"rad_name": "こころ",
+"rad_meaning": "heart, mind, spirit",
+"rad_pos": "",
+"en": "hurry, sudden"
+},
+{
+"c": "止",
+"trad": null,
+"dec": "⿻上丨",
+"ety": {
+"type": "pictographic",
+"hint": "A foot"
+},
+"mrad": "止",
+"kvg": [
+{
+"el": "卜",
+"orig": null,
+"pos": null,
+"rad": null,
+"phon": null,
+"n": 2
+}
+],
+"rad": "⽌",
+"rad_name": "とめる",
+"rad_meaning": "to stop",
+"rad_pos": "",
+"en": "stop"
+},
+{
+"c": "送",
+"trad": null,
+"dec": "⿺辶关",
+"ety": {
+"type": "ideographic",
+"hint": "A person waving 关 to someone walking away 辶"
+},
+"mrad": "辶",
+"kvg": [
+{
+"el": "关",
+"orig": null,
+"pos": "nyoc",
+"rad": null,
+"phon": null,
+"n": 6
+},
+{
+"el": "⻌",
+"orig": "辶",
+"pos": "nyo",
+"rad": "general",
+"phon": null,
+"n": 3
+}
+],
+"rad": "⻌",
+"rad_name": "しんにょう",
+"rad_meaning": "road, walk, to advance",
+"rad_pos": "にょう",
+"en": "send"
+},
+{
+"c": "切",
+"trad": null,
+"dec": "⿰七刀",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "七",
+"semantic": "刀",
+"hint": "knife"
+},
+"mrad": "刀",
+"kvg": [
+{
+"el": "七",
+"orig": null,
+"pos": "left",
+"rad": null,
+"phon": "七",
+"n": 2
+},
+{
+"el": "刀",
+"orig": null,
+"pos": "right",
+"rad": "general",
+"phon": null,
+"n": 2
+}
+],
+"rad": "⼑",
+"rad_name": "かたな",
+"rad_meaning": "knife, sword",
+"rad_pos": "",
+"en": "cut"
+},
+{
+"c": "転",
+"trad": "轉",
+"dec": "⿰車專",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "專",
+"semantic": "車",
+"hint": "cart"
+},
+"mrad": "車",
+"kvg": [
+{
+"el": "車",
+"orig": null,
+"pos": "left",
+"rad": "general",
+"phon": null,
+"n": 7
+},
+{
+"el": "云",
+"orig": null,
+"pos": "right",
+"rad": null,
+"phon": "專/云",
+"n": 4
+}
+],
+"rad": "",
+"rad_name": "くるまへん",
+"rad_meaning": "vehicle, wheel, car",
+"rad_pos": "へん",
+"en": "turn, roll, shift"
+},
+{
+"c": "研",
+"trad": null,
+"dec": "⿰石开",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "开",
+"semantic": "石",
+"hint": "stone"
+},
+"mrad": "石",
+"kvg": [
+{
+"el": "石",
+"orig": null,
+"pos": "left",
+"rad": "general",
+"phon": null,
+"n": 5
+},
+{
+"el": "开",
+"orig": "幵",
+"pos": "right",
+"rad": null,
+"phon": "幵",
+"n": 4
+}
+],
+"rad": "",
+"rad_name": "いしへん",
+"rad_meaning": "stone",
+"rad_pos": "へん",
+"en": "polish, study"
+},
+{
+"c": "足",
+"trad": null,
+"dec": "⿱口？",
+"ety": {
+"type": "pictographic",
+"hint": "The leg 口 above the foot"
+},
+"mrad": "足",
+"kvg": [
+{
+"el": "口",
+"orig": null,
+"pos": "top",
+"rad": null,
+"phon": null,
+"n": 3
+},
+{
+"el": "龰",
+"orig": null,
+"pos": "bottom",
+"rad": null,
+"phon": null,
+"n": 4
+}
+],
+"rad": "⾜",
+"rad_name": "あし",
+"rad_meaning": "foot, leg",
+"rad_pos": "",
+"en": "foot, sufficient"
+},
+{
+"c": "究",
+"trad": null,
+"dec": "⿱穴九",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "九",
+"semantic": "穴",
+"hint": "cave"
+},
+"mrad": "穴",
+"kvg": [
+{
+"el": "穴",
+"orig": null,
+"pos": "top",
+"rad": "general",
+"phon": null,
+"n": 5
+},
+{
+"el": "九",
+"orig": null,
+"pos": "bottom",
+"rad": null,
+"phon": "九",
+"n": 2
+}
+],
+"rad": "",
+"rad_name": "あなかんむり",
+"rad_meaning": "hole, cave",
+"rad_pos": "かんむり",
+"en": "research"
+},
+{
+"c": "楽",
+"trad": "樂",
+"dec": "⿱⿲幺白幺木",
+"ety": {
+"type": "ideographic",
+"hint": "A musical instrument with wood 木, strings 幺, and a pick 白"
+},
+"mrad": "木",
+"kvg": [
+{
+"el": null,
+"orig": null,
+"pos": "top",
+"rad": null,
+"phon": null,
+"n": 9
+},
+{
+"el": "木",
+"orig": null,
+"pos": "bottom",
+"rad": "general",
+"phon": null,
+"n": 4
+}
+],
+"rad": "⽊",
+"rad_name": "き",
+"rad_meaning": "tree, wood",
+"rad_pos": "",
+"en": "fun, comfort, music"
+},
+{
+"c": "起",
+"trad": null,
+"dec": "⿺走己",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "己",
+"semantic": "走",
+"hint": "walk"
+},
+"mrad": "走",
+"kvg": [
+{
+"el": "走",
+"orig": null,
+"pos": "nyo",
+"rad": "general",
+"phon": null,
+"n": 7
+},
+{
+"el": "己",
+"orig": null,
+"pos": "nyoc",
+"rad": null,
+"phon": "己",
+"n": 3
+}
+],
+"rad": "",
+"rad_name": "そうにょう",
+"rad_meaning": "to run",
+"rad_pos": "にょう",
+"en": "wake up, get up"
+},
+{
+"c": "着",
+"trad": null,
+"dec": "⿸羊目",
+"ety": null,
+"mrad": "目",
+"kvg": [
+{
+"el": null,
+"orig": null,
+"pos": "tare",
+"rad": null,
+"phon": null,
+"n": 7
+},
+{
+"el": "目",
+"orig": null,
+"pos": "tarec",
+"rad": "tradit",
+"phon": "者2V",
+"n": 5
+}
+],
+"rad": "⽬",
+"rad_name": "め",
+"rad_meaning": "eye",
+"rad_pos": "",
+"en": "wear, arrive"
+},
+{
+"c": "店",
+"trad": null,
+"dec": "⿸广占",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "占",
+"semantic": "广",
+"hint": "building"
+},
+"mrad": "广",
+"kvg": [
+{
+"el": "广",
+"orig": null,
+"pos": "tare",
+"rad": "general",
+"phon": null,
+"n": 3
+},
+{
+"el": "占",
+"orig": null,
+"pos": "tarec",
+"rad": null,
+"phon": "占",
+"n": 5
+}
+],
+"rad": "⼴",
+"rad_name": "まだれ",
+"rad_meaning": "slanting roof",
+"rad_pos": "たれ",
+"en": "shop"
+},
+{
+"c": "病",
+"trad": null,
+"dec": "⿸疒丙",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "丙",
+"semantic": "疒",
+"hint": "sickness"
+},
+"mrad": "疒",
+"kvg": [
+{
+"el": "疒",
+"orig": null,
+"pos": "tare",
+"rad": "general",
+"phon": null,
+"n": 5
+},
+{
+"el": "丙",
+"orig": null,
+"pos": "tarec",
+"rad": null,
+"phon": "丙",
+"n": 5
+}
+],
+"rad": "⽧",
+"rad_name": "やまいだれ",
+"rad_meaning": "sickness",
+"rad_pos": "たれ",
+"en": "sick"
+},
+{
+"c": "質",
+"trad": null,
+"dec": "⿱斦貝",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "斦",
+"semantic": "貝",
+"hint": "shell"
+},
+"mrad": "貝",
+"kvg": [
+{
+"el": null,
+"orig": null,
+"pos": "top",
+"rad": null,
+"phon": null,
+"n": 8
+},
+{
+"el": "貝",
+"orig": null,
+"pos": "bottom",
+"rad": "general",
+"phon": null,
+"n": 7
+}
+],
+"rad": "⾙",
+"rad_name": "かい",
+"rad_meaning": "shell, property, wealth",
+"rad_pos": "",
+"en": "quality, question"
+},
+{
+"c": "待",
+"trad": null,
+"dec": "⿰彳寺",
+"ety": {
+"type": "ideographic",
+"hint": "To welcome someone arriving 彳 at the royal court 寺"
+},
+"mrad": "彳",
+"kvg": [
+{
+"el": "彳",
+"orig": null,
+"pos": "left",
+"rad": "general",
+"phon": null,
+"n": 3
+},
+{
+"el": "寺",
+"orig": null,
+"pos": "right",
+"rad": null,
+"phon": "寺",
+"n": 6
+}
+],
+"rad": "⼻",
+"rad_name": "ぎょうにんべん",
+"rad_meaning": "step, stride, street, to go",
+"rad_pos": "へん",
+"en": "wait"
+},
+{
+"c": "試",
+"trad": null,
+"dec": "⿰言式",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "式",
+"semantic": "言",
+"hint": "speech"
+},
+"mrad": "言",
+"kvg": [
+{
+"el": "言",
+"orig": null,
+"pos": "left",
+"rad": "general",
+"phon": null,
+"n": 7
+},
+{
+"el": "式",
+"orig": null,
+"pos": "right",
+"rad": null,
+"phon": "式",
+"n": 6
+}
+],
+"rad": "",
+"rad_name": "ごんべん",
+"rad_meaning": "words, to speak, say",
+"rad_pos": "へん",
+"en": "try, test"
+},
+{
+"c": "族",
+"trad": null,
+"dec": "⿰方⿱？矢",
+"ety": {
+"type": "ideographic",
+"hint": "A group of people that swear by 矢 a single flag 方"
+},
+"mrad": "方",
+"kvg": [
+{
+"el": "方",
+"orig": null,
+"pos": "left",
+"rad": "general",
+"phon": null,
+"n": 4
+},
+{
+"el": null,
+"orig": null,
+"pos": "right",
+"rad": null,
+"phon": null,
+"n": 7
+}
+],
+"rad": "",
+"rad_name": "ほうへん",
+"rad_meaning": "direction, flag",
+"rad_pos": "へん",
+"en": "family, tribe"
+},
+{
+"c": "銀",
+"trad": null,
+"dec": "⿰釒艮",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "艮",
+"semantic": "釒",
+"hint": "money"
+},
+"mrad": "釒",
+"kvg": [
+{
+"el": "金",
+"orig": null,
+"pos": "left",
+"rad": "general",
+"phon": null,
+"n": 8
+},
+{
+"el": "艮",
+"orig": null,
+"pos": "right",
+"rad": null,
+"phon": "艮",
+"n": 6
+}
+],
+"rad": "",
+"rad_name": "かねへん",
+"rad_meaning": "metal, gold, mineral",
+"rad_pos": "へん",
+"en": "silver"
+},
+{
+"c": "早",
+"trad": null,
+"dec": "⿱日十",
+"ety": {
+"type": "ideographic",
+"hint": "The first rays 十 of the sun 日"
+},
+"mrad": "日",
+"kvg": [
+{
+"el": "日",
+"orig": null,
+"pos": "top",
+"rad": "general",
+"phon": null,
+"n": 4
+},
+{
+"el": "十",
+"orig": null,
+"pos": "bottom",
+"rad": null,
+"phon": null,
+"n": 2
+}
+],
+"rad": "⽇",
+"rad_name": "ひ",
+"rad_meaning": "sun, day, time",
+"rad_pos": "",
+"en": "early, fast"
+},
+{
+"c": "映",
+"trad": null,
+"dec": "⿰日央",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "央",
+"semantic": "日",
+"hint": "sun"
+},
+"mrad": "日",
+"kvg": [
+{
+"el": "日",
+"orig": null,
+"pos": "left",
+"rad": "general",
+"phon": null,
+"n": 4
+},
+{
+"el": "央",
+"orig": null,
+"pos": "right",
+"rad": null,
+"phon": "央",
+"n": 5
+}
+],
+"rad": "",
+"rad_name": "ひへん",
+"rad_meaning": "sun, day, time",
+"rad_pos": "へん",
+"en": "project, reflect"
+},
+{
+"c": "親",
+"trad": null,
+"dec": "⿰亲見",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "亲",
+"semantic": "見",
+"hint": "see"
+},
+"mrad": "見",
+"kvg": [
+{
+"el": null,
+"orig": null,
+"pos": "left",
+"rad": null,
+"phon": "辛+木",
+"n": 9
+},
+{
+"el": "見",
+"orig": null,
+"pos": "right",
+"rad": "general",
+"phon": null,
+"n": 7
+}
+],
+"rad": "⾒",
+"rad_name": "みる",
+"rad_meaning": "to see",
+"rad_pos": "",
+"en": "parent, intimate"
+},
+{
+"c": "験",
+"trad": "驗",
+"dec": "⿰馬僉",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "僉",
+"semantic": "馬",
+"hint": "horse"
+},
+"mrad": "馬",
+"kvg": [
+{
+"el": "馬",
+"orig": null,
+"pos": "left",
+"rad": "general",
+"phon": null,
+"n": 10
+},
+{
+"el": "㑒",
+"orig": "僉",
+"pos": "right",
+"rad": null,
+"phon": "僉V",
+"n": 8
+}
+],
+"rad": "",
+"rad_name": "うまへん",
+"rad_meaning": "horse",
+"rad_pos": "へん",
+"en": "test, verify"
+},
+{
+"c": "英",
+"trad": null,
+"dec": "⿱艹央",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "央",
+"semantic": "艹",
+"hint": "flower"
+},
+"mrad": "艹",
+"kvg": [
+{
+"el": "艹",
+"orig": "艸",
+"pos": "top",
+"rad": "general",
+"phon": null,
+"n": 3
+},
+{
+"el": "央",
+"orig": null,
+"pos": "bottom",
+"rad": null,
+"phon": "央",
+"n": 5
+}
+],
+"rad": "⺾",
+"rad_name": "くさかんむり",
+"rad_meaning": "grass",
+"rad_pos": "かんむり",
+"en": "English, excellent"
+},
+{
+"c": "医",
+"trad": null,
+"dec": "⿷匸矢",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "匸",
+"semantic": "矢",
+"hint": "arrow"
+},
+"mrad": "匸",
+"kvg": [
+{
+"el": "匸",
+"orig": null,
+"pos": "kamae",
+"rad": "general",
+"phon": null,
+"n": 1
+},
+{
+"el": "矢",
+"orig": null,
+"pos": null,
+"rad": null,
+"phon": null,
+"n": 5
+},
+{
+"el": "匸",
+"orig": null,
+"pos": "kamae",
+"rad": "general",
+"phon": null,
+"n": 1
+}
+],
+"rad": "⼕",
+"rad_name": "はこがまえ",
+"rad_meaning": "box",
+"rad_pos": "かまえ, はこがまえ",
+"en": "doctor, medicine"
+},
+{
+"c": "仕",
+"trad": null,
+"dec": "⿰亻士",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "士",
+"semantic": "亻",
+"hint": "person"
+},
+"mrad": "亻",
+"kvg": [
+{
+"el": "亻",
+"orig": "人",
+"pos": "left",
+"rad": "general",
+"phon": null,
+"n": 2
+},
+{
+"el": "士",
+"orig": null,
+"pos": "right",
+"rad": null,
+"phon": "士",
+"n": 3
+}
+],
+"rad": "⺅",
+"rad_name": "にんべん",
+"rad_meaning": "person",
+"rad_pos": "へん",
+"en": "serve, do"
+},
+{
+"c": "去",
+"trad": null,
+"dec": "⿱土厶",
+"ety": null,
+"mrad": "厶",
+"kvg": [
+{
+"el": "土",
+"orig": null,
+"pos": "top",
+"rad": "nelson",
+"phon": null,
+"n": 3
+},
+{
+"el": "厶",
+"orig": null,
+"pos": "bottom",
+"rad": "tradit",
+"phon": null,
+"n": 2
+}
+],
+"rad": "⼛",
+"rad_name": "む",
+"rad_meaning": "private, Katakana Mu",
+"rad_pos": "",
+"en": "past, leave"
+},
+{
+"c": "味",
+"trad": null,
+"dec": "⿰口未",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "未",
+"semantic": "口",
+"hint": "mouth"
+},
+"mrad": "口",
+"kvg": [
+{
+"el": "口",
+"orig": null,
+"pos": "left",
+"rad": "general",
+"phon": null,
+"n": 3
+},
+{
+"el": "未",
+"orig": null,
+"pos": "right",
+"rad": null,
+"phon": "未",
+"n": 5
+}
+],
+"rad": "",
+"rad_name": "くちへん",
+"rad_meaning": "mouth",
+"rad_pos": "へん",
+"en": "taste"
+},
+{
+"c": "写",
+"trad": null,
+"dec": "⿱冖与",
+"ety": null,
+"mrad": "冖",
+"kvg": [
+{
+"el": "冖",
+"orig": null,
+"pos": "top",
+"rad": "general",
+"phon": null,
+"n": 2
+},
+{
+"el": "与",
+"orig": null,
+"pos": "bottom",
+"rad": null,
+"phon": "与/舄",
+"n": 3
+}
+],
+"rad": "⼍",
+"rad_name": "わかんむり",
+"rad_meaning": "cover, crown",
+"rad_pos": "かんむり",
+"en": "copy, photograph"
+},
+{
+"c": "字",
+"trad": null,
+"dec": "⿱宀子",
+"ety": {
+"type": "ideographic",
+"hint": "A child 子 in a house 宀; 子 also provides the pronunciation"
+},
+"mrad": "子",
+"kvg": [
+{
+"el": "宀",
+"orig": null,
+"pos": "top",
+"rad": "nelson",
+"phon": null,
+"n": 3
+},
+{
+"el": "子",
+"orig": null,
+"pos": "bottom",
+"rad": "tradit",
+"phon": "子",
+"n": 3
+}
+],
+"rad": "⼧",
+"rad_name": "うかんむり",
+"rad_meaning": "roof, house",
+"rad_pos": "かんむり",
+"en": "character, letter"
+},
+{
+"c": "答",
+"trad": null,
+"dec": "⿱⺮合",
+"ety": null,
+"mrad": "⺮",
+"kvg": [
+{
+"el": "竹",
+"orig": null,
+"pos": "top",
+"rad": "general",
+"phon": null,
+"n": 6
+},
+{
+"el": "合",
+"orig": null,
+"pos": "bottom",
+"rad": null,
+"phon": null,
+"n": 6
+}
+],
+"rad": "⺮",
+"rad_name": "たけかんむり",
+"rad_meaning": "bamboo",
+"rad_pos": "かんむり",
+"en": "answer"
+},
+{
+"c": "夜",
+"trad": null,
+"dec": "⿱亠⿰亻夕",
+"ety": {
+"type": "ideographic",
+"hint": "A person 亻 sneaking by under cover 亠 of night 夕"
+},
+"mrad": "夕",
+"kvg": [
+{
+"el": "亠",
+"orig": null,
+"pos": "top",
+"rad": "nelson",
+"phon": "亦1",
+"n": 2
+},
+{
+"el": null,
+"orig": null,
+"pos": "bottom",
+"rad": null,
+"phon": null,
+"n": 6
+}
+],
+"rad": "⼣",
+"rad_name": "ゆうべ",
+"rad_meaning": "evening",
+"rad_pos": "",
+"en": "night"
+},
+{
+"c": "音",
+"trad": null,
+"dec": "⿱立日",
+"ety": {
+"type": "ideographic",
+"hint": "A tongue 立 forming a sound in the mouth 日"
+},
+"mrad": "音",
+"kvg": [
+{
+"el": "立",
+"orig": null,
+"pos": "top",
+"rad": null,
+"phon": null,
+"n": 5
+},
+{
+"el": "日",
+"orig": null,
+"pos": "bottom",
+"rad": null,
+"phon": null,
+"n": 4
+}
+],
+"rad": "⾳",
+"rad_name": "おと",
+"rad_meaning": "sound, noise",
+"rad_pos": "",
+"en": "sound"
+},
+{
+"c": "注",
+"trad": null,
+"dec": "⿰氵主",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "主",
+"semantic": "氵",
+"hint": "water"
+},
+"mrad": "氵",
+"kvg": [
+{
+"el": "氵",
+"orig": "水",
+"pos": "left",
+"rad": "general",
+"phon": null,
+"n": 3
+},
+{
+"el": "主",
+"orig": null,
+"pos": "right",
+"rad": null,
+"phon": "主",
+"n": 5
+}
+],
+"rad": "⺡",
+"rad_name": "さんずい",
+"rad_meaning": "water",
+"rad_pos": "へん",
+"en": "pour, attention"
+},
+{
+"c": "帰",
+"trad": "歸",
+"dec": "⿰⿱⿱丿㠯止帚",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "㠯",
+"semantic": "止",
+"hint": "foot"
+},
+"mrad": "止",
+"kvg": [
+{
+"el": "刂",
+"orig": "刀",
+"pos": "left",
+"rad": null,
+"phon": null,
+"n": 2
+},
+{
+"el": "帚",
+"orig": null,
+"pos": "right",
+"rad": null,
+"phon": null,
+"n": 8
+}
+],
+"rad": "⼱",
+"rad_name": "はば",
+"rad_meaning": "cloth",
+"rad_pos": "",
+"en": "return home"
+},
+{
+"c": "古",
+"trad": null,
+"dec": "⿱十口",
+"ety": {
+"type": "ideographic",
+"hint": "Words passing through ten 十 mouths 口"
+},
+"mrad": "口",
+"kvg": [
+{
+"el": "十",
+"orig": null,
+"pos": "top",
+"rad": "nelson",
+"phon": null,
+"n": 2
+},
+{
+"el": "口",
+"orig": null,
+"pos": "bottom",
+"rad": "tradit",
+"phon": null,
+"n": 3
+}
+],
+"rad": "⼝",
+"rad_name": "くち",
+"rad_meaning": "mouth",
+"rad_pos": "",
+"en": "old"
+},
+{
+"c": "歌",
+"trad": null,
+"dec": "⿰哥欠",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "哥",
+"semantic": "欠",
+"hint": "breath"
+},
+"mrad": "欠",
+"kvg": [
+{
+"el": null,
+"orig": null,
+"pos": "left",
+"rad": null,
+"phon": null,
+"n": 10
+},
+{
+"el": "欠",
+"orig": null,
+"pos": "right",
+"rad": "general",
+"phon": null,
+"n": 4
+}
+],
+"rad": "⽋",
+"rad_name": "あくび",
+"rad_meaning": "to lack, yawn",
+"rad_pos": "",
+"en": "song, sing"
+},
+{
+"c": "買",
+"trad": null,
+"dec": "⿱罒貝",
+"ety": {
+"type": "pictophonetic",
+"semantic": "貝",
+"hint": "money"
+},
+"mrad": "貝",
+"kvg": [
+{
+"el": "罒",
+"orig": "网",
+"pos": "top",
+"rad": "nelson",
+"phon": null,
+"n": 5
+},
+{
+"el": "貝",
+"orig": null,
+"pos": "bottom",
+"rad": "tradit",
+"phon": null,
+"n": 7
+}
+],
+"rad": "⾙",
+"rad_name": "かい",
+"rad_meaning": "shell, property, wealth",
+"rad_pos": "",
+"en": "buy"
+},
+{
+"c": "悪",
+"trad": "惡",
+"dec": "⿱亞心",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "亞",
+"semantic": "心",
+"hint": "heart"
+},
+"mrad": "心",
+"kvg": [
+{
+"el": "亜",
+"orig": null,
+"pos": "top",
+"rad": null,
+"phon": "亜/亞",
+"n": 7
+},
+{
+"el": "心",
+"orig": null,
+"pos": "bottom",
+"rad": "tradit",
+"phon": null,
+"n": 4
+}
+],
+"rad": "⼼",
+"rad_name": "こころ",
+"rad_meaning": "heart, mind, spirit",
+"rad_pos": "",
+"en": "bad"
+},
+{
+"c": "図",
+"trad": "圖",
+"dec": "⿴囗啚",
+"ety": {
+"type": "ideographic",
+"hint": "A map of a district's 啚 borders 囗"
+},
+"mrad": "囗",
+"kvg": [
+{
+"el": "囗",
+"orig": null,
+"pos": "kamae",
+"rad": "general",
+"phon": null,
+"n": 2
+},
+{
+"el": "⺍",
+"orig": "つ",
+"pos": null,
+"rad": null,
+"phon": null,
+"n": 2
+},
+{
+"el": "乂",
+"orig": null,
+"pos": null,
+"rad": null,
+"phon": null,
+"n": 2
+},
+{
+"el": "囗",
+"orig": null,
+"pos": "kamae",
+"rad": "general",
+"phon": null,
+"n": 1
+}
+],
+"rad": "⼞",
+"rad_name": "くにがまえ",
+"rad_meaning": "border, territorial boundaries",
+"rad_pos": "かまえ, くにがまえ",
+"en": "diagram, map"
+},
+{
+"c": "週",
+"trad": null,
+"dec": "⿺辶周",
+"ety": {
+"type": "ideographic",
+"hint": "To walk 辶 in a circle 周; 周 also provides the pronunciation"
+},
+"mrad": "辶",
+"kvg": [
+{
+"el": "周",
+"orig": null,
+"pos": "nyoc",
+"rad": null,
+"phon": "周",
+"n": 8
+},
+{
+"el": "⻌",
+"orig": "辶",
+"pos": "nyo",
+"rad": "general",
+"phon": null,
+"n": 3
+}
+],
+"rad": "⻌",
+"rad_name": "しんにょう",
+"rad_meaning": "road, walk, to advance",
+"rad_pos": "にょう",
+"en": "week"
+},
+{
+"c": "室",
+"trad": null,
+"dec": "⿱宀至",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "至",
+"semantic": "宀",
+"hint": "roof"
+},
+"mrad": "宀",
+"kvg": [
+{
+"el": "宀",
+"orig": null,
+"pos": "top",
+"rad": "general",
+"phon": null,
+"n": 3
+},
+{
+"el": "至",
+"orig": null,
+"pos": "bottom",
+"rad": null,
+"phon": "至",
+"n": 6
+}
+],
+"rad": "⼧",
+"rad_name": "うかんむり",
+"rad_meaning": "roof, house",
+"rad_pos": "かんむり",
+"en": "room"
+},
+{
+"c": "歩",
+"trad": "步",
+"dec": "⿱止？",
+"ety": {
+"type": "ideographic",
+"hint": "Modern form of 歨; putting one foot 止 in front of the other"
+},
+"mrad": "止",
+"kvg": [
+{
+"el": "止",
+"orig": null,
+"pos": "top",
+"rad": "general",
+"phon": null,
+"n": 4
+},
+{
+"el": "少",
+"orig": null,
+"pos": "bottom",
+"rad": null,
+"phon": null,
+"n": 4
+}
+],
+"rad": "⽌",
+"rad_name": "とめる",
+"rad_meaning": "to stop",
+"rad_pos": "",
+"en": "walk"
+},
+{
+"c": "風",
+"trad": null,
+"dec": "⿵几虫",
+"ety": null,
+"mrad": "風",
+"kvg": [
+{
+"el": "几",
+"orig": null,
+"pos": "kamae",
+"rad": null,
+"phon": "凡",
+"n": 2
+},
+{
+"el": null,
+"orig": null,
+"pos": "kamaec",
+"rad": null,
+"phon": null,
+"n": 7
+}
+],
+"rad": "⾵",
+"rad_name": "かぜ",
+"rad_meaning": "wind",
+"rad_pos": "",
+"en": "wind, style"
+},
+{
+"c": "紙",
+"trad": null,
+"dec": "⿰糹氏",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "氏",
+"semantic": "糹",
+"hint": "silk"
+},
+"mrad": "糹",
+"kvg": [
+{
+"el": "糸",
+"orig": null,
+"pos": "left",
+"rad": "general",
+"phon": null,
+"n": 6
+},
+{
+"el": "氏",
+"orig": null,
+"pos": "right",
+"rad": null,
+"phon": "氏",
+"n": 4
+}
+],
+"rad": "",
+"rad_name": "いとへん",
+"rad_meaning": "thread",
+"rad_pos": "へん",
+"en": "paper"
+},
+{
+"c": "黒",
+"trad": "黑",
+"dec": "⿱？灬",
+"ety": {
+"type": "ideographic",
+"hint": "A man's face blacked by soot from a fire 灬"
+},
+"mrad": "黑",
+"kvg": [
+{
+"el": "里",
+"orig": null,
+"pos": "top",
+"rad": null,
+"phon": null,
+"n": 7
+},
+{
+"el": "灬",
+"orig": "火",
+"pos": "bottom",
+"rad": null,
+"phon": null,
+"n": 4
+}
+],
+"rad": "⿊",
+"rad_name": "くろ",
+"rad_meaning": "black",
+"rad_pos": "",
+"en": "black"
+},
+{
+"c": "花",
+"trad": null,
+"dec": "⿱艹化",
+"ety": {
+"type": "ideographic",
+"hint": "A flower 艹 in bloom 化; 化 also provides the pronunciation"
+},
+"mrad": "艹",
+"kvg": [
+{
+"el": "艹",
+"orig": "艸",
+"pos": "top",
+"rad": "general",
+"phon": null,
+"n": 3
+},
+{
+"el": "化",
+"orig": null,
+"pos": "bottom",
+"rad": null,
+"phon": "化",
+"n": 4
+}
+],
+"rad": "⺾",
+"rad_name": "くさかんむり",
+"rad_meaning": "grass",
+"rad_pos": "かんむり",
+"en": "flower"
+},
+{
+"c": "春",
+"trad": null,
+"dec": "⿱？日",
+"ety": {
+"type": "pictophonetic",
+"semantic": "日",
+"hint": "sun"
+},
+"mrad": "日",
+"kvg": [
+{
+"el": "𡗗",
+"orig": null,
+"pos": "top",
+"rad": null,
+"phon": null,
+"n": 5
+},
+{
+"el": "日",
+"orig": null,
+"pos": "bottom",
+"rad": "general",
+"phon": null,
+"n": 4
+}
+],
+"rad": "⽇",
+"rad_name": "ひ",
+"rad_meaning": "sun, day, time",
+"rad_pos": "",
+"en": "spring"
+},
+{
+"c": "赤",
+"trad": null,
+"dec": "⿱土火",
+"ety": {
+"type": "ideographic",
+"hint": "A person 土 whose cheeks are burning 火"
+},
+"mrad": "赤",
+"kvg": [
+{
+"el": "土",
+"orig": null,
+"pos": "top",
+"rad": null,
+"phon": null,
+"n": 3
+},
+{
+"el": null,
+"orig": null,
+"pos": "bottom",
+"rad": null,
+"phon": null,
+"n": 4
+}
+],
+"rad": "⾚",
+"rad_name": "あか",
+"rad_meaning": "red",
+"rad_pos": "",
+"en": "red"
+},
+{
+"c": "青",
+"trad": null,
+"dec": "⿱龶月",
+"ety": null,
+"mrad": "青",
+"kvg": [
+{
+"el": "龶",
+"orig": null,
+"pos": "top",
+"rad": null,
+"phon": null,
+"n": 4
+},
+{
+"el": "月",
+"orig": null,
+"pos": "bottom",
+"rad": null,
+"phon": null,
+"n": 4
+}
+],
+"rad": "⻘",
+"rad_name": "あお",
+"rad_meaning": "blue, green",
+"rad_pos": "",
+"en": "blue, green"
+},
+{
+"c": "館",
+"trad": null,
+"dec": "⿰飠官",
+"ety": {
+"type": "ideographic",
+"hint": "A public 官 building where food 飠 is served; 官 also provides the pronunciation"
+},
+"mrad": "飠",
+"kvg": [
+{
+"el": "飠",
+"orig": "食",
+"pos": "left",
+"rad": "general",
+"phon": null,
+"n": 8
+},
+{
+"el": "官",
+"orig": null,
+"pos": "right",
+"rad": null,
+"phon": "官",
+"n": 8
+}
+],
+"rad": "⻟",
+"rad_name": "しょくへん",
+"rad_meaning": "food, to eat",
+"rad_pos": "へん",
+"en": "building, hall"
+},
+{
+"c": "屋",
+"trad": null,
+"dec": "⿸尸至",
+"ety": {
+"type": "ideographic",
+"hint": "To stop 至 under a roof 尸 (variant of 厂)"
+},
+"mrad": "尸",
+"kvg": [
+{
+"el": "尸",
+"orig": null,
+"pos": "tare",
+"rad": "general",
+"phon": null,
+"n": 3
+},
+{
+"el": "至",
+"orig": null,
+"pos": "tarec",
+"rad": null,
+"phon": null,
+"n": 6
+}
+],
+"rad": "⼫",
+"rad_name": "しかばね",
+"rad_meaning": "corpse, awning",
+"rad_pos": "たれ",
+"en": "shop, roof, house"
+},
+{
+"c": "色",
+"trad": null,
+"dec": "⿱⺈巴",
+"ety": {
+"type": "ideographic",
+"hint": "What a person ⺈ desires 巴"
+},
+"mrad": "色",
+"kvg": [
+{
+"el": "𠂊",
+"orig": "勹",
+"pos": "top",
+"rad": null,
+"phon": null,
+"n": 2
+},
+{
+"el": "巴",
+"orig": null,
+"pos": "bottom",
+"rad": null,
+"phon": null,
+"n": 4
+}
+],
+"rad": "⾊",
+"rad_name": "いろ",
+"rad_meaning": "color",
+"rad_pos": "",
+"en": "color"
+},
+{
+"c": "走",
+"trad": null,
+"dec": "⿱土止",
+"ety": {
+"type": "ideographic",
+"hint": "Someone 土 stepping with their foot 止"
+},
+"mrad": "走",
+"kvg": [
+{
+"el": "土",
+"orig": null,
+"pos": "top",
+"rad": null,
+"phon": null,
+"n": 3
+},
+{
+"el": "龰",
+"orig": null,
+"pos": "bottom",
+"rad": null,
+"phon": null,
+"n": 4
+}
+],
+"rad": "⾛",
+"rad_name": "はしる",
+"rad_meaning": "to run",
+"rad_pos": "",
+"en": "run"
+},
+{
+"c": "秋",
+"trad": null,
+"dec": "⿰禾火",
+"ety": {
+"type": "ideographic",
+"hint": "The time of year when farmers would burn 禾 crops 火"
+},
+"mrad": "禾",
+"kvg": [
+{
+"el": "禾",
+"orig": null,
+"pos": "left",
+"rad": "general",
+"phon": null,
+"n": 5
+},
+{
+"el": "火",
+"orig": null,
+"pos": "right",
+"rad": null,
+"phon": null,
+"n": 4
+}
+],
+"rad": "⽲",
+"rad_name": "のぎへん",
+"rad_meaning": "grain",
+"rad_pos": "へん",
+"en": "autumn"
+},
+{
+"c": "夏",
+"trad": null,
+"dec": "⿳一自夂",
+"ety": null,
+"mrad": "夊",
+"kvg": [
+{
+"el": null,
+"orig": null,
+"pos": "top",
+"rad": null,
+"phon": null,
+"n": 7
+},
+{
+"el": "夂",
+"orig": null,
+"pos": "bottom",
+"rad": "tradit",
+"phon": null,
+"n": 3
+}
+],
+"rad": "⼢",
+"rad_name": "なつあし",
+"rad_meaning": "to go slowly",
+"rad_pos": "あし",
+"en": "summer"
+},
+{
+"c": "習",
+"trad": null,
+"dec": "⿱羽白",
+"ety": {
+"type": "ideographic",
+"hint": "Birds flying 羽 in the daytime 白"
+},
+"mrad": "羽",
+"kvg": [
+{
+"el": "羽",
+"orig": null,
+"pos": "top",
+"rad": "general",
+"phon": null,
+"n": 6
+},
+{
+"el": "白",
+"orig": null,
+"pos": "bottom",
+"rad": null,
+"phon": null,
+"n": 5
+}
+],
+"rad": "⽻",
+"rad_name": "はね",
+"rad_meaning": "feather, wing",
+"rad_pos": "",
+"en": "learn, practice"
+},
+{
+"c": "駅",
+"trad": "驛",
+"dec": "⿰馬睪",
+"ety": {
+"type": "pictophonetic",
+"semantic": "馬",
+"hint": "horse",
+"phonetic": "睪"
+},
+"mrad": "馬",
+"kvg": [
+{
+"el": "馬",
+"orig": null,
+"pos": "left",
+"rad": "general",
+"phon": null,
+"n": 10
+},
+{
+"el": "尺",
+"orig": null,
+"pos": "right",
+"rad": null,
+"phon": "尺/睪V",
+"n": 4
+}
+],
+"rad": "",
+"rad_name": "うまへん",
+"rad_meaning": "horse",
+"rad_pos": "へん",
+"en": "station"
+},
+{
+"c": "洋",
+"trad": null,
+"dec": "⿰氵羊",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "羊",
+"semantic": "氵",
+"hint": "water"
+},
+"mrad": "氵",
+"kvg": [
+{
+"el": "氵",
+"orig": "水",
+"pos": "left",
+"rad": "general",
+"phon": null,
+"n": 3
+},
+{
+"el": "羊",
+"orig": null,
+"pos": "right",
+"rad": null,
+"phon": "羊",
+"n": 6
+}
+],
+"rad": "⺡",
+"rad_name": "さんずい",
+"rad_meaning": "water",
+"rad_pos": "へん",
+"en": "Western, ocean"
+},
+{
+"c": "旅",
+"trad": null,
+"dec": "⿰方⿱？氏",
+"ety": {
+"type": "ideographic",
+"hint": "A man 方 traveling with a pack 氏 on his back"
+},
+"mrad": "方",
+"kvg": [
+{
+"el": "方",
+"orig": null,
+"pos": "left",
+"rad": "general",
+"phon": null,
+"n": 4
+},
+{
+"el": null,
+"orig": null,
+"pos": "right",
+"rad": null,
+"phon": null,
+"n": 6
+}
+],
+"rad": "",
+"rad_name": "ほうへん",
+"rad_meaning": "direction, flag",
+"rad_pos": "へん",
+"en": "travel, trip"
+},
+{
+"c": "服",
+"trad": null,
+"dec": "⿰月⿸卩又",
+"ety": {
+"type": "ideographic",
+"hint": "A person 卩 putting on 又 a coat 月"
+},
+"mrad": "月",
+"kvg": [
+{
+"el": "月",
+"orig": "肉",
+"pos": "left",
+"rad": "general",
+"phon": null,
+"n": 4
+},
+{
+"el": null,
+"orig": null,
+"pos": "right",
+"rad": null,
+"phon": "𠬝",
+"n": 4
+}
+],
+"rad": "⺝",
+"rad_name": "つきへん",
+"rad_meaning": "moon, month, period",
+"rad_pos": "へん",
+"en": "clothes"
+},
+{
+"c": "夕",
+"trad": null,
+"dec": "⿻勹丶",
+"ety": {
+"type": "pictographic",
+"hint": "A crescent moon"
+},
+"mrad": "夕",
+"kvg": [],
+"rad": "⼣",
+"rad_name": "ゆうべ",
+"rad_meaning": "evening",
+"rad_pos": "",
+"en": "evening"
+},
+{
+"c": "借",
+"trad": null,
+"dec": "⿰亻昔",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "昔",
+"semantic": "亻",
+"hint": "person"
+},
+"mrad": "亻",
+"kvg": [
+{
+"el": "亻",
+"orig": "人",
+"pos": "left",
+"rad": "general",
+"phon": null,
+"n": 2
+},
+{
+"el": "昔",
+"orig": null,
+"pos": "right",
+"rad": null,
+"phon": "昔",
+"n": 8
+}
+],
+"rad": "⺅",
+"rad_name": "にんべん",
+"rad_meaning": "person",
+"rad_pos": "へん",
+"en": "borrow"
+},
+{
+"c": "曜",
+"trad": null,
+"dec": "⿰日翟",
+"ety": {
+"type": "ideographic",
+"hint": "A spectacular 翟 star 日; 翟 also provides the pronunciation"
+},
+"mrad": "日",
+"kvg": [
+{
+"el": "日",
+"orig": null,
+"pos": "left",
+"rad": "general",
+"phon": null,
+"n": 4
+},
+{
+"el": "翟",
+"orig": null,
+"pos": "right",
+"rad": null,
+"phon": "翟",
+"n": 14
+}
+],
+"rad": "",
+"rad_name": "ひへん",
+"rad_meaning": "sun, day, time",
+"rad_pos": "へん",
+"en": "weekday"
+},
+{
+"c": "飲",
+"trad": null,
+"dec": "⿰飠欠",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "欠",
+"semantic": "飠",
+"hint": "food"
+},
+"mrad": "飠",
+"kvg": [
+{
+"el": "飠",
+"orig": "食",
+"pos": "left",
+"rad": "general",
+"phon": "食",
+"n": 8
+},
+{
+"el": "欠",
+"orig": null,
+"pos": "right",
+"rad": null,
+"phon": null,
+"n": 4
+}
+],
+"rad": "⻟",
+"rad_name": "しょくへん",
+"rad_meaning": "food, to eat",
+"rad_pos": "へん",
+"en": "drink"
+},
+{
+"c": "肉",
+"trad": null,
+"dec": "⿻冂仌",
+"ety": {
+"type": "pictographic",
+"hint": "Meat on the ribs of an animal"
+},
+"mrad": "肉",
+"kvg": [],
+"rad": "⾁",
+"rad_name": "にく",
+"rad_meaning": "flesh, meat",
+"rad_pos": "",
+"en": "meat"
+},
+{
+"c": "貸",
+"trad": null,
+"dec": "⿱代貝",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "代",
+"semantic": "貝",
+"hint": "money"
+},
+"mrad": "貝",
+"kvg": [
+{
+"el": "代",
+"orig": null,
+"pos": "top",
+"rad": null,
+"phon": "代",
+"n": 5
+},
+{
+"el": "貝",
+"orig": null,
+"pos": "bottom",
+"rad": "general",
+"phon": null,
+"n": 7
+}
+],
+"rad": "⾙",
+"rad_name": "かい",
+"rad_meaning": "shell, property, wealth",
+"rad_pos": "",
+"en": "lend"
+},
+{
+"c": "堂",
+"trad": null,
+"dec": "⿱尚土",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "尚",
+"semantic": "土",
+"hint": "earth"
+},
+"mrad": "土",
+"kvg": [
+{
+"el": "尚",
+"orig": null,
+"pos": "top",
+"rad": null,
+"phon": "尚",
+"n": 8
+},
+{
+"el": "土",
+"orig": null,
+"pos": "bottom",
+"rad": "tradit",
+"phon": null,
+"n": 3
+}
+],
+"rad": "⼟",
+"rad_name": "つち",
+"rad_meaning": "earth",
+"rad_pos": "",
+"en": "hall"
+},
+{
+"c": "鳥",
+"trad": null,
+"dec": "⿹？灬",
+"ety": {
+"type": "pictographic",
+"hint": "A bird"
+},
+"mrad": "鳥",
+"kvg": [
+{
+"el": "灬",
+"orig": "火",
+"pos": null,
+"rad": null,
+"phon": null,
+"n": 4
+}
+],
+"rad": "⿃",
+"rad_name": "とり",
+"rad_meaning": "bird",
+"rad_pos": "",
+"en": "bird"
+},
+{
+"c": "飯",
+"trad": null,
+"dec": "⿰飠反",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "反",
+"semantic": "飠",
+"hint": "food"
+},
+"mrad": "飠",
+"kvg": [
+{
+"el": "飠",
+"orig": "食",
+"pos": "left",
+"rad": "general",
+"phon": null,
+"n": 8
+},
+{
+"el": "反",
+"orig": null,
+"pos": "right",
+"rad": null,
+"phon": "反",
+"n": 4
+}
+],
+"rad": "⻟",
+"rad_name": "しょくへん",
+"rad_meaning": "food, to eat",
+"rad_pos": "へん",
+"en": "rice, meal"
+},
+{
+"c": "勉",
+"trad": null,
+"dec": "⿺免力",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "免",
+"semantic": "力",
+"hint": "strength"
+},
+"mrad": "力",
+"kvg": [
+{
+"el": "免",
+"orig": null,
+"pos": "nyo",
+"rad": null,
+"phon": "免",
+"n": 8
+},
+{
+"el": "力",
+"orig": null,
+"pos": "nyoc",
+"rad": "tradit",
+"phon": null,
+"n": 2
+}
+],
+"rad": "⼒",
+"rad_name": "ちから",
+"rad_meaning": "power",
+"rad_pos": "",
+"en": "diligence, effort"
+},
+{
+"c": "冬",
+"trad": null,
+"dec": "⿱夂⺀",
+"ety": {
+"type": "ideographic",
+"hint": "A man walking 夂 on ice ⺀"
+},
+"mrad": "⺀",
+"kvg": [
+{
+"el": "夂",
+"orig": null,
+"pos": "top",
+"rad": "nelson",
+"phon": null,
+"n": 3
+},
+{
+"el": "冫",
+"orig": "氷",
+"pos": "bottom",
+"rad": "tradit",
+"phon": null,
+"n": 2
+}
+],
+"rad": "⼎",
+"rad_name": "にすい",
+"rad_meaning": "ice",
+"rad_pos": "へん",
+"en": "winter"
+},
+{
+"c": "昼",
+"trad": null,
+"dec": "⿵尺旦",
+"ety": {
+"type": "ideographic",
+"hint": "When the sun is a foot 尺 above the horizon 旦"
+},
+"mrad": "尸",
+"kvg": [
+{
+"el": "尺",
+"orig": null,
+"pos": null,
+"rad": null,
+"phon": null,
+"n": 4
+},
+{
+"el": "旦",
+"orig": null,
+"pos": null,
+"rad": null,
+"phon": null,
+"n": 5
+}
+],
+"rad": "⽇",
+"rad_name": "ひ",
+"rad_meaning": "sun, day, time",
+"rad_pos": "",
+"en": "daytime, noon"
+},
+{
+"c": "茶",
+"trad": null,
+"dec": "⿱艹⿱人木",
+"ety": {
+"type": "pictophonetic",
+"semantic": "艹",
+"hint": "plant"
+},
+"mrad": "艹",
+"kvg": [
+{
+"el": "艹",
+"orig": "艸",
+"pos": "top",
+"rad": "general",
+"phon": null,
+"n": 3
+},
+{
+"el": null,
+"orig": null,
+"pos": "bottom",
+"rad": null,
+"phon": "余",
+"n": 6
+}
+],
+"rad": "⺾",
+"rad_name": "くさかんむり",
+"rad_meaning": "grass",
+"rad_pos": "かんむり",
+"en": "tea"
+},
+{
+"c": "弟",
+"trad": null,
+"dec": "⿱丷⿻弓？",
+"ety": null,
+"mrad": "弓",
+"kvg": [
+{
+"el": "八",
+"orig": null,
+"pos": "top",
+"rad": "nelson",
+"phon": null,
+"n": 2
+},
+{
+"el": null,
+"orig": null,
+"pos": "bottom",
+"rad": null,
+"phon": null,
+"n": 5
+}
+],
+"rad": "⼸",
+"rad_name": "ゆみ",
+"rad_meaning": "bow（in archery）",
+"rad_pos": "",
+"en": "younger brother"
+},
+{
+"c": "牛",
+"trad": null,
+"dec": "？",
+"ety": {
+"type": "pictographic",
+"hint": "An ox's horned head"
+},
+"mrad": "牛",
+"kvg": [],
+"rad": "⽜",
+"rad_name": "うし",
+"rad_meaning": "cow",
+"rad_pos": "",
+"en": "cow"
+},
+{
+"c": "魚",
+"trad": null,
+"dec": "⿱⿱⺈田灬",
+"ety": {
+"type": "pictographic",
+"hint": "A fish swimming upwards"
+},
+"mrad": "魚",
+"kvg": [
+{
+"el": "𠂊",
+"orig": "勹",
+"pos": "top",
+"rad": null,
+"phon": null,
+"n": 2
+},
+{
+"el": null,
+"orig": null,
+"pos": "bottom",
+"rad": null,
+"phon": null,
+"n": 9
+}
+],
+"rad": "⿂",
+"rad_name": "うお",
+"rad_meaning": "fish",
+"rad_pos": "",
+"en": "fish"
+},
+{
+"c": "兄",
+"trad": null,
+"dec": "⿱口儿",
+"ety": {
+"type": "ideographic",
+"hint": "Older brother 儿 speaking 口 to younger ones"
+},
+"mrad": "儿",
+"kvg": [
+{
+"el": "口",
+"orig": null,
+"pos": "top",
+"rad": "nelson",
+"phon": null,
+"n": 3
+},
+{
+"el": "儿",
+"orig": "八",
+"pos": "bottom",
+"rad": "tradit",
+"phon": null,
+"n": 2
+}
+],
+"rad": "⼉",
+"rad_name": "ひとあし",
+"rad_meaning": "human legs",
+"rad_pos": "あし",
+"en": "older brother"
+},
+{
+"c": "犬",
+"trad": null,
+"dec": "⿻大丶",
+"ety": {
+"type": "pictographic",
+"hint": "A dog turned to the side"
+},
+"mrad": "犬",
+"kvg": [
+{
+"el": "大",
+"orig": null,
+"pos": null,
+"rad": null,
+"phon": null,
+"n": 3
+},
+{
+"el": "丶",
+"orig": null,
+"pos": null,
+"rad": null,
+"phon": null,
+"n": 1
+}
+],
+"rad": "⽝",
+"rad_name": "いぬ",
+"rad_meaning": "dog",
+"rad_pos": "",
+"en": "dog"
+},
+{
+"c": "妹",
+"trad": null,
+"dec": "⿰女未",
+"ety": {
+"type": "pictophonetic",
+"phonetic": "未",
+"semantic": "女",
+"hint": "woman"
+},
+"mrad": "女",
+"kvg": [
+{
+"el": "女",
+"orig": null,
+"pos": "left",
+"rad": "general",
+"phon": null,
+"n": 3
+},
+{
+"el": "未",
+"orig": null,
+"pos": "right",
+"rad": null,
+"phon": "未",
+"n": 5
+}
+],
+"rad": "",
+"rad_name": "おんなへん",
+"rad_meaning": "woman",
+"rad_pos": "へん",
+"en": "younger sister"
+},
+{
+"c": "姉",
+"trad": "姊",
+"dec": "⿰女？",
+"ety": null,
+"mrad": "女",
+"kvg": [
+{
+"el": "女",
+"orig": null,
+"pos": "left",
+"rad": "general",
+"phon": null,
+"n": 3
+},
+{
+"el": "市",
+"orig": null,
+"pos": "right",
+"rad": null,
+"phon": "市",
+"n": 5
+}
+],
+"rad": "",
+"rad_name": "おんなへん",
+"rad_meaning": "woman",
+"rad_pos": "へん",
+"en": "older sister"
+},
+{
+"c": "漢",
+"trad": null,
+"dec": "⿰氵堇",
+"ety": {
+"type": "ideographic",
+"hint": "The Han 𦰩 river 氵"
+},
+"mrad": "氵",
+"kvg": [
+{
+"el": "氵",
+"orig": "水",
+"pos": "left",
+"rad": "general",
+"phon": null,
+"n": 3
+},
+{
+"el": null,
+"orig": null,
+"pos": "right",
+"rad": null,
+"phon": "𦰩",
+"n": 10
+}
+],
+"rad": "⺡",
+"rad_name": "さんずい",
+"rad_meaning": "water",
+"rad_pos": "へん",
+"en": "China, Han"
+}
+]
