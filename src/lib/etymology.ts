@@ -18,6 +18,23 @@ export type Etymology = {
 
 export const ETY = etyJson as unknown as Record<string, Etymology>;
 
+/**
+ * Kanji alive writes side-forms of radicals (ごんべん, ひへん …) with private-use code points that
+ * only render in its own font, and ひとやね with a rare Ext-B char. Show the plain radical instead.
+ */
+const RADICAL_FIX: Record<string, string> = {
+  "\ue700": "穴", "\ue704": "言", "\ue707": "八", "\ue708": "日", "\ue712": "方", "\ue713": "石",
+  "\ue715": "糸", "\ue717": "金", "\ue720": "木", "\ue723": "口", "\ue724": "車", "\ue732": "女",
+  "\ue733": "王", "\ue734": "士", "\ue735": "里", "\ue736": "走", "\ue738": "田", "\ue744": "土",
+  "\ue746": "馬", "\ue748": "牛", "\ue749": "矢", "\ue752": "弓", "\u{201a2}": "人",
+};
+for (const e of Object.values(ETY)) {
+  const c = e.radical?.c;
+  if (!c) continue;
+  if (RADICAL_FIX[c]) e.radical.c = RADICAL_FIX[c];
+  else if (/[\ue000-\uf8ff]/u.test(c)) e.radical.c = null; // unknown private-use glyph: hide it
+}
+
 export const TYPE_LABEL: Record<string, { th: string; desc: string }> = {
   象形: { th: "ภาพ", desc: "วาดจากรูปของจริง" },
   指事: { th: "สัญลักษณ์", desc: "ใช้เส้น/จุดชี้แนวคิด" },

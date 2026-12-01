@@ -73,7 +73,7 @@
 - จบแล้ว: สรุป, รายการข้อผิด, ปุ่ม "ทำใหม่เฉพาะข้อผิด"
 
 ## 5. หน้าเว็บ
-- `/login` รหัสผ่านเดียว (env `APP_PASSWORD`)
+- `/login` ชื่อผู้ใช้ + รหัสผ่าน (หลายบัญชี, สมัครด้วยรหัสเชิญ `SIGNUP_CODE`/`APP_PASSWORD`) · `/account` เปลี่ยนชื่อ/รหัสผ่าน
 - `/` Dashboard: นับถอยหลังวันสอบ, จำนวนต้องทวน/ใหม่, ปุ่มเริ่มเร็ว, แผนที่คันจิทั้ง 247 ตัวตามสี strength, ประวัติ quiz
 - `/kanji` ตารางคันจิ กรองตามระดับ / tag / สถานะ / ค้นหา, เลือกหลายตัวแล้วใส่ tag
 - `/kanji/[char]` รายละเอียด, แก้ความหมายไทย/โน้ต, tag, สถิติ, ประวัติ, คำศัพท์
@@ -84,7 +84,7 @@
 ## 6. Stack
 - Next.js 16 (App Router, TypeScript) + Tailwind CSS 4
 - Turso (libSQL/SQLite) ผ่าน `@libsql/client` — dev ใช้ไฟล์ `local.db` ได้เลย
-- Auth: รหัสผ่านใน env → cookie ลงลายเซ็น HMAC อายุ 90 วัน ตรวจใน `src/proxy.ts`
+- Auth: ตาราง `users` (scrypt) → cookie `<userId>.<issued>.<HMAC>` อายุ 90 วัน ตรวจใน `src/proxy.ts`; ทุกตารางมี `user_id` (schema v2, migrate อัตโนมัติใน `src/lib/db.ts`)
 - Deploy: GitHub → Vercel
 
 ## 7. Database

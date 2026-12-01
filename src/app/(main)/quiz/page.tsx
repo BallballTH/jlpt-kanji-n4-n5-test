@@ -1,11 +1,13 @@
 import { requestNow } from "@/lib/time";
 import { snapshot } from "@/lib/repo";
+import { userId } from "@/lib/session";
 import { parseSetRef, SET_KIND_LABEL } from "@/lib/sets";
 import { QuizApp } from "@/components/QuizApp";
 
 export default async function QuizPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const sp = await searchParams;
-  const { stats, kanjiTags, tags, sets } = await snapshot();
+  const uid = await userId();
+  const { stats, kanjiTags, tags, sets } = await snapshot(uid);
   const ref = parseSetRef(sp.set);
   const keys = ref ? sets[ref.kind]?.groups[ref.index] : undefined;
   const setInfo =

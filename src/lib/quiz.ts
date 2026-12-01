@@ -47,6 +47,8 @@ export type Question = {
     wordTh?: string;
     /** components / origin / mnemonic (kanji questions) */
     ety?: { parts: Part[]; type: string; origin: string; mnemo: string };
+    /** the other kanji in the word (reading / 表記 questions) */
+    others?: { c: string; th?: string; en?: string; mnemo?: string }[];
     /** example words containing the kanji (meaning questions) */
     examples?: { w: string; r: string; th: string }[];
   };
@@ -109,6 +111,23 @@ function meaningQuestion(k: Kanji, m: (c: string) => Meaning, thOf: (w: Word) =>
   };
 }
 
+/** the word's other kanji, with meaning and mnemonic when they are in our N5–N4 list */
+function otherKanji(word: string, self: string, m: (c: string) => Meaning) {
+  const seen = new Set<string>([self]);
+  const out: NonNullable<Question["explain"]["others"]> = [];
+  for (const c of word) {
+    if (seen.has(c) || !/\p{Script=Han}/u.test(c)) continue;
+    seen.add(c);
+    if (!KANJI_MAP.has(c)) {
+      out.push({ c });
+      continue;
+    }
+    const { th, en } = m(c);
+    out.push({ c, th, en, mnemo: etySummary(c)?.mnemo || undefined });
+  }
+  return out.length ? out : undefined;
+}
+
 function readingQuestion(k: Kanji, m: (c: string) => Meaning): Question {
   const w = pickWord(k.char);
   // readings that are also valid for this written form -> never a distractor
@@ -125,7 +144,16 @@ function readingQuestion(k: Kanji, m: (c: string) => Meaning): Question {
     highlight: highlightIdx(w.w, k.char),
     options: opts.map((label) => ({ label })),
     answer: opts.indexOf(w.r),
-    explain: { word: w.w, reading: w.r, gloss: w.g, ...m(k.char), pos: w.p, wordTh: w.th || undefined },
+    explain: {
+      word: w.w,
+      reading: w.r,
+      gloss: w.g,
+      ...m(k.char),
+      pos: w.p,
+      wordTh: w.th || undefined,
+      ety: etySummary(k.char),
+      others: otherKanji(w.w, k.char, m),
+    },
   };
 }
 
@@ -156,7 +184,16 @@ function writingQuestion(k: Kanji, m: (c: string) => Meaning): Question {
     highlight: [],
     options: opts.map((label) => ({ label })),
     answer: opts.indexOf(w.w),
-    explain: { word: w.w, reading: w.r, gloss: w.g, ...m(k.char), pos: w.p, wordTh: w.th || undefined },
+    explain: {
+      word: w.w,
+      reading: w.r,
+      gloss: w.g,
+      ...m(k.char),
+      pos: w.p,
+      wordTh: w.th || undefined,
+      ety: etySummary(k.char),
+      others: otherKanji(w.w, k.char, m),
+    },
   };
 }
 

@@ -634,6 +634,7 @@ function Player({
                 )}
                 {q.explain.pos && <PosChips p={q.explain.pos} size="xs" />}
                 {q.explain.gloss && !q.explain.wordTh && <p className="text-muted text-xs truncate">{q.explain.gloss}</p>}
+                {q.explain.others && <OtherKanji others={q.explain.others} />}
                 {q.explain.note && <p className="text-xs bg-kin/10 text-ink rounded px-2 py-1 mt-1">📝 {q.explain.note}</p>}
                 {stat && (
                   <p className="text-xs text-muted max-sm:hidden">
@@ -793,6 +794,37 @@ function ResultView({
         ))}
       </div>
     </div>
+  );
+}
+
+/** the rest of the word's kanji, one compact line each */
+function OtherKanji({ others }: { others: NonNullable<Question["explain"]["others"]> }) {
+  return (
+    <ul className="pt-1 mt-1 border-t border-dashed border-line space-y-0.5">
+      {others.map((o) => (
+        <li key={o.c} className="flex gap-2 items-start min-w-0">
+          {o.th ? (
+            <Link href={`/kanji/${encodeURIComponent(o.c)}`} target="_blank" className="mincho text-xl leading-none hover:text-shu shrink-0 pt-0.5">
+              {o.c}
+            </Link>
+          ) : (
+            <span className="mincho text-lg leading-none shrink-0">{o.c}</span>
+          )}
+          {o.th ? (
+            <div className="text-xs min-w-0">
+              <b>{o.th}</b> <span className="text-muted max-sm:hidden">· {o.en}</span>
+              {o.mnemo && (
+                <span className="block text-muted">
+                  <span className="text-kin font-semibold">ช่วยจำ</span> {o.mnemo}
+                </span>
+              )}
+            </div>
+          ) : (
+            <span className="text-xs text-muted">นอกลิสต์ N5–N4</span>
+          )}
+        </li>
+      ))}
+    </ul>
   );
 }
 

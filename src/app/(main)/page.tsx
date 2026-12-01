@@ -3,6 +3,7 @@ import Link from "next/link";
 import { KANJI, VOCAB, vocabKey } from "@/lib/data";
 import { status, strength, TRACKS, STATUS_LABEL, type Status, type Track } from "@/lib/memory";
 import { snapshot } from "@/lib/repo";
+import { userId } from "@/lib/session";
 import { setProgress, SET_KIND_LABEL } from "@/lib/sets";
 import { STATUS_COLOR, strengthColor, fmtDate } from "@/lib/ui";
 
@@ -16,7 +17,8 @@ function startOfTodayBkk(now: number) {
 
 export default async function Dashboard() {
   const now = requestNow();
-  const { stats, sessions, today, sets } = await snapshot({ sessions: true, todaySince: startOfTodayBkk(now) });
+  const uid = await userId();
+  const { stats, sessions, today, sets } = await snapshot(uid, { sessions: true, todaySince: startOfTodayBkk(now) });
 
   const ALL: Track[] = [...TRACKS, "vocab"];
   const counts = Object.fromEntries(

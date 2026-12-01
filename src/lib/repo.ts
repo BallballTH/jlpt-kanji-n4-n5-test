@@ -43,12 +43,15 @@ function rowToStat(r: StatRow): TrackStat {
   };
 }
 
-const SQL_STATS = "SELECT * FROM track_stats";
+// every query is scoped to one user (the ? is the user id)
+const SQL_STATS = "SELECT * FROM track_stats WHERE user_id = ?";
 const SQL_TAGS = `SELECT t.id, t.name, t.color, COUNT(kt.char) AS count
      FROM tags t LEFT JOIN kanji_tags kt ON kt.tag_id = t.id
-     GROUP BY t.id ORDER BY t.name`;
-const SQL_KANJI_TAGS = "SELECT char, tag_id FROM kanji_tags";
-const SQL_NOTES = "SELECT char, meaning_th, note FROM kanji_notes";
+     WHERE t.user_id = ? GROUP BY t.id ORDER BY t.name`;
+const SQL_KANJI_TAGS = "SELECT char, tag_id FROM kanji_tags WHERE user_id = ?";
+const SQL_NOTES = "SELECT char, meaning_th, note FROM kanji_notes WHERE user_id = ?";
+const SQL_SETS = "SELECT * FROM study_sets WHERE user_id = ?";
+const OWN_TAG = "(SELECT id FROM tags WHERE id = ? AND user_id = ?)";
 
 function parseStats(rows: StatRow[]): StatsMap {
   const map: StatsMap = {};
@@ -85,12 +88,12 @@ function parseSets(rows: SetsRow[]): Partial<Record<SetKind, StudySets>> {
   return out;
 }
 
-export async function saveSets(kind: SetKind, size: number, n5First: boolean, seed: number, groups: string[][]) {
+export async function saveSets(uid: number, kind: SetKind, size: number, n5First: boolean, seed: number, groups: string[][]) {
   await run(
-    `INSERT INTO study_sets (kind, size, n5_first, seed, groups, created_at) VALUES (?, ?, ?, ?, ?, ?)
-     ON CONFLICT(kind) DO UPDATE SET size = excluded.size, n5_first = excluded.n5_first, seed = excluded.seed,
+    `INSERT INTO study_sets (user_id, kind, size, n5_first, seed, groups, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)
+     ON CONFLICT(user_id, kind) DO UPDATE SET size = excluded.size, n5_first = excluded.n5_first, seed = excluded.seed,
        groups = excluded.groups, created_at = excluded.created_at`,
-    [kind, size, n5First ? 1 : 0, seed, JSON.stringify(groups), Date.now()],
+    [uid, kind, size, n5First ? 1 : 0, seed, JSON.stringify(groups), Date.now()],
   );
 }
 
@@ -106,22 +109,29 @@ export type Snapshot = {
 };
 
 /** Everything a page needs, fetched in a single database round trip. */
-export async function snapshot(opts: { sessions?: boolean; todaySince?: number; attemptsFor?: string } = {}): Promise<Snapshot> {
+export async function snapshot(uid: number, opts: { sessions?: boolean; todaySince?: number; attemptsFor?: string } = {}): Promise<Snapshot> {
   const stmts: { sql: string; args: (string | number)[] }[] = [
-    { sql: SQL_STATS, args: [] },
-    { sql: SQL_TAGS, args: [] },
-    { sql: SQL_KANJI_TAGS, args: [] },
-    { sql: SQL_NOTES, args: [] },
-    { sql: "SELECT * FROM study_sets", args: [] },
+    { sql: SQL_STATS, args: [uid] },
+    { sql: SQL_TAGS, args: [uid] },
+    { sql: SQL_KANJI_TAGS, args: [uid] },
+    { sql: SQL_NOTES, args: [uid] },
+    { sql: SQL_SETS, args: [uid] },
   ];
-  if (opts.sessions) stmts.push({ sql: "SELECT * FROM sessions WHERE answered > 0 ORDER BY started_at DESC LIMIT 8", args: [] });
+  if (opts.sessions)
+    stmts.push({
+      sql: "SELECT * FROM sessions WHERE user_id = ? AND answered > 0 ORDER BY started_at DESC LIMIT 8",
+      args: [uid],
+    });
   if (opts.todaySince !== undefined)
     stmts.push({
-      sql: "SELECT COUNT(*) AS n, COALESCE(SUM(correct),0) AS c FROM attempts WHERE answered_at >= ?",
-      args: [opts.todaySince],
+      sql: "SELECT COUNT(*) AS n, COALESCE(SUM(correct),0) AS c FROM attempts WHERE user_id = ? AND answered_at >= ?",
+      args: [uid, opts.todaySince],
     });
   if (opts.attemptsFor)
-    stmts.push({ sql: "SELECT * FROM attempts WHERE char = ? ORDER BY answered_at DESC LIMIT 30", args: [opts.attemptsFor] });
+    stmts.push({
+      sql: "SELECT * FROM attempts WHERE user_id = ? AND char = ? ORDER BY answered_at DESC LIMIT 30",
+      args: [uid, opts.attemptsFor],
+    });
 
   const rs = await readMany(stmts);
   const rows = <T,>(i: number) => rs[i].rows as unknown as T[];
@@ -145,77 +155,53 @@ export async function snapshot(opts: { sessions?: boolean; todaySince?: number; 
   };
 }
 
-export async function getStats(): Promise<StatsMap> {
-  const rows = await query<StatRow>("SELECT * FROM track_stats");
-  const map: StatsMap = {};
-  for (const r of rows) {
-    (map[r.char] ??= {})[r.track] = rowToStat(r);
-  }
-  return map;
-}
-
-export async function getTags(): Promise<Tag[]> {
-  const rows = await query<Tag>(
-    `SELECT t.id, t.name, t.color, COUNT(kt.char) AS count
-     FROM tags t LEFT JOIN kanji_tags kt ON kt.tag_id = t.id
-     GROUP BY t.id ORDER BY t.name`,
-  );
-  return rows.map((r) => ({ ...r, id: Number(r.id), count: Number(r.count) }));
-}
-
-/** char -> tag ids */
-export async function getKanjiTags(): Promise<Record<string, number[]>> {
-  const rows = await query<{ char: string; tag_id: number }>("SELECT char, tag_id FROM kanji_tags");
-  const map: Record<string, number[]> = {};
-  for (const r of rows) (map[r.char] ??= []).push(Number(r.tag_id));
-  return map;
-}
-
-export async function getNotes(): Promise<Record<string, Note>> {
-  const rows = await query<{ char: string } & Note>("SELECT char, meaning_th, note FROM kanji_notes");
-  return Object.fromEntries(rows.map((r) => [r.char, { meaning_th: r.meaning_th, note: r.note }]));
-}
-
-export async function getNote(char: string): Promise<Note | null> {
-  const rows = await query<Note>("SELECT meaning_th, note FROM kanji_notes WHERE char = ?", [char]);
-  return rows[0] ?? null;
-}
-
-export async function saveNote(char: string, meaningTh: string | null, note: string | null) {
+export async function saveNote(uid: number, char: string, meaningTh: string | null, note: string | null) {
   await run(
-    `INSERT INTO kanji_notes (char, meaning_th, note, updated_at) VALUES (?, ?, ?, ?)
-     ON CONFLICT(char) DO UPDATE SET meaning_th = excluded.meaning_th, note = excluded.note, updated_at = excluded.updated_at`,
-    [char, meaningTh, note, Date.now()],
+    `INSERT INTO kanji_notes (user_id, char, meaning_th, note, updated_at) VALUES (?, ?, ?, ?, ?)
+     ON CONFLICT(user_id, char) DO UPDATE SET meaning_th = excluded.meaning_th, note = excluded.note, updated_at = excluded.updated_at`,
+    [uid, char, meaningTh, note, Date.now()],
   );
 }
 
-export async function createTag(name: string, color: string) {
-  await run("INSERT INTO tags (name, color, created_at) VALUES (?, ?, ?)", [name, color, Date.now()]);
+export async function createTag(uid: number, name: string, color: string) {
+  await run("INSERT INTO tags (user_id, name, color, created_at) VALUES (?, ?, ?, ?)", [uid, name, color, Date.now()]);
 }
 
-export async function updateTag(id: number, name: string, color: string) {
-  await run("UPDATE tags SET name = ?, color = ? WHERE id = ?", [name, color, id]);
+export async function updateTag(uid: number, id: number, name: string, color: string) {
+  await run("UPDATE tags SET name = ?, color = ? WHERE id = ? AND user_id = ?", [name, color, id, uid]);
 }
 
-export async function deleteTag(id: number) {
+export async function deleteTag(uid: number, id: number) {
   await batch([
-    { sql: "DELETE FROM kanji_tags WHERE tag_id = ?", args: [id] },
-    { sql: "DELETE FROM tags WHERE id = ?", args: [id] },
+    { sql: "DELETE FROM kanji_tags WHERE tag_id = ? AND user_id = ?", args: [id, uid] },
+    { sql: "DELETE FROM tags WHERE id = ? AND user_id = ?", args: [id, uid] },
   ]);
 }
 
-export async function addKanjiToTag(tagId: number, chars: string[]) {
+/** only works on the user's own tags (OWN_TAG yields nothing otherwise) */
+export async function addKanjiToTag(uid: number, tagId: number, chars: string[]) {
   if (!chars.length) return;
-  await batch(chars.map((c) => ({ sql: "INSERT OR IGNORE INTO kanji_tags (char, tag_id) VALUES (?, ?)", args: [c, tagId] })));
+  await batch(
+    chars.map((c) => ({
+      sql: `INSERT OR IGNORE INTO kanji_tags (user_id, char, tag_id) SELECT ?, ?, id FROM ${OWN_TAG}`,
+      args: [uid, c, tagId, uid],
+    })),
+  );
 }
 
-export async function removeKanjiFromTag(tagId: number, chars: string[]) {
+export async function removeKanjiFromTag(uid: number, tagId: number, chars: string[]) {
   if (!chars.length) return;
-  await batch(chars.map((c) => ({ sql: "DELETE FROM kanji_tags WHERE char = ? AND tag_id = ?", args: [c, tagId] })));
+  await batch(
+    chars.map((c) => ({
+      sql: "DELETE FROM kanji_tags WHERE char = ? AND tag_id = ? AND user_id = ?",
+      args: [c, tagId, uid],
+    })),
+  );
 }
 
-export async function createSession(config: unknown, total: number): Promise<number> {
-  const rs = await run("INSERT INTO sessions (started_at, config, total) VALUES (?, ?, ?)", [
+export async function createSession(uid: number, config: unknown, total: number): Promise<number> {
+  const rs = await run("INSERT INTO sessions (user_id, started_at, config, total) VALUES (?, ?, ?, ?)", [
+    uid,
     Date.now(),
     JSON.stringify(config),
     total,
@@ -223,28 +209,12 @@ export async function createSession(config: unknown, total: number): Promise<num
   return Number(rs.lastInsertRowid);
 }
 
-export async function finishSession(id: number) {
-  await run("UPDATE sessions SET finished_at = ? WHERE id = ?", [Date.now(), id]);
-}
-
-export async function recentSessions(limit = 8): Promise<SessionRow[]> {
-  return query<SessionRow>("SELECT * FROM sessions WHERE answered > 0 ORDER BY started_at DESC LIMIT ?", [limit]);
-}
-
-export async function attemptsFor(char: string, limit = 30): Promise<AttemptRow[]> {
-  return query<AttemptRow>("SELECT * FROM attempts WHERE char = ? ORDER BY answered_at DESC LIMIT ?", [char, limit]);
-}
-
-export async function attemptsToday(since: number): Promise<{ n: number; c: number }> {
-  const rows = await query<{ n: number; c: number }>(
-    "SELECT COUNT(*) AS n, COALESCE(SUM(correct),0) AS c FROM attempts WHERE answered_at >= ?",
-    [since],
-  );
-  return { n: Number(rows[0]?.n ?? 0), c: Number(rows[0]?.c ?? 0) };
+export async function finishSession(uid: number, id: number) {
+  await run("UPDATE sessions SET finished_at = ? WHERE id = ? AND user_id = ?", [Date.now(), id, uid]);
 }
 
 /** Record one answer: log it, update the cached track stat, bump the session counters. */
-export async function recordAnswer(a: {
+export async function recordAnswer(uid: number, a: {
   sessionId: number | null;
   char: string;
   track: Track;
@@ -253,24 +223,30 @@ export async function recordAnswer(a: {
   correct: boolean;
 }): Promise<TrackStat> {
   const now = Date.now();
-  const rows = await query<StatRow>("SELECT * FROM track_stats WHERE char = ? AND track = ?", [a.char, a.track]);
+  const rows = await query<StatRow>("SELECT * FROM track_stats WHERE user_id = ? AND char = ? AND track = ?", [
+    uid,
+    a.char,
+    a.track,
+  ]);
   const next = updateStat(rows[0] ? rowToStat(rows[0]) : null, a.correct, now);
   const stmts = [
     {
-      sql: `INSERT INTO attempts (session_id, char, track, qtype, word_id, correct, answered_at) VALUES (?, ?, ?, ?, ?, ?, ?)`,
-      args: [a.sessionId, a.char, a.track, a.qtype, a.wordId, a.correct ? 1 : 0, now],
+      sql: `INSERT INTO attempts (user_id, session_id, char, track, qtype, word_id, correct, answered_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+      args: [uid, a.sessionId, a.char, a.track, a.qtype, a.wordId, a.correct ? 1 : 0, now],
     },
     {
-      sql: `INSERT INTO track_stats (char, track, attempts, correct, recent, half_life, last_at) VALUES (?, ?, ?, ?, ?, ?, ?)
-            ON CONFLICT(char, track) DO UPDATE SET attempts = excluded.attempts, correct = excluded.correct,
+      sql: `INSERT INTO track_stats (user_id, char, track, attempts, correct, recent, half_life, last_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(user_id, char, track) DO UPDATE SET attempts = excluded.attempts, correct = excluded.correct,
               recent = excluded.recent, half_life = excluded.half_life, last_at = excluded.last_at`,
-      args: [a.char, a.track, next.attempts, next.correct, JSON.stringify(next.recent), next.halfLife, next.lastAt],
+      args: [uid, a.char, a.track, next.attempts, next.correct, JSON.stringify(next.recent), next.halfLife, next.lastAt],
     },
   ];
   if (a.sessionId) {
     stmts.push({
-      sql: "UPDATE sessions SET answered = answered + 1, correct = correct + ? WHERE id = ?",
-      args: [a.correct ? 1 : 0, a.sessionId],
+      sql: "UPDATE sessions SET answered = answered + 1, correct = correct + ? WHERE id = ? AND user_id = ?",
+      args: [a.correct ? 1 : 0, a.sessionId, uid],
     });
   }
   await batch(stmts);
