@@ -3,12 +3,12 @@
 import Link from "next/link";
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { KANJI } from "@/lib/kanji-data";
+import { KANJI_ALL } from "@/lib/kanji-data";
 import type { Tag } from "@/lib/repo";
 import { TAG_COLORS } from "@/lib/ui";
 import { addToTag, createTag, deleteTag, removeFromTag, updateTag } from "@/app/actions";
 
-const ORDER = new Map(KANJI.map((k, i) => [k.char, i]));
+const ORDER = new Map(KANJI_ALL.map((k, i) => [k.char, i]));
 
 export function TagManager({ tags, members }: { tags: Tag[]; members: Record<number, string[]> }) {
   const router = useRouter();

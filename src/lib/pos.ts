@@ -58,7 +58,7 @@ export function posShort(p: string[] | undefined): string {
     .join(" ");
 }
 
-export type PosClass = "noun" | "verb" | "adj-i" | "adj-na" | "adv" | "other";
+export type PosClass = "noun" | "verb" | "adj-i" | "adj-na" | "adv" | "conj" | "pron" | "num" | "exp" | "other";
 
 /** Coarse class for filtering and for picking look-alike distractors. */
 export function posClass(p: string[] | undefined): PosClass {
@@ -66,8 +66,12 @@ export function posClass(p: string[] | undefined): PosClass {
   if (verbGroup(p)) return "verb";
   if (p.includes("adj-i") || p.includes("adj-ix")) return "adj-i";
   if (p.includes("adj-na")) return "adj-na";
+  if (p[0] === "conj") return "conj";
   if (p[0] === "adv" || p[0] === "adv-to") return "adv";
-  if (p.includes("n") || p.includes("pn") || p.includes("num")) return "noun";
+  if (p.includes("pn") || p[0] === "adj-pn") return "pron";
+  if (p.includes("num") || p.includes("ctr")) return "num";
+  if (p[0] === "int" || p[0] === "exp") return "exp";
+  if (p.includes("n")) return "noun";
   return "other";
 }
 
@@ -77,5 +81,22 @@ export const POS_CLASS_LABEL: Record<PosClass, string> = {
   "adj-i": "คุณศัพท์ い",
   "adj-na": "คุณศัพท์ な",
   adv: "วิเศษณ์",
+  conj: "คำเชื่อม",
+  pron: "สรรพนาม・こそあど",
+  num: "ตัวเลข・ลักษณนาม",
+  exp: "สำนวน・คำตอบรับ",
   other: "อื่นๆ",
+};
+
+/** tab order on the vocabulary page */
+export const POS_ORDER: PosClass[] = ["noun", "verb", "adj-i", "adj-na", "adv", "conj", "pron", "num", "exp", "other"];
+
+/** verb sub-filters (all selected must match) */
+export type VerbSub = "g1" | "g2" | "g3" | "vi" | "vt";
+export const VERB_SUB: Record<VerbSub, { label: string; test: (p: string[]) => boolean }> = {
+  g1: { label: "กลุ่ม 1 (五段)", test: (p) => p.some((t) => t.startsWith("v5")) },
+  g2: { label: "กลุ่ม 2 (一段)", test: (p) => p.some((t) => t === "v1" || t === "v1-s") },
+  g3: { label: "กลุ่ม 3 (する・来る)", test: (p) => p.some((t) => t === "vk" || t === "vs-i" || t === "vs-s") },
+  vi: { label: "自動詞 อกรรม", test: (p) => p.includes("vi") },
+  vt: { label: "他動詞 สกรรม", test: (p) => p.includes("vt") },
 };

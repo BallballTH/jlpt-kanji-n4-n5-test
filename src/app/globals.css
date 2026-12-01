@@ -187,3 +187,10 @@ body.quiz-playing .bottom-nav {
 .slide-up {
   animation: slide-up 0.16s ease-out;
 }
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

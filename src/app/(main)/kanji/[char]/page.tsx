@@ -1,7 +1,8 @@
 import { requestNow } from "@/lib/time";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ALL_WORDS_BY_KANJI, KANJI, KANJI_MAP, WORD_MAP } from "@/lib/data";
+import { ALL_WORDS_BY_KANJI, KANJI_ALL, KANJI_MAP, WORD_MAP } from "@/lib/data";
+import { isCore, levelLabel } from "@/lib/kanji-data";
 import { accuracy, dueAt, status, strength, STATUS_LABEL, TRACKS, type Track } from "@/lib/memory";
 import { snapshot } from "@/lib/repo";
 import { userId } from "@/lib/session";
@@ -25,9 +26,9 @@ export default async function KanjiDetail({ params }: { params: Promise<{ char: 
   const note = notes[char] ?? null;
   const st = stats[char] ?? {};
   const words = ALL_WORDS_BY_KANJI.get(char) ?? [];
-  const idx = KANJI.indexOf(k);
-  const prev = KANJI[idx - 1];
-  const next = KANJI[idx + 1];
+  const idx = KANJI_ALL.indexOf(k);
+  const prev = KANJI_ALL[idx - 1];
+  const next = KANJI_ALL[idx + 1];
 
   return (
     <div className="space-y-4">
@@ -53,8 +54,13 @@ export default async function KanjiDetail({ params }: { params: Promise<{ char: 
         <div className="text-center">
           <div className="mincho text-[8rem] leading-none">{k.char}</div>
           <div className="text-sm text-muted mt-2">
-            N{k.level} · {k.strokes} ขีด{k.grade && k.grade <= 6 ? ` · ป.${k.grade}` : ""}
+            {levelLabel(k.level)} · {k.strokes} ขีด{k.grade && k.grade <= 6 ? ` · ป.${k.grade}` : ""}
           </div>
+          {!isCore(k) && (
+            <p className="text-xs text-kin bg-kin/10 rounded-lg px-2 py-1 mt-2 max-w-[12rem] mx-auto">
+              นอกลิสต์คันจิ N5–N4 · มีในคำศัพท์ N5–N4
+            </p>
+          )}
           <Link href={`/quiz?char=${encodeURIComponent(k.char)}`} className="btn btn-shu mt-4 w-full">
             ทดสอบตัวนี้
           </Link>
@@ -136,7 +142,11 @@ export default async function KanjiDetail({ params }: { params: Promise<{ char: 
 
       <section className="card p-5">
         <h3 className="font-semibold mb-1">คำศัพท์ที่มีตัวนี้ ({words.length})</h3>
-        <p className="text-xs text-muted mb-2">คำที่มีเครื่องหมาย * มีคันจิเกิน N4 จึงไม่ใช้ถามคำอ่าน/表記</p>
+        <p className="text-xs text-muted mb-2">
+          {isCore(k)
+            ? "คำที่มีเครื่องหมาย * มีคันจิเกิน N4 จึงไม่ใช้ถามคำอ่าน/表記"
+            : "ตัวนี้อยู่นอกลิสต์ จึงถามคำอ่าน/表記 ผ่านคำศัพท์ N5–N4 เหล่านี้"}
+        </p>
         <ul className="divide-y divide-line">
           {words.map((w) => (
             <li key={w.id} className="py-2 flex items-baseline gap-3 flex-wrap">
@@ -147,7 +157,7 @@ export default async function KanjiDetail({ params }: { params: Promise<{ char: 
                   </span>
                 ))}
               </span>
-              {!w.q && <span className="text-muted">*</span>}
+              {isCore(k) && !w.q && <span className="text-muted">*</span>}
               <span className="jp text-muted">{[w.r, ...(w.ra ?? [])].join("・")}</span>
               <span className="text-xs px-1.5 rounded bg-ink/5 text-muted">{w.lv ? `N${w.lv}` : "common"}</span>
               {w.p && <span className="jp text-[11px] text-ai">{posShort(w.p)}</span>}

@@ -1,5 +1,7 @@
 /** Quiz candidate pool — shared by the setup page (preview count) and the server (building). */
-import { KANJI, VOCAB, WORDS_BY_KANJI, vocabKey } from "./data";
+import { KANJI_ALL, VOCAB, WORDS_BY_KANJI, vocabKey } from "./data";
+import { levelGroup, type LevelGroup } from "./kanji-data";
+import { posClass, type PosClass } from "./pos";
 import { accuracy, strength, type StatsMap, type Track } from "./memory";
 
 export type QType = "meaning" | "reading" | "writing" | "vocab";
@@ -10,7 +12,10 @@ export type Furigana = "none" | "hard" | "all";
 
 export type QuizConfig = {
   count: number; // 0 = all
-  levels: (4 | 5)[];
+  /** 5, 4 and 0 = kanji beyond the N4 list (vocab is always N5/N4) */
+  levels: LevelGroup[];
+  /** vocab only: parts of speech to include (empty / missing = all) */
+  pos?: PosClass[];
   tagIds: number[]; // empty = all
   types: QType[];
   metric: "strength" | "accuracy";
@@ -72,9 +77,9 @@ export function buildPool(
 
   const kanjiTypes = cfg.types.filter((t) => t !== "vocab");
   if (kanjiTypes.length) {
-    for (const k of KANJI) {
+    for (const k of KANJI_ALL) {
       if (keySet && !keySet.has(k.char)) continue;
-      if (!cfg.levels.includes(k.level)) continue;
+      if (!cfg.levels.includes(levelGroup(k.level))) continue;
       if (tagSet.size && !tagged(k.char)) continue;
       for (const type of kanjiTypes) {
         if (type !== "meaning" && !WORDS_BY_KANJI.get(k.char)?.length) continue;
@@ -87,6 +92,7 @@ export function buildPool(
     for (const w of VOCAB) {
       if (keySet && !keySet.has(vocabKey(w))) continue;
       if (!cfg.levels.includes(w.lv as 4 | 5)) continue;
+      if (cfg.pos?.length && !cfg.pos.includes(posClass(w.p))) continue;
       // tag filter: word must contain a kanji from the selected tags
       if (tagSet.size && !w.k.some(tagged)) continue;
       consider(vocabKey(w), "vocab");

@@ -1,4 +1,4 @@
-import { KANJI, KANJI_MAP, type Kanji } from "./kanji-data";
+import { KANJI, KANJI_ALL, KANJI_EXTRA, KANJI_MAP, type Kanji } from "./kanji-data";
 import wordsJson from "@/data/words.json";
 
 export type Word = {
@@ -11,6 +11,7 @@ export type Word = {
   g: string; // English gloss
   th: string; // Thai meaning ("" for common words)
   q: boolean; // usable for kanji reading/表記 questions (all kanji in the 247 list)
+  // (kanji beyond the list are asked through the N5/N4 vocabulary that contains them)
   p?: string[]; // JMdict part-of-speech codes (n, v5k, vt, adj-na, ...)
 };
 
@@ -41,6 +42,16 @@ for (const w of WORDS) {
     WORDS_BY_KANJI.get(c)!.push(w);
   }
 }
+// kanji beyond the N4 list: ask them through the N5/N4 vocabulary words that use them
+const EXTRA_SET = new Set(KANJI_EXTRA.map((k) => k.char));
+for (const w of WORDS) {
+  if (!w.lv) continue;
+  for (const c of w.k) {
+    if (!EXTRA_SET.has(c)) continue;
+    if (!WORDS_BY_KANJI.has(c)) WORDS_BY_KANJI.set(c, []);
+    WORDS_BY_KANJI.get(c)!.push(w);
+  }
+}
 for (const list of [...WORDS_BY_KANJI.values(), ...ALL_WORDS_BY_KANJI.values()]) {
   list.sort((a, b) => (b.lv ? 1 : 0) - (a.lv ? 1 : 0) || a.w.length - b.w.length);
 }
@@ -48,4 +59,4 @@ for (const list of [...WORDS_BY_KANJI.values(), ...ALL_WORDS_BY_KANJI.values()])
 /** written+reading pairs, used to reject 表記 distractors that are real words */
 export const WORD_KEYS = new Set(WORDS.flatMap((w) => [w.r, ...(w.ra ?? [])].map((r) => `${w.w}|${r}`)));
 
-export { KANJI, KANJI_MAP, type Kanji };
+export { KANJI, KANJI_ALL, KANJI_EXTRA, KANJI_MAP, type Kanji };

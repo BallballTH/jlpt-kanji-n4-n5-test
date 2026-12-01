@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { KANJI } from "@/lib/kanji-data";
+import { KANJI_ALL, KANJI_EXTRA, LEVEL_GROUP_LABEL, isCore, levelGroup, levelLabel, type LevelGroup } from "@/lib/kanji-data";
 import { normReading } from "@/lib/kana";
 import { status, strength, STATUS_LABEL, type Status, type StatsMap, type Track } from "@/lib/memory";
 import type { Tag } from "@/lib/repo";
@@ -24,7 +24,7 @@ type Sort = "order" | "weak" | "strokes";
 export function KanjiBrowser({ stats, kanjiTags, tags, thOverrides, initialTag, now }: Props) {
   const router = useRouter();
   const [q, setQ] = useState("");
-  const [levels, setLevels] = useState<number[]>([5, 4]);
+  const [levels, setLevels] = useState<LevelGroup[]>([5, 4, 0]);
   const [tagId, setTagId] = useState<number | null>(initialTag);
   const [track, setTrack] = useState<Track | "both">("both");
   const [statuses, setStatuses] = useState<Status[]>([]);
@@ -36,14 +36,14 @@ export function KanjiBrowser({ stats, kanjiTags, tags, thOverrides, initialTag, 
 
   const rows = useMemo(() => {
     const term = q.trim().toLowerCase();
-    const list = KANJI.map((k) => {
+    const list = KANJI_ALL.map((k) => {
       const m = strength(stats[k.char]?.meaning, now);
       const r = strength(stats[k.char]?.reading, now);
       const sm = status(stats[k.char]?.meaning, now);
       const sr = status(stats[k.char]?.reading, now);
       return { k, th: thOverrides[k.char] || k.th, m, r, sm, sr };
     }).filter(({ k, th, sm, sr }) => {
-      if (!levels.includes(k.level)) return false;
+      if (!levels.includes(levelGroup(k.level))) return false;
       if (tagId && !(kanjiTags[k.char] ?? []).includes(tagId)) return false;
       if (statuses.length) {
         const ss = track === "meaning" ? [sm] : track === "reading" ? [sr] : [sm, sr];
@@ -82,7 +82,7 @@ export function KanjiBrowser({ stats, kanjiTags, tags, thOverrides, initialTag, 
         <div>
           <h1 className="text-2xl font-semibold">คันจิ</h1>
           <p className="text-muted text-sm">
-            {rows.length} / {KANJI.length} ตัว
+            {rows.length} / {KANJI_ALL.length} ตัว
           </p>
         </div>
         <div className="flex gap-2 flex-wrap">
@@ -109,9 +109,10 @@ export function KanjiBrowser({ stats, kanjiTags, tags, thOverrides, initialTag, 
           onChange={(e) => setQ(e.target.value)}
         />
         <div className="flex flex-wrap gap-2 items-center text-sm">
-          {[5, 4].map((lv) => (
+          {([5, 4, 0] as const).map((lv) => (
             <button key={lv} className="chip" data-on={levels.includes(lv)} onClick={() => setLevels(toggle(levels, lv))}>
-              N{lv}
+              {LEVEL_GROUP_LABEL[lv]}
+              {lv === 0 && <span className="opacity-60 text-xs">({KANJI_EXTRA.length})</span>}
             </button>
           ))}
           <span className="w-px h-5 bg-line mx-1" />
@@ -180,7 +181,7 @@ export function KanjiBrowser({ stats, kanjiTags, tags, thOverrides, initialTag, 
           const inner = (
             <>
               <div className="flex justify-between text-[10px] text-muted">
-                <span>N{k.level}</span>
+                <span className={isCore(k) ? "" : "text-kin"}>{levelLabel(k.level)}</span>
                 {(kanjiTags[k.char] ?? []).length > 0 && (
                   <span className="flex gap-0.5">
                     {(kanjiTags[k.char] ?? []).slice(0, 4).map((id) => (
@@ -206,12 +207,12 @@ export function KanjiBrowser({ stats, kanjiTags, tags, thOverrides, initialTag, 
                 else s.add(k.char);
                 setSelected(s);
               }}
-              className={`card p-2.5 text-left transition ${isSel ? "ring-2 ring-shu" : ""}`}
+              className={`card p-2.5 text-left transition ${isSel ? "ring-2 ring-shu" : ""} ${isCore(k) ? "" : "border-dashed"}`}
             >
               {inner}
             </button>
           ) : (
-            <Link key={k.char} href={`/kanji/${encodeURIComponent(k.char)}`} className="card p-2.5 hover:-translate-y-0.5 transition">
+            <Link key={k.char} href={`/kanji/${encodeURIComponent(k.char)}`} className={`card p-2.5 hover:-translate-y-0.5 transition ${isCore(k) ? "" : "border-dashed"}`}>
               {inner}
             </Link>
           );

@@ -8,6 +8,8 @@ import type { Question } from "@/lib/quiz";
 import type { StatsMap, TrackStat } from "@/lib/memory";
 import type { Tag } from "@/lib/repo";
 import { PosChips } from "./Pos";
+import { POS_CLASS_LABEL, POS_ORDER, type PosClass } from "@/lib/pos";
+import { KANJI_EXTRA, LEVEL_GROUP_LABEL } from "@/lib/kanji-data";
 import { fmtDays, strengthColor } from "@/lib/ui";
 
 type Props = {
@@ -18,6 +20,7 @@ type Props = {
   char: string | null;
   word: string | null;
   types: string | null;
+  pos: string | null;
   setInfo: { ref: string; kind: "kanji" | "vocab"; label: string; keys: string[] } | null;
   autoGo: boolean;
   tag: number | null;
@@ -72,6 +75,8 @@ export function QuizApp(props: Props) {
     if (props.tag) base.tagIds = [props.tag];
     const t = (props.types ?? "").split(",").filter((x): x is QType => ALL_TYPES.includes(x as QType));
     if (t.length) base.types = t;
+    const pos = (props.pos ?? "").split(",").filter((x): x is PosClass => POS_ORDER.includes(x as PosClass));
+    if (pos.length) base.pos = pos;
     if (props.setInfo) {
       // a study set: every item of the set, all of them, in random order
       Object.assign(base, {
@@ -87,7 +92,7 @@ export function QuizApp(props: Props) {
       });
     }
     return base;
-  }, [props.preset, props.tag, props.types, props.setInfo]);
+  }, [props.preset, props.tag, props.types, props.pos, props.setInfo]);
 
   const [cfg, setCfg] = useState<QuizConfig>(initial);
 
@@ -275,10 +280,29 @@ export function QuizApp(props: Props) {
           </div>
         </Field>
 
+        {cfg.types.includes("vocab") && (
+          <Field label="ชนิดคำ (โจทย์คำศัพท์ · ไม่เลือก = ทั้งหมด)">
+            <div className="flex flex-wrap gap-2">
+              {POS_ORDER.map((c) => (
+                <Chip
+                  key={c}
+                  on={!!cfg.pos?.includes(c)}
+                  onClick={() => {
+                    const cur = cfg.pos ?? [];
+                    set({ pos: cur.includes(c) ? cur.filter((x) => x !== c) : [...cur, c] });
+                  }}
+                >
+                  {POS_CLASS_LABEL[c]}
+                </Chip>
+              ))}
+            </div>
+          </Field>
+        )}
+
         <div className="grid sm:grid-cols-2 gap-5">
           <Field label="ระดับ">
-            <div className="flex gap-2">
-              {([5, 4] as const).map((lv) => (
+            <div className="flex flex-wrap gap-2">
+              {([5, 4, 0] as const).map((lv) => (
                 <Chip
                   key={lv}
                   on={cfg.levels.includes(lv)}
@@ -286,10 +310,14 @@ export function QuizApp(props: Props) {
                     set({ levels: cfg.levels.includes(lv) ? cfg.levels.filter((x) => x !== lv) : [...cfg.levels, lv] })
                   }
                 >
-                  N{lv}
+                  {lv === 0 ? "คันจินอก N5–N4" : LEVEL_GROUP_LABEL[lv]}
+                  {lv === 0 && <span className="opacity-60 text-xs">{KANJI_EXTRA.length}</span>}
                 </Chip>
               ))}
             </div>
+            {cfg.levels.includes(0) && (
+              <p className="text-xs text-muted mt-1.5">คันจินอกลิสต์ถามผ่านคำศัพท์ N5–N4 ที่มีตัวนั้น (ใช้กับโจทย์คันจิเท่านั้น)</p>
+            )}
           </Field>
           <Field label="หมวดหมู่ (ไม่เลือก = ทั้งหมด)">
             {props.tags.length === 0 ? (
@@ -607,6 +635,7 @@ function Player({
               <div className="text-sm space-y-0.5 min-w-0">
                 <p>
                   <b>{q.explain.th}</b> <span className="text-muted">· {q.explain.en}</span>
+                  {q.explain.lvLabel && <LvTag lv={q.explain.lvLabel} />}
                 </p>
                 {q.explain.ety && <EtyLine ety={q.explain.ety} />}
                 {q.explain.examples && q.explain.examples.length > 0 && (
@@ -799,6 +828,11 @@ function ResultView({
   );
 }
 
+/** marks a kanji beyond the N5/N4 list */
+function LvTag({ lv }: { lv: string }) {
+  return <span className="ml-1.5 text-[10px] px-1.5 py-px rounded bg-kin/15 text-kin align-middle whitespace-nowrap">{lv} · นอกลิสต์</span>;
+}
+
 /** the rest of the word's kanji, one compact line each */
 function OtherKanji({ others }: { others: NonNullable<Question["explain"]["others"]> }) {
   // long words on a phone: two columns of kanji + meaning, mnemonics only on bigger screens
@@ -821,6 +855,7 @@ function OtherKanji({ others }: { others: NonNullable<Question["explain"]["other
           {o.th ? (
             <div className="text-xs min-w-0">
               <b>{o.th}</b> <span className="text-muted max-sm:hidden">· {o.en}</span>
+              {o.lv && <LvTag lv={o.lv} />}
               {o.mnemo && (
                 <span className={`block text-muted ${many ? "max-sm:hidden" : ""}`}>
                   <span className="text-kin font-semibold">ช่วยจำ</span> {o.mnemo}
@@ -828,7 +863,7 @@ function OtherKanji({ others }: { others: NonNullable<Question["explain"]["other
               )}
             </div>
           ) : (
-            <span className="text-xs text-muted">นอกลิสต์ N5–N4</span>
+            <span className="text-xs text-muted">ไม่มีข้อมูล</span>
           )}
         </li>
       ))}

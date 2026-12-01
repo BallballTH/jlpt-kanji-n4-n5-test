@@ -7,12 +7,15 @@ import { accuracy, dueAt, status, strength, STATUS_LABEL, type Status, type Stat
 import type { Note } from "@/lib/repo";
 import { STATUS_COLOR, fmtDays, pct, strengthColor } from "@/lib/ui";
 import { saveVocabNote } from "@/app/actions";
-import { posClass, posShort, POS_CLASS_LABEL, type PosClass } from "@/lib/pos";
+import { posClass, posShort, POS_CLASS_LABEL, POS_ORDER, VERB_SUB, type PosClass, type VerbSub } from "@/lib/pos";
 import { PosChips } from "./Pos";
 
 type Props = { stats: StatsMap; notes: Record<string, Note>; initialQuery: string; now: number };
 type Sort = "order" | "weak" | "kana";
 const PAGE = 120;
+
+const classCount = Object.fromEntries(POS_ORDER.map((c) => [c, 0])) as Record<PosClass, number>;
+for (const w of VOCAB) classCount[posClass(w.p)]++;
 
 function toHira(s: string) {
   return [...s].map((c) => (c >= "ァ" && c <= "ヶ" ? String.fromCharCode(c.charCodeAt(0) - 0x60) : c)).join("");
@@ -23,7 +26,8 @@ export function VocabBrowser({ stats, notes, initialQuery, now }: Props) {
   const [levels, setLevels] = useState<number[]>([5, 4]);
   const [statuses, setStatuses] = useState<Status[]>([]);
   const [kind, setKind] = useState<"all" | "kanji" | "kana">("all");
-  const [classes, setClasses] = useState<PosClass[]>([]);
+  const [cls, setCls] = useState<PosClass | "all">("all");
+  const [vsub, setVsub] = useState<VerbSub[]>([]);
   const [sort, setSort] = useState<Sort>("order");
   const [limit, setLimit] = useState(PAGE);
   const [open, setOpen] = useState<string | null>(null);
@@ -42,7 +46,15 @@ export function VocabBrowser({ stats, notes, initialQuery, now }: Props) {
       if (statuses.length && !statuses.includes(s)) return false;
       if (kind === "kanji" && !w.k.length) return false;
       if (kind === "kana" && w.k.length) return false;
-      if (classes.length && !classes.includes(posClass(w.p))) return false;
+      if (cls !== "all" && posClass(w.p) !== cls) return false;
+      if (cls === "verb" && vsub.length) {
+        // OR inside a family (group 1/2/3, 自/他), AND between the two families
+        const p = w.p ?? [];
+        const groups = vsub.filter((v) => v.startsWith("g"));
+        const trans = vsub.filter((v) => !v.startsWith("g"));
+        if (groups.length && !groups.some((v) => VERB_SUB[v].test(p))) return false;
+        if (trans.length && !trans.some((v) => VERB_SUB[v].test(p))) return false;
+      }
       if (term) {
         const th = localTh[vocabKey(w)] ?? notes[vocabKey(w)]?.meaning_th ?? w.th;
         const hay = [w.w, toHira(w.r), ...(w.ra ?? []), th, w.g].join(" ").toLowerCase();
@@ -53,7 +65,7 @@ export function VocabBrowser({ stats, notes, initialQuery, now }: Props) {
     if (sort === "weak") list.sort((a, b) => (a.str ?? -1) - (b.str ?? -1));
     if (sort === "kana") list.sort((a, b) => toHira(a.w.r).localeCompare(toHira(b.w.r), "ja"));
     return list;
-  }, [q, levels, statuses, kind, classes, sort, stats, notes, localTh, now]);
+  }, [q, levels, statuses, kind, cls, vsub, sort, stats, notes, localTh, now]);
 
   const toggle = <T,>(arr: T[], v: T) => (arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v]);
   const counts = useMemo(() => {
@@ -61,6 +73,8 @@ export function VocabBrowser({ stats, notes, initialQuery, now }: Props) {
     for (const w of VOCAB) c[status(stats[vocabKey(w)]?.vocab, now)]++;
     return c;
   }, [stats, now]);
+
+  const posParam = cls === "all" ? "" : `&pos=${cls}`;
 
   return (
     <div className="space-y-4">
@@ -72,14 +86,46 @@ export function VocabBrowser({ stats, notes, initialQuery, now }: Props) {
           </p>
         </div>
         <div className="flex gap-2">
-          <Link href="/quiz?preset=due&types=vocab" className="btn btn-shu">
-            ทวนคำศัพท์
+          <Link href={`/quiz?preset=due&types=vocab${posParam}`} className="btn btn-shu">
+            ทวน{cls === "all" ? "คำศัพท์" : POS_CLASS_LABEL[cls]}
           </Link>
-          <Link href="/quiz?preset=new&types=vocab" className="btn btn-primary">
+          <Link href={`/quiz?preset=new&types=vocab${posParam}`} className="btn btn-primary">
             คำใหม่
           </Link>
         </div>
       </div>
+
+      {/* part-of-speech tabs */}
+      <div className="-mx-4 px-4 overflow-x-auto no-scrollbar">
+        <div className="flex gap-1.5 w-max">
+          {(["all", ...POS_ORDER] as const).map((c) => (
+            <button
+              key={c}
+              onClick={() => {
+                setCls(c);
+                setVsub([]);
+                setLimit(PAGE);
+              }}
+              className={`px-3 py-1.5 rounded-xl text-sm whitespace-nowrap border transition ${
+                cls === c ? "bg-ink text-card border-ink" : "bg-card border-line text-muted hover:text-ink"
+              }`}
+            >
+              {c === "all" ? "ทั้งหมด" : POS_CLASS_LABEL[c]}
+              <span className="ml-1 text-xs opacity-60">{c === "all" ? VOCAB.length : classCount[c]}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+      {cls === "verb" && (
+        <div className="flex flex-wrap gap-2 items-center text-sm -mt-1">
+          <span className="label">กริยา</span>
+          {(Object.keys(VERB_SUB) as VerbSub[]).map((v) => (
+            <button key={v} className="chip" data-on={vsub.includes(v)} onClick={() => setVsub(toggle(vsub, v))}>
+              {VERB_SUB[v].label}
+            </button>
+          ))}
+        </div>
+      )}
 
       <div className="card p-4 space-y-3">
         <input
@@ -114,14 +160,6 @@ export function VocabBrowser({ stats, notes, initialQuery, now }: Props) {
             <option value="kana">เรียงตาม あいうえお</option>
             <option value="weak">อ่อนสุดก่อน</option>
           </select>
-        </div>
-        <div className="flex flex-wrap gap-2 items-center text-sm">
-          <span className="label">ชนิดคำ</span>
-          {(Object.keys(POS_CLASS_LABEL) as PosClass[]).map((c) => (
-            <button key={c} className="chip" data-on={classes.includes(c)} onClick={() => setClasses(toggle(classes, c))}>
-              {POS_CLASS_LABEL[c]}
-            </button>
-          ))}
         </div>
         <div className="flex flex-wrap gap-2 items-center text-sm">
           {(["new", "due", "learning", "mastered"] as Status[]).map((s) => (

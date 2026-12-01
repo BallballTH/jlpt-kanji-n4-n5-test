@@ -2,6 +2,7 @@
 import {
   ALL_WORDS_BY_KANJI,
   KANJI,
+  KANJI_ALL,
   KANJI_MAP,
   VOCAB,
   VOCAB_BY_KEY,
@@ -16,6 +17,10 @@ import { QTYPE_TRACK, type PoolItem, type QType } from "./pool";
 import { posClass } from "./pos";
 import { etySummary, type Part } from "./etymology";
 import type { Track } from "./memory";
+import { isCore, levelGroup, levelLabel } from "./kanji-data";
+
+/** look-alike pool: exam kanji stay among exam kanji; kanji beyond N4 may mix with everything */
+const poolFor = (k: Kanji) => (isCore(k) ? KANJI : KANJI_ALL);
 
 export type Option = { label: string; sub?: string };
 
@@ -48,7 +53,9 @@ export type Question = {
     /** components / origin / mnemonic (kanji questions) */
     ety?: { parts: Part[]; type: string; origin: string; mnemo: string };
     /** the word's kanji: all of them (vocab) or the ones besides the asked kanji (reading / 表記) */
-    others?: { c: string; th?: string; en?: string; mnemo?: string }[];
+    others?: { c: string; th?: string; en?: string; mnemo?: string; lv?: string }[];
+    /** level label for kanji beyond the N4 list ("N3", …) */
+    lvLabel?: string;
     /** example words containing the kanji (meaning questions) */
     examples?: { w: string; r: string; th: string }[];
   };
@@ -85,8 +92,10 @@ function examplesFor(char: string, thOf: (w: Word) => string, n = 3) {
 
 function meaningQuestion(k: Kanji, m: (c: string) => Meaning, thOf: (w: Word) => string): Question {
   const mine = m(k.char);
-  const sameLevel = shuffle(KANJI.filter((x) => x.char !== k.char && x.level === k.level));
-  const others = shuffle(KANJI.filter((x) => x.char !== k.char && x.level !== k.level));
+  const pool = poolFor(k);
+  const g = levelGroup(k.level);
+  const sameLevel = shuffle(pool.filter((x) => x.char !== k.char && levelGroup(x.level) === g));
+  const others = shuffle(pool.filter((x) => x.char !== k.char && levelGroup(x.level) !== g));
   const distract: Kanji[] = [];
   const seenTh = new Set([mine.th]);
   for (const x of [...sameLevel, ...others]) {
@@ -123,7 +132,8 @@ function otherKanji(word: string, self: string, m: (c: string) => Meaning) {
       continue;
     }
     const { th, en } = m(c);
-    out.push({ c, th, en, mnemo: etySummary(c)?.mnemo || undefined });
+    const k = KANJI_MAP.get(c)!;
+    out.push({ c, th, en, mnemo: etySummary(c)?.mnemo || undefined, lv: isCore(k) ? undefined : levelLabel(k.level) });
   }
   return out.length ? out : undefined;
 }
@@ -160,12 +170,13 @@ function readingQuestion(k: Kanji, m: (c: string) => Meaning): Question {
 /** kanji that share an on/kun reading stem with `k` — confusable for 表記 */
 function soundAlikes(k: Kanji): Kanji[] {
   const mine = new Set([...k.on, ...k.kun].map(normReading));
-  return KANJI.filter((x) => x.char !== k.char && [...x.on, ...x.kun].some((r) => mine.has(normReading(r))));
+  return poolFor(k).filter((x) => x.char !== k.char && [...x.on, ...x.kun].some((r) => mine.has(normReading(r))));
 }
 
 function writingQuestion(k: Kanji, m: (c: string) => Meaning): Question {
   const w = pickWord(k.char);
-  const candidates = [...shuffle(soundAlikes(k)), ...shuffle(KANJI.filter((x) => x.level === k.level))];
+  const g = levelGroup(k.level);
+  const candidates = [...shuffle(soundAlikes(k)), ...shuffle(poolFor(k).filter((x) => levelGroup(x.level) === g))];
   const wrong: string[] = [];
   for (const x of candidates) {
     if (wrong.length >= 3) break;
@@ -276,6 +287,7 @@ export function buildQuestions(
     const q =
       it.type === "meaning" ? meaningQuestion(k, m, thOf) : it.type === "reading" ? readingQuestion(k, m) : writingQuestion(k, m);
     q.track = QTYPE_TRACK[it.type];
+    if (!isCore(k)) q.explain.lvLabel = levelLabel(k.level);
     out.push(q);
   }
   return out;

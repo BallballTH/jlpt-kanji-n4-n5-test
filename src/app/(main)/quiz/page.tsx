@@ -23,6 +23,7 @@ export default async function QuizPage({ searchParams }: { searchParams: Promise
       char={sp.char ?? null}
       word={sp.word ?? null}
       types={sp.types ?? null}
+      pos={sp.pos ?? null}
       setInfo={setInfo}
       autoGo={sp.go === "1"}
       tag={sp.tag ? Number(sp.tag) : null}
