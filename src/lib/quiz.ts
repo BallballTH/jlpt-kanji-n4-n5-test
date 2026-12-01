@@ -47,7 +47,7 @@ export type Question = {
     wordTh?: string;
     /** components / origin / mnemonic (kanji questions) */
     ety?: { parts: Part[]; type: string; origin: string; mnemo: string };
-    /** the other kanji in the word (reading / 表記 questions) */
+    /** the word's kanji: all of them (vocab) or the ones besides the asked kanji (reading / 表記) */
     others?: { c: string; th?: string; en?: string; mnemo?: string }[];
     /** example words containing the kanji (meaning questions) */
     examples?: { w: string; r: string; th: string }[];
@@ -113,7 +113,7 @@ function meaningQuestion(k: Kanji, m: (c: string) => Meaning, thOf: (w: Word) =>
 
 /** the word's other kanji, with meaning and mnemonic when they are in our N5–N4 list */
 function otherKanji(word: string, self: string, m: (c: string) => Meaning) {
-  const seen = new Set<string>([self]);
+  const seen = new Set<string>(self ? [self] : []);
   const out: NonNullable<Question["explain"]["others"]> = [];
   for (const c of word) {
     if (seen.has(c) || !/\p{Script=Han}/u.test(c)) continue;
@@ -205,7 +205,7 @@ function wordClass(w: Word): string {
   return c;
 }
 
-function vocabQuestion(w: Word, key: string, thOf: (w: Word) => string): Question {
+function vocabQuestion(w: Word, key: string, thOf: (w: Word) => string, m: (c: string) => Meaning): Question {
   const cls = wordClass(w);
   const mine = thOf(w);
   const same = shuffle(VOCAB.filter((x) => x !== w && wordClass(x) === cls));
@@ -236,7 +236,16 @@ function vocabQuestion(w: Word, key: string, thOf: (w: Word) => string): Questio
     highlight: [],
     options: opts.map((x) => ({ label: thOf(x) })),
     answer: opts.indexOf(w),
-    explain: { word: w.w, reading: readings === w.w ? undefined : readings, gloss: w.g, th: mine, en: "", level: w.lv, pos: w.p },
+    explain: {
+      word: w.w,
+      reading: readings === w.w ? undefined : readings,
+      gloss: w.g,
+      th: mine,
+      en: "",
+      level: w.lv,
+      pos: w.p,
+      others: otherKanji(w.w, "", m),
+    },
   };
 }
 
@@ -255,7 +264,7 @@ export function buildQuestions(
     if (it.type === "vocab") {
       const w = VOCAB_BY_KEY.get(it.char);
       if (!w) continue;
-      const q = vocabQuestion(w, it.char, thOf);
+      const q = vocabQuestion(w, it.char, thOf, m);
       const note = notes[it.char];
       if (note) q.explain.note = note;
       out.push(q);

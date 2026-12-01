@@ -594,6 +594,8 @@ function Player({
                   <b>{q.explain.th}</b>
                   <PosChips p={q.explain.pos} size="xs" />
                 </div>
+                {q.explain.gloss && <p className="text-xs text-muted truncate max-sm:hidden">{q.explain.gloss}</p>}
+                {q.explain.others && <OtherKanji others={q.explain.others} />}
                 {q.explain.note && <p className="text-xs bg-kin/10 text-ink rounded px-2 py-1 mt-1">📝 {q.explain.note}</p>}
                 {stat && <p className="text-xs text-muted max-sm:hidden">ความจำจะลดครึ่งใน {fmtDays(stat.halfLife)}</p>}
               </div>
@@ -799,8 +801,14 @@ function ResultView({
 
 /** the rest of the word's kanji, one compact line each */
 function OtherKanji({ others }: { others: NonNullable<Question["explain"]["others"]> }) {
+  // long words on a phone: two columns of kanji + meaning, mnemonics only on bigger screens
+  const many = others.length >= 3;
   return (
-    <ul className="pt-1 mt-1 border-t border-dashed border-line space-y-0.5">
+    <ul
+      className={`pt-1 mt-1 border-t border-dashed border-line ${
+        many ? "max-sm:grid max-sm:grid-cols-2 max-sm:gap-x-3 max-sm:gap-y-1 sm:space-y-0.5" : "space-y-0.5"
+      }`}
+    >
       {others.map((o) => (
         <li key={o.c} className="flex gap-2 items-start min-w-0">
           {o.th ? (
@@ -814,7 +822,7 @@ function OtherKanji({ others }: { others: NonNullable<Question["explain"]["other
             <div className="text-xs min-w-0">
               <b>{o.th}</b> <span className="text-muted max-sm:hidden">· {o.en}</span>
               {o.mnemo && (
-                <span className="block text-muted">
+                <span className={`block text-muted ${many ? "max-sm:hidden" : ""}`}>
                   <span className="text-kin font-semibold">ช่วยจำ</span> {o.mnemo}
                 </span>
               )}
