@@ -1,5 +1,6 @@
 import { KANJI, KANJI_ALL, KANJI_EXTRA, KANJI_MAP, type Kanji } from "./kanji-data";
 import wordsJson from "@/data/words.json";
+import glossThJson from "@/data/gloss_th.json";
 
 export type Word = {
   id: number;
@@ -16,6 +17,13 @@ export type Word = {
 };
 
 export const WORDS = wordsJson as Word[];
+
+/** every sense of a vocabulary word in Thai, in JMdict order (words with a single sense use `th`) */
+const GLOSS_TH = glossThJson as Record<string, string>;
+export function glossTh(w: Word): string[] {
+  const g = w.lv ? GLOSS_TH[w.w] : undefined;
+  return g ? g.split(" / ") : w.th ? [w.th] : [];
+}
 
 export const WORD_MAP = new Map(WORDS.map((w) => [w.id, w]));
 

@@ -3,6 +3,7 @@
 Inputs (all in scripts/):
   etymology_raw.json  — merged Make Me a Hanzi (LGPL) + Kanji alive radicals (CC BY 4.0) per kanji
   ety_th.tsv          — Thai: char, parts (comp=meaning=S|P|F;...), type, origin, mnemonic
+  ety_th_extra.tsv    — the same for the kanji beyond the N4 list (src/data/kanji_extra.json)
   kanjivg/<hex>.svg   — KanjiVG (CC BY-SA 3.0) stroke data, https://kanjivg.tagaini.net
 
 usage: python build_etymology.py   (run inside scripts/)
@@ -15,11 +16,11 @@ SVG = '{http://www.w3.org/2000/svg}'
 KVG = '{http://kanjivg.tagaini.net}'
 
 raw = {x['c']: x for x in json.load(open('etymology_raw.json', encoding='utf8'))}
-kanji = json.load(open('../src/data/kanji.json', encoding='utf8'))
+kanji = json.load(open('../src/data/kanji.json', encoding='utf8')) + json.load(open('../src/data/kanji_extra.json', encoding='utf8'))
 th_mean = {k['char']: k['th'] for k in kanji}
 
 rows = {}
-for line in open('ety_th.tsv', encoding='utf8'):
+for line in [*open('ety_th.tsv', encoding='utf8'), *open('ety_th_extra.tsv', encoding='utf8')]:
     line = line.rstrip('\n')
     if not line:
         continue
@@ -70,6 +71,14 @@ LAYOUT = {'⿰': 'ซ้าย-ขวา', '⿱': 'บน-ล่าง', '⿲': 
           '⿵': 'ครอบจากบน', '⿶': 'รองรับจากล่าง', '⿷': 'ครอบจากซ้าย', '⿸': 'คลุมซ้ายบน', '⿹': 'คลุมขวาบน',
           '⿺': 'รองซ้ายล่าง', '⿻': 'ซ้อนทับ'}
 
+def radical_char(r):
+    """Kanji alive writes side-forms with private-use code points (its own font); use Make Me a Hanzi's then"""
+    c = r.get('rad')
+    if c and '\ue000' <= c[0] <= '\uf8ff':
+        return r.get('mrad') or c
+    return c
+
+
 out = {}
 for k in kanji:
     c = k['char']
@@ -81,7 +90,7 @@ for k in kanji:
         **t,
         'layout': LAYOUT.get((r.get('dec') or ' ')[0], ''),
         'trad': r.get('trad'),
-        'radical': {'c': r.get('rad'), 'name': r.get('rad_name'), 'en': r.get('rad_meaning'), 'pos': r.get('rad_pos')},
+        'radical': {'c': radical_char(r), 'name': r.get('rad_name'), 'en': r.get('rad_meaning'), 'pos': r.get('rad_pos')},
         'groups': groups,
         'strokes': strokes,
         'comps': comps,

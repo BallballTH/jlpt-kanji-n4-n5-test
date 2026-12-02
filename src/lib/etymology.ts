@@ -1,6 +1,6 @@
 /** Kanji components, origin (ที่มาจริง) and mnemonic (ช่วยจำ). Data: scripts/build_etymology.py */
 import etyJson from "@/data/etymology.json";
-import { KANJI } from "./kanji-data";
+import { KANJI_ALL } from "./kanji-data";
 
 export type Part = { c: string; th: string; role: "S" | "P" | "F" };
 export type Etymology = {
@@ -49,7 +49,7 @@ export const norm = (s: string | null | undefined) => (s ?? "").normalize("NFKC"
 
 /** component -> kanji that contain it */
 export const COMP_INDEX = new Map<string, string[]>();
-for (const k of KANJI) {
+for (const k of KANJI_ALL) {
   for (const c of ETY[k.char]?.comps ?? []) {
     const key = norm(c);
     if (!COMP_INDEX.has(key)) COMP_INDEX.set(key, []);
@@ -72,8 +72,8 @@ const BASIC: Record<string, string> = {
 
 /** Thai meaning for a component: basic list, then the kanji's own meaning, then our parts data */
 export const COMP_TH = new Map<string, string>(Object.entries(BASIC));
-for (const k of KANJI) if (!COMP_TH.has(k.char)) COMP_TH.set(k.char, k.th.split(",")[0]);
-for (const k of KANJI) {
+for (const k of KANJI_ALL) if (!COMP_TH.has(k.char)) COMP_TH.set(k.char, k.th.split(",")[0]);
+for (const k of KANJI_ALL) {
   for (const p of ETY[k.char]?.parts ?? []) {
     const key = norm(p.c);
     if (!COMP_TH.has(key) && !/^\(/.test(p.th)) COMP_TH.set(key, p.th);

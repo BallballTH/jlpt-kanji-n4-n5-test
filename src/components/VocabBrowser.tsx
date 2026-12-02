@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState, useTransition } from "react";
-import { KANJI_MAP, VOCAB, vocabKey, type Word } from "@/lib/data";
+import { KANJI_MAP, VOCAB, glossTh, vocabKey, type Word } from "@/lib/data";
 import { accuracy, dueAt, status, strength, STATUS_LABEL, type Status, type StatsMap } from "@/lib/memory";
 import type { Note } from "@/lib/repo";
 import { STATUS_COLOR, fmtDays, pct, strengthColor } from "@/lib/ui";
@@ -57,7 +57,7 @@ export function VocabBrowser({ stats, notes, initialQuery, now }: Props) {
       }
       if (term) {
         const th = localTh[vocabKey(w)] ?? notes[vocabKey(w)]?.meaning_th ?? w.th;
-        const hay = [w.w, toHira(w.r), ...(w.ra ?? []), th, w.g].join(" ").toLowerCase();
+        const hay = [w.w, toHira(w.r), ...(w.ra ?? []), th, w.g, ...glossTh(w)].join(" ").toLowerCase();
         if (!hay.includes(term)) return false;
       }
       return true;
@@ -272,6 +272,16 @@ function WordDetail(props: {
         </div>
       </div>
       <PosChips p={w.p} />
+      {glossTh(w).length > 1 && (
+        <div>
+          <p className="label">ความหมายทั้งหมด</p>
+          <ol className="text-sm list-decimal pl-5">
+            {glossTh(w).map((t, i) => (
+              <li key={i}>{t}</li>
+            ))}
+          </ol>
+        </div>
+      )}
       {w.g && <p className="text-xs text-muted">EN: {w.g}</p>}
       {w.k.length > 0 && (
         <div className="flex gap-1 flex-wrap items-center">

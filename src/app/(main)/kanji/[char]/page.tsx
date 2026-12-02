@@ -1,7 +1,7 @@
 import { requestNow } from "@/lib/time";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ALL_WORDS_BY_KANJI, KANJI_ALL, KANJI_MAP, WORD_MAP } from "@/lib/data";
+import { ALL_WORDS_BY_KANJI, KANJI_ALL, KANJI_MAP, WORD_MAP, glossTh } from "@/lib/data";
 import { isCore, levelLabel } from "@/lib/kanji-data";
 import { accuracy, dueAt, status, strength, STATUS_LABEL, TRACKS, type Track } from "@/lib/memory";
 import { snapshot } from "@/lib/repo";
@@ -162,8 +162,12 @@ export default async function KanjiDetail({ params }: { params: Promise<{ char: 
               <span className="text-xs px-1.5 rounded bg-ink/5 text-muted">{w.lv ? `N${w.lv}` : "common"}</span>
               {w.p && <span className="jp text-[11px] text-ai">{posShort(w.p)}</span>}
               <span className="text-sm truncate basis-full sm:basis-auto sm:flex-1">
-                {w.th && <b className="font-medium mr-2">{w.th}</b>}
-                <span className="text-muted">{w.g}</span>
+                {glossTh(w).length > 1 ? (
+                  <b className="font-medium mr-2">{glossTh(w).join(" / ")}</b>
+                ) : (
+                  w.th && <b className="font-medium mr-2">{w.th}</b>
+                )}
+                <span className="text-muted text-xs">{w.g}</span>
               </span>
             </li>
           ))}

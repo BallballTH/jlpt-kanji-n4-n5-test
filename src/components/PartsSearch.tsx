@@ -57,7 +57,7 @@ export function PartsSearch({ comps, kanji, initial }: { comps: Comp[]; kanji: K
                 </span>
                 <span className="min-w-0 text-sm">
                   <span className="font-medium">{k.th}</span>
-                  <span className="text-xs text-muted ml-2">N{k.level}</span>
+                  <span className={`text-xs ml-2 ${k.level >= 4 ? "text-muted" : "text-kin"}`}>{k.level > 0 ? `N${k.level}` : "นอก JLPT"}</span>
                   <span className="jp text-xs text-muted block">{k.on.join("、")}</span>
                   <span className="block text-xs text-muted truncate">{k.mnemo}</span>
                 </span>

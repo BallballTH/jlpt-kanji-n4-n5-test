@@ -622,7 +622,8 @@ function Player({
                   <b>{q.explain.th}</b>
                   <PosChips p={q.explain.pos} size="xs" />
                 </div>
-                {q.explain.gloss && <p className="text-xs text-muted truncate max-sm:hidden">{q.explain.gloss}</p>}
+                {q.explain.glossTh && <SensesTh senses={q.explain.glossTh} />}
+                {q.explain.gloss && <p className="text-[11px] text-muted/80 truncate max-sm:hidden">{q.explain.gloss}</p>}
                 {q.explain.others && <OtherKanji others={q.explain.others} />}
                 {q.explain.note && <p className="text-xs bg-kin/10 text-ink rounded px-2 py-1 mt-1">📝 {q.explain.note}</p>}
                 {stat && <p className="text-xs text-muted max-sm:hidden">ความจำจะลดครึ่งใน {fmtDays(stat.halfLife)}</p>}
@@ -664,7 +665,8 @@ function Player({
                   </p>
                 )}
                 {q.explain.pos && <PosChips p={q.explain.pos} size="xs" />}
-                {q.explain.gloss && !q.explain.wordTh && <p className="text-muted text-xs truncate">{q.explain.gloss}</p>}
+                {q.explain.glossTh && <SensesTh senses={q.explain.glossTh} />}
+                {q.explain.gloss && !q.explain.wordTh && !q.explain.glossTh && <p className="text-muted text-xs truncate">{q.explain.gloss}</p>}
                 {q.explain.others && <OtherKanji others={q.explain.others} />}
                 {q.explain.note && <p className="text-xs bg-kin/10 text-ink rounded px-2 py-1 mt-1">📝 {q.explain.note}</p>}
                 {stat && (
@@ -833,14 +835,32 @@ function LvTag({ lv }: { lv: string }) {
   return <span className="ml-1.5 text-[10px] px-1.5 py-px rounded bg-kin/15 text-kin align-middle whitespace-nowrap">{lv} · นอกลิสต์</span>;
 }
 
-/** the rest of the word's kanji, one compact line each */
+/** one line of components: = 女 ผู้หญิง + 市 ตลาด·เสียง (meaning part red, sound part blue) */
+function PartsLine({ parts }: { parts: { c: string; th: string; role: string }[] }) {
+  if (!parts.length) return null;
+  return (
+    <span>
+      <span className="text-muted">= </span>
+      {parts.map((p, i) => (
+        <span key={i}>
+          {i > 0 && <span className="text-muted"> + </span>}
+          <span className={`mincho text-sm ${p.role === "S" ? "text-shu" : p.role === "P" ? "text-ai" : ""}`}>{p.c}</span>
+          <span className="text-muted"> {p.th}</span>
+          {p.role === "P" && <span className="text-ai text-[10px]">·เสียง</span>}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+/** the word's kanji: meaning, components, mnemonic and (bigger screens) the real origin */
 function OtherKanji({ others }: { others: NonNullable<Question["explain"]["others"]> }) {
-  // long words on a phone: two columns of kanji + meaning, mnemonics only on bigger screens
+  // long words on a phone: two columns of kanji + meaning only
   const many = others.length >= 3;
   return (
     <ul
       className={`pt-1 mt-1 border-t border-dashed border-line ${
-        many ? "max-sm:grid max-sm:grid-cols-2 max-sm:gap-x-3 max-sm:gap-y-1 sm:space-y-0.5" : "space-y-0.5"
+        many ? "max-sm:grid max-sm:grid-cols-2 max-sm:gap-x-3 max-sm:gap-y-1 sm:space-y-1.5" : "space-y-1.5"
       }`}
     >
       {others.map((o) => (
@@ -850,16 +870,29 @@ function OtherKanji({ others }: { others: NonNullable<Question["explain"]["other
               {o.c}
             </Link>
           ) : (
-            <span className="mincho text-lg leading-none shrink-0">{o.c}</span>
+            <span className="mincho text-xl leading-none shrink-0 pt-0.5">{o.c}</span>
           )}
           {o.th ? (
-            <div className="text-xs min-w-0">
-              <b>{o.th}</b> <span className="text-muted max-sm:hidden">· {o.en}</span>
-              {o.lv && <LvTag lv={o.lv} />}
-              {o.mnemo && (
-                <span className={`block text-muted ${many ? "max-sm:hidden" : ""}`}>
-                  <span className="text-kin font-semibold">ช่วยจำ</span> {o.mnemo}
-                </span>
+            <div className="text-xs min-w-0 space-y-px">
+              <p>
+                <b>{o.th}</b> <span className="text-muted max-sm:hidden">· {o.en}</span>
+                {o.lv && <LvTag lv={o.lv} />}
+                {o.ety && <span className="jp text-[10px] text-muted ml-1.5 max-sm:hidden">{o.ety.type}</span>}
+              </p>
+              {o.ety && (
+                <div className={many ? "max-sm:hidden" : ""}>
+                  {o.ety.parts.length > 0 && (
+                    <p>
+                      <PartsLine parts={o.ety.parts} />
+                    </p>
+                  )}
+                  <p className="text-muted">
+                    <span className="text-kin font-semibold">ช่วยจำ</span> {o.ety.mnemo}
+                  </p>
+                  <p className="text-muted max-sm:hidden">
+                    <span className="text-ai font-semibold">ที่มา</span> {o.ety.origin}
+                  </p>
+                </div>
               )}
             </div>
           ) : (
@@ -867,7 +900,36 @@ function OtherKanji({ others }: { others: NonNullable<Question["explain"]["other
           )}
         </li>
       ))}
+      {!many && others.some((o) => o.ety) && (
+        <li className="sm:hidden">
+          <details className="text-xs text-muted">
+            <summary className="cursor-pointer">ที่มาจริงของแต่ละตัว</summary>
+            {others.map(
+              (o) =>
+                o.ety && (
+                  <p key={o.c}>
+                    <span className="mincho text-ink">{o.c}</span> <span className="jp">{o.ety.type}</span> · {o.ety.origin}
+                  </p>
+                ),
+            )}
+          </details>
+        </li>
+      )}
     </ul>
+  );
+}
+
+/** every Thai sense of the word: ① … ② … */
+function SensesTh({ senses }: { senses: string[] }) {
+  const n = "①②③④⑤⑥";
+  return (
+    <p className="text-xs">
+      {senses.map((t, i) => (
+        <span key={i} className="mr-2 inline-block">
+          <span className="text-muted">{n[i] ?? `${i + 1}.`}</span> {t}
+        </span>
+      ))}
+    </p>
   );
 }
 
@@ -876,14 +938,7 @@ function EtyLine({ ety }: { ety: NonNullable<Question["explain"]["ety"]> }) {
     <div className="space-y-0.5 pt-0.5">
       {ety.parts.length > 0 && (
         <p className="text-xs">
-          <span className="text-muted">= </span>
-          {ety.parts.map((p, i) => (
-            <span key={i}>
-              {i > 0 && <span className="text-muted"> + </span>}
-              <span className={`mincho text-base ${p.role === "S" ? "text-shu" : p.role === "P" ? "text-ai" : ""}`}>{p.c}</span>
-              <span className="text-muted"> {p.th}</span>
-            </span>
-          ))}
+          <PartsLine parts={ety.parts} />
         </p>
       )}
       <p className="text-xs bg-kin/10 rounded px-2 py-1">

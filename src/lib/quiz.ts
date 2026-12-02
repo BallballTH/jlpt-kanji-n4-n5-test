@@ -9,6 +9,7 @@ import {
   WORDS,
   WORDS_BY_KANJI,
   WORD_KEYS,
+  glossTh,
   type Kanji,
   type Word,
 } from "./data";
@@ -53,7 +54,9 @@ export type Question = {
     /** components / origin / mnemonic (kanji questions) */
     ety?: { parts: Part[]; type: string; origin: string; mnemo: string };
     /** the word's kanji: all of them (vocab) or the ones besides the asked kanji (reading / 表記) */
-    others?: { c: string; th?: string; en?: string; mnemo?: string; lv?: string }[];
+    others?: { c: string; th?: string; en?: string; lv?: string; ety?: ReturnType<typeof etySummary> }[];
+    /** every sense of the word in Thai (only when there is more than one) */
+    glossTh?: string[];
     /** level label for kanji beyond the N4 list ("N3", …) */
     lvLabel?: string;
     /** example words containing the kanji (meaning questions) */
@@ -120,6 +123,12 @@ function meaningQuestion(k: Kanji, m: (c: string) => Meaning, thOf: (w: Word) =>
   };
 }
 
+/** all Thai senses, only worth showing when there are several */
+const senses = (w: Word) => {
+  const g = glossTh(w);
+  return g.length > 1 ? g : undefined;
+};
+
 /** the word's other kanji, with meaning and mnemonic when they are in our N5–N4 list */
 function otherKanji(word: string, self: string, m: (c: string) => Meaning) {
   const seen = new Set<string>(self ? [self] : []);
@@ -133,7 +142,7 @@ function otherKanji(word: string, self: string, m: (c: string) => Meaning) {
     }
     const { th, en } = m(c);
     const k = KANJI_MAP.get(c)!;
-    out.push({ c, th, en, mnemo: etySummary(c)?.mnemo || undefined, lv: isCore(k) ? undefined : levelLabel(k.level) });
+    out.push({ c, th, en, ety: etySummary(c), lv: isCore(k) ? undefined : levelLabel(k.level) });
   }
   return out.length ? out : undefined;
 }
@@ -163,6 +172,7 @@ function readingQuestion(k: Kanji, m: (c: string) => Meaning): Question {
       wordTh: w.th || undefined,
       ety: etySummary(k.char),
       others: otherKanji(w.w, k.char, m),
+      glossTh: senses(w),
     },
   };
 }
@@ -204,6 +214,7 @@ function writingQuestion(k: Kanji, m: (c: string) => Meaning): Question {
       wordTh: w.th || undefined,
       ety: etySummary(k.char),
       others: otherKanji(w.w, k.char, m),
+      glossTh: senses(w),
     },
   };
 }
@@ -256,6 +267,7 @@ function vocabQuestion(w: Word, key: string, thOf: (w: Word) => string, m: (c: s
       level: w.lv,
       pos: w.p,
       others: otherKanji(w.w, "", m),
+      glossTh: senses(w),
     },
   };
 }
