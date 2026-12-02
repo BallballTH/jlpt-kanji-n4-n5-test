@@ -85,12 +85,15 @@ export function VocabBrowser({ stats, notes, initialQuery, now }: Props) {
             {rows.length} / {VOCAB.length} คำ · จำได้ดี {counts.mastered} · ต้องทวน {counts.due}
           </p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <Link href={`/quiz?preset=due&types=vocab${posParam}`} className="btn btn-shu">
             ทวน{cls === "all" ? "คำศัพท์" : POS_CLASS_LABEL[cls]}
           </Link>
           <Link href={`/quiz?preset=new&types=vocab${posParam}`} className="btn btn-primary">
             คำใหม่
+          </Link>
+          <Link href={`/quiz?preset=mix&types=both${posParam}`} className="btn btn-ghost" title="ต้องตอบถูกทั้งความหมายและคำอ่าน">
+            ความหมาย+อ่าน
           </Link>
         </div>
       </div>

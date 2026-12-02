@@ -26,6 +26,8 @@ const poolFor = (k: Kanji) => (isCore(k) ? KANJI : KANJI_ALL);
 export type Option = { label: string; sub?: string };
 
 export type Question = {
+  /** second set of choices ("both" questions: the reading); right only if both parts are right */
+  part2?: { options: { label: string }[]; answer: number };
   char: string;
   type: QType;
   track: Track;
@@ -272,6 +274,20 @@ function vocabQuestion(w: Word, key: string, thOf: (w: Word) => string, m: (c: s
   };
 }
 
+/** meaning AND reading of a vocabulary word, no furigana */
+function bothQuestion(w: Word, key: string, thOf: (w: Word) => string, m: (c: string) => Meaning): Question {
+  const q = vocabQuestion(w, key, thOf, m);
+  const avoid = [...(w.ra ?? []), ...WORDS.filter((x) => x.w === w.w && x.r !== w.r).map((x) => x.r)];
+  const others = WORDS.filter((x) => x.id !== w.id).map((x) => x.r);
+  const opts = shuffle([w.r, ...readingDistractors(w.r, others, avoid)]);
+  return {
+    ...q,
+    type: "both",
+    promptReading: undefined,
+    part2: { options: opts.map((label) => ({ label })), answer: opts.indexOf(w.r) },
+  };
+}
+
 export function buildQuestions(
   items: PoolItem[],
   thOverrides: Record<string, string | null>,
@@ -284,10 +300,10 @@ export function buildQuestions(
   const thOf = (w: Word) => thOverrides[`v:${w.w}`] || w.th;
   const out: Question[] = [];
   for (const it of items) {
-    if (it.type === "vocab") {
+    if (it.type === "vocab" || it.type === "both") {
       const w = VOCAB_BY_KEY.get(it.char);
       if (!w) continue;
-      const q = vocabQuestion(w, it.char, thOf, m);
+      const q = it.type === "both" && w.k.length ? bothQuestion(w, it.char, thOf, m) : vocabQuestion(w, it.char, thOf, m);
       const note = notes[it.char];
       if (note) q.explain.note = note;
       out.push(q);

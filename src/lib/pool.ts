@@ -4,10 +4,25 @@ import { levelGroup, type LevelGroup } from "./kanji-data";
 import { posClass, type PosClass } from "./pos";
 import { accuracy, strength, type StatsMap, type Track } from "./memory";
 
-export type QType = "meaning" | "reading" | "writing" | "vocab";
-export const QTYPE_TRACK: Record<QType, Track> = { meaning: "meaning", reading: "reading", writing: "reading", vocab: "vocab" };
-export const QTYPE_LABEL: Record<QType, string> = { meaning: "ความหมาย", reading: "คำอ่าน", writing: "表記", vocab: "คำศัพท์" };
+export type QType = "meaning" | "reading" | "writing" | "vocab" | "both";
+/** "both" = a vocabulary word, meaning AND reading must both be right; it counts toward the word's memory */
+export const QTYPE_TRACK: Record<QType, Track> = {
+  meaning: "meaning",
+  reading: "reading",
+  writing: "reading",
+  vocab: "vocab",
+  both: "vocab",
+};
+export const QTYPE_LABEL: Record<QType, string> = {
+  meaning: "ความหมาย",
+  reading: "คำอ่าน",
+  writing: "表記",
+  vocab: "คำศัพท์",
+  both: "ความหมาย+อ่าน",
+};
+export const isWordType = (t: QType) => t === "vocab" || t === "both";
 
+export type AnswerMode = "choice" | "self";
 export type Furigana = "none" | "hard" | "all";
 
 export type QuizConfig = {
@@ -26,6 +41,8 @@ export type QuizConfig = {
   weighted: boolean;
   /** reading above the prompt: none / only words with kanji beyond N4 / always */
   furigana?: Furigana;
+  /** choice = pick from 4 options · self = flashcard: reveal the answer, then grade yourself */
+  answerMode?: AnswerMode;
   /** restrict to these item keys (a study set): kanji chars and/or "v:<word>" */
   keys?: string[];
   /** explicit items (retry wrong / single kanji); overrides filters when present */
@@ -75,7 +92,7 @@ export function buildPool(
     out.push({ char: key, type, weight: 1.05 - str });
   };
 
-  const kanjiTypes = cfg.types.filter((t) => t !== "vocab");
+  const kanjiTypes = cfg.types.filter((t) => !isWordType(t));
   if (kanjiTypes.length) {
     for (const k of KANJI_ALL) {
       if (keySet && !keySet.has(k.char)) continue;
@@ -88,14 +105,19 @@ export function buildPool(
     }
   }
 
-  if (cfg.types.includes("vocab")) {
+  const wordTypes = cfg.types.filter(isWordType);
+  if (wordTypes.length) {
     for (const w of VOCAB) {
       if (keySet && !keySet.has(vocabKey(w))) continue;
       if (!cfg.levels.includes(w.lv as 4 | 5)) continue;
       if (cfg.pos?.length && !cfg.pos.includes(posClass(w.p))) continue;
       // tag filter: word must contain a kanji from the selected tags
       if (tagSet.size && !w.k.some(tagged)) continue;
-      consider(vocabKey(w), "vocab");
+      for (const type of wordTypes) {
+        // meaning + reading only makes sense for words written with kanji
+        if (type === "both" && !w.k.length) continue;
+        consider(vocabKey(w), type);
+      }
     }
   }
   return out;

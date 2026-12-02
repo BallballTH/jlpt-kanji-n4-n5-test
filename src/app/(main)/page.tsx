@@ -83,6 +83,9 @@ export default async function Dashboard() {
               <Link href="/quiz?preset=new&types=vocab" className="btn btn-primary !py-1.5">
                 คำใหม่ <span className="opacity-70">({counts.vocab.new})</span>
               </Link>
+              <Link href="/quiz?preset=mix&types=both" className="btn btn-ghost !py-1.5">
+                ความหมาย+อ่าน
+              </Link>
               <Link href="/vocab" className="btn btn-ghost !py-1.5">
                 รายการคำศัพท์
               </Link>

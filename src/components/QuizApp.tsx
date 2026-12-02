@@ -3,7 +3,16 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { buildPool, DEFAULT_CONFIG, QTYPE_LABEL, type Furigana, type QType, type QuizConfig } from "@/lib/pool";
+import {
+  buildPool,
+  DEFAULT_CONFIG,
+  QTYPE_LABEL,
+  isWordType,
+  type AnswerMode,
+  type Furigana,
+  type QType,
+  type QuizConfig,
+} from "@/lib/pool";
 import type { Question } from "@/lib/quiz";
 import type { StatsMap, TrackStat } from "@/lib/memory";
 import type { Tag } from "@/lib/repo";
@@ -62,10 +71,10 @@ const PRESETS: Preset[] = [
   },
 ];
 
-const ALL_TYPES: QType[] = ["meaning", "reading", "writing", "vocab"];
+const ALL_TYPES: QType[] = ["meaning", "reading", "writing", "vocab", "both"];
 const KANJI_TYPES: QType[] = ["meaning", "reading", "writing"];
 
-type Result = { q: Question; chosen: number; correct: boolean; stat?: TrackStat };
+type Result = { q: Question; chosen: number; chosen2?: number; correct: boolean; stat?: TrackStat };
 
 export function QuizApp(props: Props) {
   const router = useRouter();
@@ -102,6 +111,8 @@ export function QuizApp(props: Props) {
     try {
       const f = localStorage.getItem("km_furigana") as Furigana | null;
       if (f === "none" || f === "hard" || f === "all") setCfg((c) => ({ ...c, furigana: f }));
+      const m = localStorage.getItem("km_answer_mode") as AnswerMode | null;
+      if (m === "choice" || m === "self") setCfg((c) => ({ ...c, answerMode: c.answerMode ?? m }));
     } catch {}
   }, []);
   /* eslint-enable react-hooks/set-state-in-effect */
@@ -109,6 +120,12 @@ export function QuizApp(props: Props) {
     setCfg((c) => ({ ...c, furigana: f }));
     try {
       localStorage.setItem("km_furigana", f);
+    } catch {}
+  };
+  const setAnswerMode = (m: AnswerMode) => {
+    setCfg((c) => ({ ...c, answerMode: m }));
+    try {
+      localStorage.setItem("km_answer_mode", m);
     } catch {}
   };
   const [activePreset, setActivePreset] = useState<string | null>(props.preset);
@@ -171,6 +188,7 @@ export function QuizApp(props: Props) {
       <Player
         session={session}
         furigana={cfg.furigana ?? "hard"}
+        self={cfg.answerMode === "self"}
         onDone={(r) => {
           setResults(r);
           setPhase("result");
@@ -273,14 +291,14 @@ export function QuizApp(props: Props) {
               >
                 {QTYPE_LABEL[t]}
                 <span className="opacity-60 text-xs">
-                  {t === "meaning" ? "漢→意味" : t === "reading" ? "漢字読み" : t === "writing" ? "かな→漢字" : "語→意味"}
+                  {t === "meaning" ? "漢→意味" : t === "reading" ? "漢字読み" : t === "writing" ? "かな→漢字" : t === "vocab" ? "語→意味" : "意味+読み ต้องถูกทั้งคู่"}
                 </span>
               </Chip>
             ))}
           </div>
         </Field>
 
-        {cfg.types.includes("vocab") && (
+        {cfg.types.some(isWordType) && (
           <Field label="ชนิดคำ (โจทย์คำศัพท์ · ไม่เลือก = ทั้งหมด)">
             <div className="flex flex-wrap gap-2">
               {POS_ORDER.map((c) => (
@@ -369,6 +387,20 @@ export function QuizApp(props: Props) {
               ถ่วงน้ำหนัก (ตัวที่อ่อนออกบ่อยกว่า)
             </label>
           </div>
+        </Field>
+
+        <Field label="วิธีตอบ">
+          <div className="flex flex-wrap gap-2">
+            <Chip on={(cfg.answerMode ?? "choice") === "choice"} onClick={() => setAnswerMode("choice")}>
+              เลือกตอบ 4 ข้อ
+            </Chip>
+            <Chip on={cfg.answerMode === "self"} onClick={() => setAnswerMode("self")}>
+              แฟลชการ์ด <span className="opacity-60 text-xs">เปิดเฉลย → จำได้ / จำไม่ได้</span>
+            </Chip>
+          </div>
+          {cfg.answerMode === "self" && (
+            <p className="text-xs text-muted mt-1.5">นึกคำตอบในใจก่อน แล้วกดเปิดเฉลย ตอบตัวเองตามจริง — «จำไม่ได้» นับเป็นผิด</p>
+          )}
         </Field>
 
         <Field label="คำอ่าน (ฮิรางานะ) กำกับในโจทย์">
@@ -465,37 +497,99 @@ function RangePicker({ min, max, onChange }: { min: number; max: number; onChang
   );
 }
 
+/** 4 choices; before reveal the picked one is outlined, after reveal right = green, wrong pick = red */
+function OptionGrid({
+  options,
+  answer,
+  chosen,
+  revealed,
+  wide,
+  onPick,
+}: {
+  options: { label: string; sub?: string }[];
+  answer: number;
+  chosen: number | null;
+  revealed: boolean;
+  wide: boolean;
+  onPick: (idx: number) => void;
+}) {
+  return (
+    <div className={`grid gap-2 ${wide ? "grid-cols-1" : "grid-cols-2"}`}>
+      {options.map((o, idx) => {
+        const state = revealed
+          ? idx === answer
+            ? "right"
+            : idx === chosen
+              ? "wrong"
+              : "dim"
+          : idx === chosen
+            ? "picked"
+            : chosen !== null
+              ? "locked"
+              : "idle";
+        return (
+          <button
+            key={idx}
+            onClick={() => onPick(idx)}
+            disabled={chosen !== null}
+            className={`relative rounded-xl border px-4 py-2.5 sm:py-3 text-left transition ${
+              state === "idle"
+                ? "border-line bg-card hover:border-ai hover:bg-ai/5"
+                : state === "picked"
+                  ? "border-ai bg-ai/10"
+                  : state === "right"
+                    ? "border-matcha bg-matcha/15"
+                    : state === "wrong"
+                      ? "border-shu bg-shu/10"
+                      : "border-line opacity-50"
+            }`}
+          >
+            <span className="absolute top-1.5 right-2.5 text-[10px] text-muted">{idx + 1}</span>
+            <span className={wide ? "font-medium" : "mincho text-xl"}>{o.label}</span>
+            {o.sub && <span className={`block text-xs text-muted ${revealed ? "max-sm:hidden" : ""}`}>{o.sub}</span>}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
 const PROMPT_TITLE: Record<QType, string> = {
   meaning: "คันจินี้มีความหมายว่า?",
   reading: "คำที่ขีดเส้นใต้อ่านว่า?",
   writing: "คำนี้เขียนด้วยคันจิอย่างไร?",
   vocab: "คำนี้แปลว่า?",
+  both: "แปลว่า? และอ่านว่า?",
 };
 
 function Player({
   session,
   furigana,
+  self,
   onDone,
   onQuit,
 }: {
   session: { id: number; questions: Question[] };
   furigana: Furigana;
+  /** flashcard mode: no choices, reveal then grade yourself */
+  self: boolean;
   onDone: (r: Result[]) => void;
   onQuit: (r: Result[]) => void;
 }) {
   const { questions } = session;
   const [i, setI] = useState(0);
   const [chosen, setChosen] = useState<number | null>(null);
+  const [chosen2, setChosen2] = useState<number | null>(null);
   const [results, setResults] = useState<Result[]>([]);
   const pending = useRef<Promise<unknown>[]>([]);
   const q = questions[i];
+  const [shown, setShown] = useState(false); // flashcard mode: answer revealed
+  const answered = self ? shown : chosen !== null && (!q.part2 || chosen2 !== null);
 
-  const choose = useCallback(
-    (idx: number) => {
-      if (chosen !== null) return;
-      setChosen(idx);
-      const correct = idx === q.answer;
-      const entry: Result = { q, chosen: idx, correct };
+  const record = useCallback(
+    (c1: number, c2: number | null, selfGrade?: boolean) => {
+      const correct = selfGrade ?? (c1 === q.answer && (!q.part2 || c2 === q.part2.answer));
+      const entry: Result = { q, chosen: c1, chosen2: c2 ?? undefined, correct };
       setResults((r) => [...r, entry]);
       const p = fetch("/api/answer", {
         method: "POST",
@@ -515,45 +609,88 @@ function Player({
         })
         .catch(() => {});
       pending.current.push(p);
+      return entry;
     },
-    [chosen, q, session.id],
+    [q, session.id],
   );
 
-  const next = useCallback(async () => {
-    if (chosen === null) return;
-    if (i + 1 >= questions.length) {
-      await Promise.all(pending.current);
-      onDone(results);
-      return;
-    }
-    setI(i + 1);
-    setChosen(null);
-  }, [chosen, i, questions.length, onDone, results]);
+  /** part 1 = meaning (or the only part), part 2 = reading; the answer is checked once every part is picked */
+  const choose = useCallback(
+    (idx: number, part: 1 | 2 = 1) => {
+      if (answered) return;
+      if (part === 1) {
+        if (chosen !== null && !q.part2) return;
+        setChosen(idx);
+        if (!q.part2) record(idx, null);
+        else if (chosen2 !== null) record(idx, chosen2);
+      } else {
+        setChosen2(idx);
+        if (chosen !== null) record(chosen, idx);
+      }
+    },
+    [answered, chosen, chosen2, q.part2, record],
+  );
+
+  const next = useCallback(
+    async (latest?: Result[]) => {
+      if (!answered) return;
+      if (i + 1 >= questions.length) {
+        await Promise.all(pending.current);
+        onDone(latest ?? results);
+        return;
+      }
+      setI(i + 1);
+      setChosen(null);
+      setChosen2(null);
+      setShown(false);
+    },
+    [answered, i, questions.length, onDone, results],
+  );
+
+  /** flashcard mode: "จำได้" / "จำไม่ได้" records the answer and moves on */
+  const grade = useCallback(
+    (ok: boolean) => {
+      if (!self || !shown || results[i]) return;
+      const entry = record(-1, null, ok);
+      next([...results, entry]);
+    },
+    [self, shown, results, i, record, next],
+  );
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key >= "1" && e.key <= "4") choose(Number(e.key) - 1);
-      else if (e.key === "Enter" || e.key === " ") {
+      if (self) {
+        if (!shown && (e.key === "Enter" || e.key === " ")) {
+          e.preventDefault();
+          setShown(true);
+        } else if (shown && (e.key === "1" || e.key === "ArrowLeft")) grade(false);
+        else if (shown && (e.key === "2" || e.key === "ArrowRight")) grade(true);
+        return;
+      }
+      if (e.key >= "1" && e.key <= "4") {
+        // two-part questions: the first key picks the meaning, the next one the reading
+        const part = q.part2 && chosen !== null ? 2 : 1;
+        choose(Number(e.key) - 1, part);
+      } else if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        next();
+        void next();
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [choose, next]);
+  }, [self, shown, grade, choose, next, q.part2, chosen]);
 
   useEffect(() => {
     document.body.classList.add("quiz-playing");
     return () => document.body.classList.remove("quiz-playing");
   }, []);
 
-  const answered = chosen !== null;
-  const isRight = answered && chosen === q.answer;
+  const isRight = answered && results[i]?.correct === true;
   const stat = results[i]?.stat;
   const score = results.filter((r) => r.correct).length;
 
   return (
-    <div className={`max-w-xl mx-auto ${answered ? "max-sm:pb-20" : ""}`}>
+    <div className={`max-w-xl mx-auto ${answered || self ? "max-sm:pb-20" : ""}`}>
       <div className="flex items-center gap-3 mb-3 sm:mb-4">
         <button onClick={() => onQuit(results)} className="text-muted hover:text-ink text-sm">
           ✕ จบ
@@ -566,7 +703,7 @@ function Player({
         </span>
       </div>
 
-      <div key={i} className={`card p-4 sm:p-6 pop ${answered && !isRight ? "shake" : ""}`}>
+      <div key={i} className={`card p-4 sm:p-6 pop ${answered && !isRight && !self ? "shake" : ""}`}>
         <div className="flex justify-between items-center mb-2">
           <span className="text-xs px-2 py-0.5 rounded-full bg-ai/10 text-ai font-medium">{QTYPE_LABEL[q.type]}</span>
           <span className="text-sm text-muted">{PROMPT_TITLE[q.type]}</span>
@@ -579,37 +716,56 @@ function Player({
           <Prompt q={q} compact={answered} furigana={furigana} />
         </div>
 
-        <div className={`grid gap-2 ${q.type === "meaning" || q.type === "vocab" ? "grid-cols-1" : "grid-cols-2"}`}>
-          {q.options.map((o, idx) => {
-            const state = !answered ? "idle" : idx === q.answer ? "right" : idx === chosen ? "wrong" : "dim";
-            return (
-              <button
-                key={idx}
-                onClick={() => choose(idx)}
-                className={`relative rounded-xl border px-4 py-2.5 sm:py-3 text-left transition ${
-                  state === "idle"
-                    ? "border-line bg-card hover:border-ai hover:bg-ai/5"
-                    : state === "right"
-                      ? "border-matcha bg-matcha/15"
-                      : state === "wrong"
-                        ? "border-shu bg-shu/10"
-                        : "border-line opacity-50"
-                }`}
-              >
-                <span className="absolute top-1.5 right-2.5 text-[10px] text-muted">{idx + 1}</span>
-                <span className={q.type === "meaning" || q.type === "vocab" ? "font-medium" : "mincho text-xl"}>{o.label}</span>
-                {o.sub && <span className={`block text-xs text-muted ${answered ? "max-sm:hidden" : ""}`}>{o.sub}</span>}
-              </button>
-            );
-          })}
-        </div>
+        {self && !shown && (
+          <button onClick={() => setShown(true)} className="btn btn-primary w-full py-3 max-sm:hidden">
+            เปิดเฉลย <span className="opacity-50 text-xs">Space</span>
+          </button>
+        )}
+        {!self && q.part2 && <p className="label mb-1.5">ความหมาย {chosen !== null && !answered && <span className="text-ai">✓ เลือกแล้ว</span>}</p>}
+        {!self && (
+          <OptionGrid
+            options={q.options}
+            answer={q.answer}
+            chosen={chosen}
+            revealed={answered}
+            wide={q.type === "meaning" || isWordType(q.type)}
+            onPick={(idx) => choose(idx, 1)}
+          />
+        )}
+        {!self && q.part2 && (
+          <>
+            <p className="label mt-3 mb-1.5">คำอ่าน {chosen2 !== null && !answered && <span className="text-ai">✓ เลือกแล้ว</span>}</p>
+            <OptionGrid
+              options={q.part2.options}
+              answer={q.part2.answer}
+              chosen={chosen2}
+              revealed={answered}
+              wide={false}
+              onPick={(idx) => choose(idx, 2)}
+            />
+          </>
+        )}
 
         {answered && (
           <div className="mt-3 pt-3 sm:mt-5 sm:pt-4 border-t border-line pop">
+            {self ? (
+              <p className="mb-2 flex flex-wrap items-baseline gap-x-2">
+                <span className="label">เฉลย</span>
+                <span className={q.type === "meaning" || isWordType(q.type) ? "text-lg font-semibold" : "mincho text-2xl"}>
+                  {q.options[q.answer].label}
+                </span>
+                {q.part2 && <span className="mincho text-2xl">【{q.part2.options[q.part2.answer].label}】</span>}
+              </p>
+            ) : (
             <p className={`font-semibold mb-2 ${isRight ? "text-matcha" : "text-shu"}`}>
-              {isRight ? "正解！ ถูกต้อง" : "ไม่ถูก — คำตอบคือ " + q.options[q.answer].label}
+              {isRight
+                ? "正解！ ถูกต้อง"
+                : q.part2
+                  ? `ไม่ถูก — ${chosen === q.answer ? "ความหมาย ✓" : "ความหมาย ✕"} · ${chosen2 === q.part2.answer ? "คำอ่าน ✓" : "คำอ่าน ✕"}`
+                  : "ไม่ถูก — คำตอบคือ " + q.options[q.answer].label}
             </p>
-            {q.type === "vocab" ? (
+            )}
+            {isWordType(q.type) ? (
               <div className="text-sm space-y-0.5">
                 <p>
                   <Link href={`/vocab?q=${encodeURIComponent(q.explain.word!)}`} target="_blank" className="mincho text-3xl hover:text-shu mr-2">
@@ -677,20 +833,49 @@ function Player({
               </div>
             </div>
             )}
-            <button onClick={next} className="btn btn-primary w-full mt-4 max-sm:hidden">
-              {i + 1 >= questions.length ? "ดูผล" : "ถัดไป"} <span className="opacity-50 text-xs">Enter</span>
-            </button>
+            {self ? (
+              <div className="grid grid-cols-2 gap-2 mt-4 max-sm:hidden">
+                <button onClick={() => grade(false)} className="btn btn-shu w-full">
+                  จำไม่ได้ <span className="opacity-60 text-xs">1</span>
+                </button>
+                <button onClick={() => grade(true)} className="btn w-full bg-matcha text-white hover:opacity-90">
+                  จำได้ <span className="opacity-60 text-xs">2</span>
+                </button>
+              </div>
+            ) : (
+              <button onClick={() => void next()} className="btn btn-primary w-full mt-4 max-sm:hidden">
+                {i + 1 >= questions.length ? "ดูผล" : "ถัดไป"} <span className="opacity-50 text-xs">Enter</span>
+              </button>
+            )}
           </div>
         )}
       </div>
 
       {/* phones: fixed bar. Must live OUTSIDE the animated card — a transformed ancestor
           would make `position: fixed` relative to the card for the length of the animation. */}
-      {answered && (
-        <div className="sm:hidden fixed inset-x-0 bottom-0 z-30 px-4 pt-3 pb-[calc(env(safe-area-inset-bottom)+0.75rem)] bg-paper/90 backdrop-blur border-t border-line slide-up">
-          <button onClick={next} className="btn btn-primary w-full py-3.5">
-            {i + 1 >= questions.length ? "ดูผล" : "ถัดไป"}
-          </button>
+      {(answered || self) && (
+        <div
+          key={self ? `${i}-${shown}` : i}
+          className="sm:hidden fixed inset-x-0 bottom-0 z-30 px-4 pt-3 pb-[calc(env(safe-area-inset-bottom)+0.75rem)] bg-paper/90 backdrop-blur border-t border-line slide-up"
+        >
+          {!self ? (
+            <button onClick={() => void next()} className="btn btn-primary w-full py-3.5">
+              {i + 1 >= questions.length ? "ดูผล" : "ถัดไป"}
+            </button>
+          ) : !shown ? (
+            <button onClick={() => setShown(true)} className="btn btn-primary w-full py-3.5">
+              เปิดเฉลย
+            </button>
+          ) : (
+            <div className="grid grid-cols-2 gap-2">
+              <button onClick={() => grade(false)} className="btn btn-shu w-full py-3.5">
+                จำไม่ได้
+              </button>
+              <button onClick={() => grade(true)} className="btn w-full py-3.5 bg-matcha text-white">
+                จำได้
+              </button>
+            </div>
+          )}
         </div>
       )}
     </div>
@@ -708,7 +893,7 @@ function Prompt({ q, compact, furigana }: { q: Question; compact: boolean; furig
       </span>
     );
   }
-  if (q.type === "vocab") {
+  if (isWordType(q.type)) {
     const len = [...q.prompt].length;
     const showReading = q.promptReading && (furigana === "all" || (furigana === "hard" && q.hard));
     return (
@@ -808,21 +993,29 @@ function ResultView({
           <Link
             key={idx}
             href={
-              r.q.type === "vocab"
+              isWordType(r.q.type)
                 ? `/vocab?q=${encodeURIComponent(r.q.explain.word!)}`
                 : `/kanji/${encodeURIComponent(r.q.char)}`
             }
             className="flex items-center gap-3 px-4 py-2.5 hover:bg-ink/[0.03]"
           >
             <span className={`w-5 text-center ${r.correct ? "text-matcha" : "text-shu"}`}>{r.correct ? "○" : "✕"}</span>
-            <span className="mincho text-2xl w-10 truncate">{r.q.type === "vocab" ? r.q.explain.word : r.q.char}</span>
+            <span className="mincho text-2xl w-10 truncate">{isWordType(r.q.type) ? r.q.explain.word : r.q.char}</span>
             <span className="text-xs px-1.5 py-0.5 rounded bg-ink/5 text-muted shrink-0">{QTYPE_LABEL[r.q.type]}</span>
             <span className="text-sm truncate flex-1">
-              {r.q.type === "meaning" || r.q.type === "vocab"
+              {r.q.type === "both"
+                ? `${r.q.explain.th}【${r.q.explain.reading}】`
+                : r.q.type === "meaning" || r.q.type === "vocab"
                 ? r.q.explain.th
                 : `${r.q.explain.word}【${r.q.explain.reading}】`}
             </span>
-            {!r.correct && <span className="text-xs text-shu truncate max-w-28">ตอบ {r.q.options[r.chosen].label}</span>}
+            {!r.correct && r.chosen < 0 && <span className="text-xs text-shu shrink-0">จำไม่ได้</span>}
+            {!r.correct && r.chosen >= 0 && (
+              <span className="text-xs text-shu truncate max-w-28">
+                ตอบ {r.q.options[r.chosen].label}
+                {r.q.part2 && r.chosen2 !== undefined && ` · ${r.q.part2.options[r.chosen2].label}`}
+              </span>
+            )}
           </Link>
         ))}
       </div>
